@@ -1,0 +1,398 @@
+// MyTurn Prisma schema - implements the Phase 7 Database Architecture.
+// Multi-tenant by clinic (Hospital). Server is the source of truth: queue
+// position and ETA are computed at runtime and never stored here.
+// Enumerations are modeled as native database enums with stable lowercase codes.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------------------------------ enums
+
+enum Role {
+  patient
+  caregiver
+  staff
+  hospital_manager
+  admin
+  system
+}
+
+enum UserStatus {
+  active
+  blocked
+}
+
+enum DoctorAvailability {
+  active
+  delayed
+  paused
+  unavailable
+}
+
+enum AppointmentType {
+  slot
+  walk_in
+}
+
+enum AppointmentStatus {
+  booked
+  confirmed
+  today
+  completed
+  cancelled
+}
+
+enum QueueStatus {
+  waiting
+  ready
+  called
+  in_progress
+  completed
+  no_show
+  cancelled
+}
+
+enum ArrivalState {
+  remote
+  arrived
+}
+
+enum QueueEventType {
+  joined
+  ready
+  called
+  in_progress
+  completed
+  no_show
+  cancelled
+  paused
+  resumed
+}
+
+enum NotificationTier {
+  queue_opened
+  approaching
+  called
+  missed
+}
+
+enum NotificationChannel {
+  push
+  in_app
+}
+
+enum NotificationStatus {
+  pending
+  sent
+  delivered
+  failed
+}
+
+enum DevicePlatform {
+  ios
+  android
+}
+
+// ------------------------------------------------------------------ models
+
+model User {
+  id          String     @id @default(uuid()) @db.Uuid
+  role        Role       @default(patient)
+  phone       String?    @unique @db.VarChar(20)
+  email       String?    @unique @db.VarChar(255)
+  passwordHash String?   @map("password_hash") @db.VarChar(255)
+  mustChangePassword Boolean @default(false) @map("must_change_password")
+  displayName String?    @map("display_name") @db.VarChar(120)
+  hospitalId  String?    @map("hospital_id") @db.Uuid
+  status      UserStatus @default(active)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime?  @map("deleted_at") @db.Timestamptz(6)
+
+  hospital       Hospital?       @relation(fields: [hospitalId], references: [id])
+  doctorProfile  Doctor?
+  patients       Patient[]
+  devices        Device[]
+  sessions       Session[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+  queueEvents    QueueEvent[]
+
+  @@index([role])
+  @@index([hospitalId])
+  @@map("user")
+}
+
+model Hospital {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String    @db.VarChar(160)
+  location  String?   @db.VarChar(255)
+  timezone  String    @db.VarChar(64)
+  isOpen    Boolean   @default(true) @map("is_open")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  users          User[]
+  departments    Department[]
+  doctors        Doctor[]
+  patients       Patient[]
+  appointments   Appointment[]
+  queues         Queue[]
+  queueEvents    QueueEvent[]
+  queueHistories QueueHistory[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+
+  @@unique([name])
+  @@index([isOpen])
+  @@map("hospital")
+}
+
+model Department {
+  id         String    @id @default(uuid()) @db.Uuid
+  hospitalId String    @map("hospital_id") @db.Uuid
+  name       String    @db.VarChar(120)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+  doctors  Doctor[]
+
+  @@unique([hospitalId, name])
+  @@index([hospitalId])
+  @@map("department")
+}
+
+model Doctor {
+  id                String             @id @default(uuid()) @db.Uuid
+  userId            String?            @unique @map("user_id") @db.Uuid
+  hospitalId        String             @map("hospital_id") @db.Uuid
+  departmentId      String             @map("department_id") @db.Uuid
+  displayName       String             @map("display_name") @db.VarChar(120)
+  specialty         String?            @db.VarChar(120)
+  availability      DoctorAvailability @default(active)
+  avgConsultSeconds Int?               @map("avg_consult_seconds")
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?          @map("deleted_at") @db.Timestamptz(6)
+
+  user           User?          @relation(fields: [userId], references: [id])
+  hospital       Hospital       @relation(fields: [hospitalId], references: [id])
+  department     Department     @relation(fields: [departmentId], references: [id])
+  appointments   Appointment[]
+  queues         Queue[]
+  queueHistories QueueHistory[]
+
+  @@index([hospitalId])
+  @@index([departmentId])
+  @@index([availability])
+  @@map("doctor")
+}
+
+model Patient {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  hospitalId   String    @map("hospital_id") @db.Uuid
+  displayName  String?   @map("display_name") @db.VarChar(120)
+  contactPhone String?   @map("contact_phone") @db.VarChar(20)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  user           User            @relation(fields: [userId], references: [id])
+  hospital       Hospital        @relation(fields: [hospitalId], references: [id])
+  appointments   Appointment[]
+  queues         Queue[]
+  queueHistories QueueHistory[]
+
+  @@unique([userId, hospitalId])
+  @@index([hospitalId])
+  @@index([userId])
+  @@map("patient")
+}
+
+model Appointment {
+  id             String            @id @default(uuid()) @db.Uuid
+  hospitalId     String            @map("hospital_id") @db.Uuid
+  patientId      String            @map("patient_id") @db.Uuid
+  doctorId       String            @map("doctor_id") @db.Uuid
+  type           AppointmentType   @default(slot)
+  status         AppointmentStatus @default(booked)
+  scheduledAt    DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  idempotencyKey String?           @unique @map("idempotency_key") @db.VarChar(200)
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+  patient  Patient  @relation(fields: [patientId], references: [id])
+  doctor   Doctor   @relation(fields: [doctorId], references: [id])
+  queue    Queue?
+
+  @@index([hospitalId])
+  @@index([doctorId])
+  @@index([patientId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@map("appointment")
+}
+
+model Queue {
+  id            String       @id @default(uuid()) @db.Uuid
+  hospitalId    String       @map("hospital_id") @db.Uuid
+  doctorId      String       @map("doctor_id") @db.Uuid
+  appointmentId String       @unique @map("appointment_id") @db.Uuid
+  patientId     String       @map("patient_id") @db.Uuid
+  token         String       @db.VarChar(16)
+  status        QueueStatus  @default(waiting)
+  arrivalState  ArrivalState @default(remote) @map("arrival_state")
+  sequence      BigInt
+  joinedAt      DateTime     @default(now()) @map("joined_at") @db.Timestamptz(6)
+  calledAt      DateTime?    @map("called_at") @db.Timestamptz(6)
+  completedAt   DateTime?    @map("completed_at") @db.Timestamptz(6)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  hospital    Hospital      @relation(fields: [hospitalId], references: [id])
+  doctor      Doctor        @relation(fields: [doctorId], references: [id])
+  appointment Appointment   @relation(fields: [appointmentId], references: [id])
+  patient     Patient       @relation(fields: [patientId], references: [id])
+  events      QueueEvent[]
+  history     QueueHistory?
+
+  @@index([doctorId, status, sequence])
+  @@index([hospitalId])
+  @@index([patientId])
+  @@map("queue")
+}
+
+model QueueEvent {
+  id          String         @id @default(uuid()) @db.Uuid
+  hospitalId  String         @map("hospital_id") @db.Uuid
+  queueId     String         @map("queue_id") @db.Uuid
+  eventType   QueueEventType @map("event_type")
+  prevStatus  QueueStatus?   @map("prev_status")
+  nextStatus  QueueStatus    @map("next_status")
+  actorUserId String?        @map("actor_user_id") @db.Uuid
+  actorRole   Role           @default(system) @map("actor_role")
+  sequence    BigInt
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  hospital      Hospital       @relation(fields: [hospitalId], references: [id])
+  queue         Queue          @relation(fields: [queueId], references: [id])
+  actor         User?          @relation(fields: [actorUserId], references: [id])
+  notifications Notification[]
+
+  @@unique([queueId, sequence])
+  @@index([queueId])
+  @@index([createdAt])
+  @@index([hospitalId])
+  @@index([eventType])
+  @@map("queue_event")
+}
+
+model QueueHistory {
+  id             String      @id @default(uuid()) @db.Uuid
+  hospitalId     String      @map("hospital_id") @db.Uuid
+  queueId        String      @unique @map("queue_id") @db.Uuid
+  doctorId       String      @map("doctor_id") @db.Uuid
+  patientId      String      @map("patient_id") @db.Uuid
+  finalStatus    QueueStatus @map("final_status")
+  waitSeconds    Int?        @map("wait_seconds")
+  consultSeconds Int?        @map("consult_seconds")
+  joinedAt       DateTime    @map("joined_at") @db.Timestamptz(6)
+  closedAt       DateTime    @default(now()) @map("closed_at") @db.Timestamptz(6)
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+  doctor   Doctor   @relation(fields: [doctorId], references: [id])
+  patient  Patient  @relation(fields: [patientId], references: [id])
+  queue    Queue    @relation(fields: [queueId], references: [id])
+
+  @@index([doctorId])
+  @@index([closedAt])
+  @@index([hospitalId])
+  @@map("queue_history")
+}
+
+model Notification {
+  id           String              @id @default(uuid()) @db.Uuid
+  hospitalId   String              @map("hospital_id") @db.Uuid
+  userId       String              @map("user_id") @db.Uuid
+  queueEventId String?             @map("queue_event_id") @db.Uuid
+  tier         NotificationTier
+  channel      NotificationChannel @default(push)
+  dedupKey     String              @unique @map("dedup_key") @db.VarChar(200)
+  status       NotificationStatus  @default(pending)
+  sentAt       DateTime?           @map("sent_at") @db.Timestamptz(6)
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  hospital   Hospital    @relation(fields: [hospitalId], references: [id])
+  user       User        @relation(fields: [userId], references: [id])
+  queueEvent QueueEvent? @relation(fields: [queueEventId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@map("notification")
+}
+
+model Device {
+  id         String         @id @default(uuid()) @db.Uuid
+  userId     String         @map("user_id") @db.Uuid
+  platform   DevicePlatform
+  pushToken  String?        @unique @map("push_token") @db.VarChar(512)
+  isActive   Boolean        @default(true) @map("is_active")
+  lastSeenAt DateTime?      @map("last_seen_at") @db.Timestamptz(6)
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user     User      @relation(fields: [userId], references: [id])
+  sessions Session[]
+
+  @@index([userId])
+  @@map("device")
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  deviceId         String?   @map("device_id") @db.Uuid
+  refreshTokenHash String    @unique @map("refresh_token_hash") @db.VarChar(255)
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user   User    @relation(fields: [userId], references: [id])
+  device Device? @relation(fields: [deviceId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("session")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  hospitalId  String?  @map("hospital_id") @db.Uuid
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  actorRole   Role     @default(system) @map("actor_role")
+  action      String   @db.VarChar(120)
+  entityType  String?  @map("entity_type") @db.VarChar(80)
+  entityId    String?  @map("entity_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  hospital Hospital? @relation(fields: [hospitalId], references: [id])
+  actor    User?     @relation(fields: [actorUserId], references: [id])
+
+  @@index([hospitalId, createdAt])
+  @@index([actorUserId])
+  @@index([action])
+  @@map("audit_log")
+}

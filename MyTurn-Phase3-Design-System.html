@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTurn Phase 3 Design System</title>
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --text: #17201d;
+      --muted: #5c6b66;
+      --card: #ffffff;
+      --line: #dfe8e4;
+      --accent: #0f766e;
+      --accent-strong: #134e4a;
+      --accent-soft: #e3f5f2;
+      --warn: #b45309;
+      --warn-soft: #fdf1e0;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --ok: #15803d;
+      --ok-soft: #e7f6ec;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 56px 24px 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf8f6 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main, .hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 { margin: 10px 0 12px; font-size: clamp(40px, 7vw, 76px); line-height: 0.95; }
+    h2 { margin: 0 0 16px; font-size: clamp(25px, 3vw, 38px); line-height: 1.1; }
+    h3 { margin: 22px 0 8px; font-size: 20px; }
+    h4 { margin: 16px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin: 6px 0; }
+
+    .subtitle { max-width: 790px; color: var(--muted); font-size: 21px; }
+
+    .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+    .meta div, section, .toc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .meta div { padding: 16px; }
+
+    .label { display: block; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+    .value { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+
+    main { padding: 28px 0 64px; }
+
+    .toc { padding: 22px; margin-bottom: 22px; }
+    .toc ol { columns: 2; gap: 28px; padding-left: 20px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+
+    section { padding: 28px; margin: 18px 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .mini-card { background: #fbfdfc; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid #b7e2db; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
+    .warning { color: var(--warn); font-weight: 800; }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr:nth-child(even) td { background: #fbfdfc; }
+    code { font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 13px; background: #eef4f2; padding: 1px 6px; border-radius: 6px; }
+
+    /* --- Design-system specimens (pure CSS, no dependencies) --- */
+
+    /* Color swatches */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+    .swatch { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+    .swatch .chip { height: 64px; }
+    .swatch .info { padding: 8px 10px; }
+    .swatch .name { font-weight: 800; font-size: 13px; }
+    .swatch .hex { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+    .swatch .use { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Type specimens */
+    .specimen { border-bottom: 1px dashed var(--line); padding: 10px 0; }
+    .specimen:last-child { border-bottom: none; }
+    .specimen .demo { line-height: 1.1; }
+    .specimen .spec { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+
+    /* Spacing scale */
+    .space-row { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+    .space-bar { background: var(--accent); height: 14px; border-radius: 4px; }
+    .space-label { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); min-width: 120px; }
+
+    /* Radius demos */
+    .radius-demo { background: var(--accent-soft); border: 1px solid #b7e2db; height: 64px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--accent-strong); }
+
+    /* Elevation demos */
+    .elev { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-weight: 700; font-size: 13px; text-align: center; }
+    .e0 { box-shadow: none; }
+    .e1 { box-shadow: 0 2px 6px rgba(23,32,29,0.06); }
+    .e2 { box-shadow: 0 8px 20px rgba(23,32,29,0.08); }
+    .e3 { box-shadow: 0 18px 45px rgba(23,32,29,0.10); }
+
+    /* Component demo primitives */
+    .btn { display: inline-block; border-radius: 12px; padding: 12px 18px; font-weight: 800; font-size: 15px; border: 1px solid transparent; text-align: center; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.secondary { background: #fff; color: var(--accent); border-color: #b7e2db; }
+    .btn.tertiary { background: transparent; color: var(--accent); }
+    .btn.disabled { background: #e7edeb; color: #9fb0aa; border-color: var(--line); opacity: 0.7; }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.sm { padding: 8px 12px; font-size: 13px; }
+    .btn.lg { padding: 16px 22px; font-size: 17px; }
+
+    .statuspill { display: inline-block; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; }
+    .sp-wait { background: #eef2f0; color: #45524d; }
+    .sp-ready { background: var(--warn-soft); color: #7c4a09; }
+    .sp-turn { background: var(--ok-soft); color: #14532d; }
+    .sp-paused { background: #e8eef7; color: #33507c; }
+    .sp-missed { background: var(--danger-soft); color: #7a1a13; }
+
+    .banner { border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin: 6px 0; border: 1px solid var(--line); }
+    .banner.info { background: var(--accent-soft); color: var(--accent-strong); border-color: #b7e2db; }
+    .banner.warn { background: var(--warn-soft); color: #7c4a09; border-color: #f0d3a8; }
+    .banner.error { background: var(--danger-soft); color: #7a1a13; border-color: #f2c4bf; }
+    .banner.success { background: var(--ok-soft); color: #14532d; border-color: #b8e2c6; }
+
+    .field { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; font-size: 15px; color: var(--muted); background: #fff; }
+    .field.focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); color: var(--text); }
+    .field.error { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+    .otp { display: flex; gap: 8px; }
+    .otp span { width: 40px; height: 48px; border: 1px solid var(--line); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+
+    .skel { border-radius: 8px; background: linear-gradient(90deg, #eef3f1 0%, #f6faf9 50%, #eef3f1 100%); height: 14px; margin: 8px 0; }
+    .skel.big { height: 34px; width: 60%; }
+
+    .tabbar { display: flex; justify-content: space-around; border: 1px solid var(--line); border-radius: 14px; padding: 8px; background: #fff; }
+    .tabbar .tab { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+    .tabbar .tab.active { color: var(--accent); }
+
+    .listrow { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 6px 0; background: #fff; font-size: 14px; }
+    .listrow.current { border-color: var(--accent); background: var(--accent-soft); font-weight: 800; }
+
+    /* Additional component specimens (Phase 3 revision) */
+    .searchbar { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; background: #fff; color: var(--muted); font-size: 14px; max-width: 320px; }
+    .searchbar .mag { font-weight: 800; color: var(--accent); }
+
+    .avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; border: 1px solid #b7e2db; }
+    .avatar.sm { width: 32px; height: 32px; font-size: 13px; }
+    .avatar.lg { width: 64px; height: 64px; font-size: 22px; }
+
+    .infocard { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; display: flex; gap: 12px; align-items: center; max-width: 340px; }
+    .infocard .body { font-size: 14px; }
+    .infocard .body .t { font-weight: 800; }
+    .infocard .body .s { color: var(--muted); font-size: 13px; }
+
+    .appbar { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; font-weight: 800; max-width: 340px; }
+    .appbar .lead, .appbar .trail { color: var(--muted); font-weight: 700; font-size: 13px; }
+
+    .segtabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: #f0f5f3; padding: 3px; }
+    .segtabs .seg { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .segtabs .seg.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(23,32,29,0.08); }
+
+    .progress { height: 8px; border-radius: 999px; background: #eef3f1; overflow: hidden; max-width: 320px; }
+    .progress > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+    .steps { display: flex; align-items: center; gap: 6px; }
+    .steps .dot { width: 12px; height: 12px; border-radius: 999px; background: var(--line); }
+    .steps .dot.done { background: var(--accent); }
+
+    .spinner { width: 28px; height: 28px; border-radius: 999px; border: 3px solid var(--accent-soft); border-top-color: var(--accent); }
+
+    .snackbar { display: inline-flex; align-items: center; gap: 14px; background: #17201d; color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 700; }
+    .snackbar .action { color: #7fdccd; font-weight: 800; }
+
+    .sheet { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 16px; padding: 16px; background: #fff; max-width: 340px; box-shadow: var(--shadow); }
+    .sheet .grip { width: 38px; height: 4px; border-radius: 999px; background: var(--line); margin: 0 auto 12px; }
+
+    .dialog { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: #fff; max-width: 320px; box-shadow: 0 18px 45px rgba(23,32,29,0.14); }
+
+    /* Component spec block */
+    .spec-block { border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 14px 0; background: #fbfdfc; }
+    .spec-block h3 { margin-top: 0; }
+    .spec-block .demo-area { background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 16px; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 18px; font-size: 14px; margin-top: 8px; }
+    .spec-grid dt { font-weight: 800; color: var(--accent); }
+    .spec-grid dd { margin: 0 0 6px; }
+
+    /* Motion */
+    .ease-box { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fbfdfc; font-size: 13px; }
+    .ease-box .curve { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+
+    /* Dark theme preview panel (self-contained, does not affect the doc) */
+    .dark-preview {
+      background: #0c1512;
+      color: #e6efeb;
+      border: 1px solid #1e2c27;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+    .dark-preview h4 { color: #7fcabd; }
+    .dark-preview .d-card { background: #12201b; border: 1px solid #22332c; border-radius: 12px; padding: 14px; margin: 8px 0; }
+    .dark-preview .d-accent { color: #4fd6c2; font-weight: 800; }
+    .dark-preview .d-muted { color: #8ba098; }
+    .dark-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 10px; margin-top: 10px; }
+    .dark-swatches .ds { border-radius: 10px; border: 1px solid #22332c; overflow: hidden; }
+    .dark-swatches .ds .c { height: 44px; }
+    .dark-swatches .ds .t { padding: 6px 8px; font-size: 11px; font-family: ui-monospace, Consolas, monospace; color: #c7d6d0; }
+
+    footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto 40px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      main, .hero-inner, footer { width: min(100% - 28px, 1120px); }
+      .meta, .grid, .grid-3, .grid-4, .spec-grid { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      section { padding: 22px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="eyebrow">Phase 3 Design System</div>
+      <h1>MyTurn</h1>
+      <p class="subtitle">The visual and interaction language for a premium healthcare live-queue companion: brand, color, type, tokens, and component foundations that keep every screen calm, glanceable, and consistent.</p>
+      <div class="pill-row">
+        <span class="pill">Built on Phase 1 Baseline v1.0</span>
+        <span class="pill">Built on Phase 2 UX Research</span>
+        <span class="pill">Scope: Live queue companion</span>
+      </div>
+      <div class="meta">
+        <div><span class="label">Deliverable</span><span class="value">Design System</span></div>
+        <div><span class="label">Format</span><span class="value">Standalone HTML</span></div>
+        <div><span class="label">Platform</span><span class="value">React Native mobile app</span></div>
+        <div><span class="label">Audience</span><span class="value">Patients of all ages</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Document sections">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#foundations">Foundations &amp; Scope</a></li>
+        <li><a href="#brand">Brand Identity</a></li>
+        <li><a href="#color">Color System</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#spacing">Spacing</a></li>
+        <li><a href="#radius">Radius</a></li>
+        <li><a href="#shadow">Shadows &amp; Elevation</a></li>
+        <li><a href="#icon">Iconography</a></li>
+        <li><a href="#illustration">Illustration</a></li>
+        <li><a href="#motion">Motion</a></li>
+        <li><a href="#components">Component Foundations</a></li>
+        <li><a href="#a11y">Accessibility</a></li>
+        <li><a href="#responsive">Responsive Rules</a></li>
+        <li><a href="#dark">Dark Theme</a></li>
+        <li><a href="#tokens">Design Tokens</a></li>
+        <li><a href="#summary">System Summary</a></li>
+      </ol>
+    </nav>
+
+    <section id="foundations">
+      <h2>1. Foundations &amp; Scope</h2>
+      <p>This design system codifies the visual language already used across the MyTurn Phase 1 PRD and Phase 2 UX Research into reusable foundations and components. It defines <em>how MyTurn looks and behaves</em>; it does not add product capability or expand scope.</p>
+      <div class="grid">
+        <div class="mini-card"><h4>Design ethos</h4><ul><li><strong>Calm by default</strong> - the interface only raises its voice for "It's your turn".</li><li><strong>One glance, one truth</strong> - the most important number is the largest element.</li><li><strong>Honest over precise</strong> - ranges and freshness beat false certainty.</li><li><strong>Accessible for all ages</strong> - legibility and clarity are non-negotiable.</li></ul></div>
+        <div class="mini-card"><h4>Scope guard</h4><ul><li>Serves only the live queue companion.</li><li>No payments, records, telehealth, chat, triage, or hospital-management surface.</li><li>Components exist only for flows defined in Phase 1 / Phase 2.</li></ul></div>
+      </div>
+      <div class="callout">A design system for a single promise: leave the corridor, and MyTurn brings you back at exactly the right moment.</div>
+    </section>
+
+    <section id="brand">
+      <h2>2. Brand Identity</h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>Personality</h4>
+          <p>Reassuring, precise, premium, and human. MyTurn behaves like a calm concierge for your time - never clinical, never noisy.</p>
+          <h4>Voice &amp; tone</h4>
+          <ul>
+            <li>Plain, warm, non-clinical language.</li>
+            <li>Short sentences; one idea per line.</li>
+            <li>Confident in the "Called" moment; quiet everywhere else.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Logo &amp; mark concept</h4>
+          <p>Wordmark "MyTurn" in Inter ExtraBold. The optional mark is a rounded queue chevron / progress tick suggesting forward movement toward "your turn". Clear-space equal to the cap height on all sides.</p>
+          <h4>Tagline</h4>
+          <p class="pill" style="display:inline-block;">Arrive at the right time, not the wrong place.</p>
+        </div>
+      </div>
+      <h4>Logo usage</h4>
+      <div class="grid-3">
+        <div class="mini-card"><strong>Do</strong><ul><li>Use on light or dark solid backgrounds.</li><li>Keep the teal accent for the mark.</li><li>Preserve clear-space and minimum size.</li></ul></div>
+        <div class="mini-card"><strong>Don't</strong><ul><li>Recolor into non-brand hues.</li><li>Stretch, rotate, or add effects.</li><li>Place on busy photographic backgrounds.</li></ul></div>
+        <div class="mini-card"><strong>Minimum size</strong><ul><li>24px height for the mark.</li><li>96px width for the full wordmark.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="color">
+      <h2>3. Color System</h2>
+      <p>Teal is the brand anchor - trustworthy, medical-adjacent, calm. Semantic colors carry status meaning and are always paired with text and icon, never color alone.</p>
+
+      <h3>3.1 Brand &amp; surface</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#0f766e"></div><div class="info"><div class="name">Accent / Teal 700</div><div class="hex">#0F766E</div><div class="use">Primary actions, brand, active nav</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#134e4a"></div><div class="info"><div class="name">Accent Strong</div><div class="hex">#134E4A</div><div class="use">Text on soft-teal, emphasis</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#e3f5f2"></div><div class="info"><div class="name">Accent Soft</div><div class="hex">#E3F5F2</div><div class="use">Selected rows, highlight fills, pills</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#f7faf9;border-bottom:1px solid #dfe8e4"></div><div class="info"><div class="name">Background</div><div class="hex">#F7FAF9</div><div class="use">App canvas</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#ffffff;border-bottom:1px solid #dfe8e4"></div><div class="info"><div class="name">Card / Surface</div><div class="hex">#FFFFFF</div><div class="use">Cards, sheets, inputs</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#dfe8e4"></div><div class="info"><div class="name">Line / Border</div><div class="hex">#DFE8E4</div><div class="use">Dividers, card borders</div></div></div>
+      </div>
+
+      <h3>3.2 Text</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#17201d"></div><div class="info"><div class="name">Text</div><div class="hex">#17201D</div><div class="use">Primary text, headings</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#5c6b66"></div><div class="info"><div class="name">Muted</div><div class="hex">#5C6B66</div><div class="use">Secondary text, captions, labels</div></div></div>
+      </div>
+
+      <h3>3.3 Semantic / status</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#15803d"></div><div class="info"><div class="name">Success / Your Turn</div><div class="hex">#15803D</div><div class="use">Confirmed, called, positive</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#e7f6ec"></div><div class="info"><div class="name">Success Soft</div><div class="hex">#E7F6EC</div><div class="use">Success fills, "Your Turn" pill</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#b45309"></div><div class="info"><div class="name">Warning / Get Ready</div><div class="hex">#B45309</div><div class="use">Delayed, approaching turn, caution</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#fdf1e0"></div><div class="info"><div class="name">Warning Soft</div><div class="hex">#FDF1E0</div><div class="use">Warning fills, "Get Ready" pill</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#b42318"></div><div class="info"><div class="name">Danger / Missed</div><div class="hex">#B42318</div><div class="use">Errors, missed turn, destructive</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#fdecea"></div><div class="info"><div class="name">Danger Soft</div><div class="hex">#FDECEA</div><div class="use">Error banners, "Missed" pill</div></div></div>
+      </div>
+      <h3>3.4 Color Roles</h3>
+      <p>Explicit semantic roles mapped to the palette above. Components reference the role, not the raw HEX.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Role</th><th>HEX</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Primary</td><td>#0F766E</td><td>Primary actions, brand anchor, active navigation</td></tr>
+            <tr><td>Secondary</td><td>#134E4A</td><td>Secondary emphasis, deep-teal text on soft fills</td></tr>
+            <tr><td>Accent</td><td>#E3F5F2</td><td>Highlight fills, selected rows, pill backgrounds</td></tr>
+            <tr><td>Success</td><td>#15803D</td><td>Confirmed, called, "Your Turn", positive</td></tr>
+            <tr><td>Warning</td><td>#B45309</td><td>Delayed, approaching turn, caution</td></tr>
+            <tr><td>Error</td><td>#B42318</td><td>Errors, missed turn, destructive actions</td></tr>
+            <tr><td>Information</td><td>#33507C</td><td>Neutral notices, "Paused" status (soft #E8EEF7)</td></tr>
+            <tr><td>Background</td><td>#F7FAF9</td><td>App canvas behind all surfaces</td></tr>
+            <tr><td>Surface</td><td>#FFFFFF</td><td>Base surface for sheets, inputs, bars</td></tr>
+            <tr><td>Card</td><td>#FFFFFF</td><td>Primary cards (nested/subtle card tint #FBFDFC)</td></tr>
+            <tr><td>Border</td><td>#DFE8E4</td><td>Dividers, card and input borders</td></tr>
+            <tr><td>Disabled</td><td>#E7EDEB</td><td>Disabled surface (disabled text #9FB0AA)</td></tr>
+            <tr><td>Text - primary</td><td>#17201D</td><td>Headings and primary body text</td></tr>
+            <tr><td>Text - secondary</td><td>#5C6B66</td><td>Muted secondary text, captions, labels</td></tr>
+            <tr><td>Text - disabled</td><td>#9FB0AA</td><td>Disabled labels and placeholder text</td></tr>
+            <tr><td>Text - on primary</td><td>#FFFFFF</td><td>Text/icons on primary and dark fills</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;"><strong>Contrast rule:</strong> all text/background pairings meet WCAG AA (>= 4.5:1 body, >= 3:1 large). Status is conveyed by <em>color + text + icon</em> together.</p>
+    </section>
+
+    <section id="typography">
+      <h2>4. Typography</h2>
+      <p>Typeface: <strong>Inter</strong> (system fallback: system-ui, Segoe UI, sans-serif). Chosen for exceptional legibility at small sizes and full weight range. Base body line-height 1.6.</p>
+      <div class="specimen"><div class="demo" style="font-size:64px;font-weight:800;">Display</div><div class="spec">Display / H1 - clamp(40-76px), weight 800, line-height 0.95. App title, hero.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:34px;font-weight:800;">Section heading</div><div class="spec">H2 - clamp(25-38px), weight 800, line-height 1.1.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:20px;font-weight:800;">Subsection</div><div class="spec">H3 - 20px, weight 800.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:21px;color:#5c6b66;">Lead / subtitle text for context</div><div class="spec">Lead - 21px, muted, weight 400.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:16px;">Body text - the default reading size across the app.</div><div class="spec">Body - 16px, weight 400, line-height 1.6.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:15px;font-weight:800;letter-spacing:0.01em;color:#0f766e;">I'm on my way</div><div class="spec">Button text - 15px, weight 800, line-height 1.0, letter-spacing +0.01em. (SM 13px, LG 17px.)</div></div>
+      <div class="specimen"><div class="demo" style="font-size:13px;color:#5c6b66;">Updated just now &middot; caption text</div><div class="spec">Caption - 13px, weight 400, muted, line-height 1.4. Timestamps, helper and supporting text.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:13px;text-transform:uppercase;letter-spacing:0.04em;color:#5c6b66;font-weight:700;">Overline label</div><div class="spec">Label / Overline - 13px, weight 700, uppercase, letter-spacing +0.04em.</div></div>
+      <div class="specimen"><div class="demo" style="font-size:48px;font-weight:800;color:#0f766e;">A-24</div><div class="spec">Token numeral - oversized, weight 800, line-height 1.0. The single most important element on the live screen.</div></div>
+      <h4>Rules</h4>
+      <ul>
+        <li>Weights in use: 400 (body/caption), 700 (labels/emphasis), 800 (headings/buttons/tokens).</li>
+        <li><strong>Line-height:</strong> Display 0.95; headings (H2/H3) 1.1; body 1.6; caption/label 1.4; button text and token numerals 1.0.</li>
+        <li><strong>Letter-spacing:</strong> headings and body use normal (0); overline/labels +0.04em (uppercase); button text +0.01em; token numerals 0. Never track body text tighter than 0.</li>
+        <li>Respects OS Dynamic Type / font scaling; layouts must not break when text scales up.</li>
+        <li>Never rely on weight or size alone to convey status - pair with color + text.</li>
+      </ul>
+    </section>
+
+    <section id="spacing">
+      <h2>5. Spacing</h2>
+      <p>A 4-point base scale. Component padding and layout gaps snap to these steps for vertical rhythm.</p>
+      <div class="space-row"><span class="space-label">space-1 / 4px</span><span class="space-bar" style="width:4px"></span></div>
+      <div class="space-row"><span class="space-label">space-2 / 8px</span><span class="space-bar" style="width:8px"></span></div>
+      <div class="space-row"><span class="space-label">space-3 / 12px</span><span class="space-bar" style="width:12px"></span></div>
+      <div class="space-row"><span class="space-label">space-4 / 16px</span><span class="space-bar" style="width:16px"></span></div>
+      <div class="space-row"><span class="space-label">space-5 / 20px</span><span class="space-bar" style="width:20px"></span></div>
+      <div class="space-row"><span class="space-label">space-6 / 24px</span><span class="space-bar" style="width:24px"></span></div>
+      <div class="space-row"><span class="space-label">space-8 / 32px</span><span class="space-bar" style="width:32px"></span></div>
+      <div class="space-row"><span class="space-label">space-10 / 40px</span><span class="space-bar" style="width:40px"></span></div>
+      <div class="space-row"><span class="space-label">space-14 / 56px</span><span class="space-bar" style="width:56px"></span></div>
+      <ul>
+        <li>Card inner padding: 16-28px. Section padding: 28px (22px on mobile).</li>
+        <li>Default gap between related elements: 12-14px.</li>
+        <li>Minimum touch target: 44x44px regardless of visual size.</li>
+      </ul>
+    </section>
+
+    <section id="radius">
+      <h2>6. Radius</h2>
+      <div class="grid-4">
+        <div class="radius-demo" style="border-radius:8px;">8px</div>
+        <div class="radius-demo" style="border-radius:12px;">12px</div>
+        <div class="radius-demo" style="border-radius:14px;">14px</div>
+        <div class="radius-demo" style="border-radius:18px;">18px</div>
+        <div class="radius-demo" style="border-radius:999px;">Pill 999px</div>
+      </div>
+      <ul>
+        <li><code>radius-sm 8px</code> - skeletons, small chips, code.</li>
+        <li><code>radius-md 12px</code> - buttons, inputs, banners, nodes.</li>
+        <li><code>radius-lg 14px</code> - mini-cards, callouts, inner surfaces.</li>
+        <li><code>radius-xl 18px</code> - primary cards, sheets, sections.</li>
+        <li><code>radius-full 999px</code> - pills, status badges, avatars.</li>
+      </ul>
+    </section>
+
+    <section id="shadow">
+      <h2>7. Shadows &amp; Elevation</h2>
+      <p>Elevation is subtle and cool-toned to keep surfaces calm. Shadows signal layering, never decoration.</p>
+      <div class="grid-4">
+        <div class="elev e0">E0 - none<br><small>flat, inline</small></div>
+        <div class="elev e1">E1 - low<br><small>rows, chips</small></div>
+        <div class="elev e2">E2 - card<br><small>cards, tab bar</small></div>
+        <div class="elev e3">E3 - raised<br><small>sheets, dialogs</small></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>elevation-0</code></td><td>none</td><td>Inline elements, list separators</td></tr>
+            <tr><td><code>elevation-1</code></td><td>0 2px 6px rgba(23,32,29,0.06)</td><td>Queue rows, chips</td></tr>
+            <tr><td><code>elevation-2</code></td><td>0 8px 20px rgba(23,32,29,0.08)</td><td>Cards, tab bar</td></tr>
+            <tr><td><code>elevation-3</code></td><td>0 18px 45px rgba(23,32,29,0.10)</td><td>Bottom sheets, modals, "Your Turn"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="icon">
+      <h2>8. Iconography</h2>
+      <div class="grid">
+        <div class="mini-card"><h4>Style</h4><ul><li>Rounded, 2px stroke, outline-first for a soft, medical-friendly feel.</li><li>24px grid; 20px and 28px secondary sizes.</li><li>Filled variant reserved for the active nav tab and the "Called" state.</li></ul></div>
+        <div class="mini-card"><h4>Core set (queue-scoped)</h4><ul><li>Token, clock/ETA, people-ahead, doctor status, bell/notification.</li><li>Check-in, arrived, called, paused, missed.</li><li>Home, appointments, alerts, profile, caregiver link.</li></ul></div>
+      </div>
+      <ul>
+        <li>Icons always accompany a text label for status - never stand alone to convey meaning.</li>
+        <li>Minimum tappable icon area 44x44px even at 24px visual size.</li>
+        <li>Inherit text color by default; use semantic color only to reinforce status.</li>
+      </ul>
+    </section>
+
+    <section id="illustration">
+      <h2>9. Illustration</h2>
+      <div class="grid">
+        <div class="mini-card"><h4>Purpose</h4><p>Illustration appears only in empty states and onboarding to reassure - never as decoration on dense screens. It carries the calm, human brand tone.</p></div>
+        <div class="mini-card"><h4>Style</h4><ul><li>Simple, rounded, flat shapes in the teal family with soft neutral accents.</li><li>Inclusive and age-neutral; no clinical or distressing imagery.</li><li>Light line weight matching iconography.</li></ul></div>
+      </div>
+      <ul>
+        <li>Empty-state spot illustrations: "no active queue", "all caught up".</li>
+        <li>Never place illustration behind live data or the token numeral.</li>
+        <li>Must have a text alternative; decorative-only art is marked as such for screen readers.</li>
+      </ul>
+    </section>
+
+    <section id="motion">
+      <h2>10. Motion</h2>
+      <p>Motion confirms change and guides attention. It is quick, purposeful, and calm - and always respects "reduce motion".</p>
+      <div class="grid-3">
+        <div class="ease-box"><h4>Fast</h4><div>120ms</div><div class="curve">ease-out</div><p>Taps, toggles, pressed states.</p></div>
+        <div class="ease-box"><h4>Standard</h4><div>200ms</div><div class="curve">cubic-bezier(.2,.8,.2,1)</div><p>Card/sheet enter, list updates.</p></div>
+        <div class="ease-box"><h4>Emphasis</h4><div>320ms</div><div class="curve">ease-in-out</div><p>"Your Turn" reveal, key transitions.</p></div>
+      </div>
+      <h4>Named motion patterns</h4>
+      <ul>
+        <li><strong>Screen transitions:</strong> push/pop slide at 200ms standard easing; modals and sheets rise from the bottom, dismiss by reverse.</li>
+        <li><strong>Button animation:</strong> 120ms ease-out press (subtle scale/opacity); loading swaps the label for an inline loader without resizing.</li>
+        <li><strong>Queue updates:</strong> position and people-ahead changes cross-fade/slide softly (200ms) so movement registers without alarm.</li>
+        <li><strong>Card animation:</strong> cards enter with a short fade + rise (200ms); list reorders animate position, never flashing.</li>
+        <li><strong>Notification animation:</strong> banners/toasts slide in and auto-dismiss; the "Called" alert uses the 320ms emphasis reveal + haptic.</li>
+        <li><strong>Loading animation:</strong> skeleton shimmer (the only ambient loop) and a single indeterminate spinner for brief waits.</li>
+        <li><strong>Success animation:</strong> a brief 320ms confirmation (check/settle) on arrival confirmed - calm, not celebratory.</li>
+        <li><strong>Error animation:</strong> a short, gentle shake or fade-in on the error surface; never aggressive or repeated.</li>
+      </ul>
+      <h4>General rules</h4>
+      <ul>
+        <li>Queue position changes animate softly (fade/slide) so movement is noticed but not jarring.</li>
+        <li>The "Called" screen uses a single deliberate emphasis transition + haptic - the one moment motion is loud.</li>
+        <li>Honor <code>prefers-reduced-motion</code>: replace movement with instant state changes and cross-fades.</li>
+        <li>No infinite or purely decorative animation; skeleton shimmer is the only ambient motion.</li>
+      </ul>
+    </section>
+
+    <section id="components">
+      <h2>11. Component Foundations</h2>
+      <p>Each component is specified by purpose, anatomy, states, variants, sizes, usage, and accessibility. All components are drawn from the Phase 1 / Phase 2 flows - nothing speculative.</p>
+
+      <div class="spec-block">
+        <h3>11.1 Button</h3>
+        <div class="demo-area">
+          <span class="btn primary">I'm on my way</span>
+          <span class="btn secondary">Cancel</span>
+          <span class="btn tertiary">Not now</span>
+          <span class="btn danger">Leave queue</span>
+          <span class="btn primary sm">Small</span>
+          <span class="btn primary lg">Large</span>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Trigger the single primary action on a screen, plus supporting/destructive actions.</dd>
+          <dt>Anatomy</dt><dd>Container + label (+ optional leading icon). One primary per screen.</dd>
+          <dt>States</dt><dd>Default, pressed, focus, disabled, loading.</dd>
+          <dt>Variants</dt><dd>Primary, Secondary, Tertiary (text), Danger.</dd>
+          <dt>Sizes</dt><dd>SM (compact), MD (default), LG (primary CTA). Height respects 44px min target.</dd>
+          <dt>Usage</dt><dd>Primary reserved for the key next step (join, on my way, arrived, call next).</dd>
+          <dt>A11y</dt><dd>Real button role, visible focus ring, label describes action, disabled communicated to screen readers.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.2 Status Chips / Badges</h3>
+        <div class="demo-area">
+          <span class="statuspill sp-wait">Waiting</span>
+          <span class="statuspill sp-ready">Get Ready</span>
+          <span class="statuspill sp-turn">Your Turn</span>
+          <span class="statuspill sp-paused">Paused</span>
+          <span class="statuspill sp-missed">Missed</span>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Communicate queue/doctor status at a glance with a standardized vocabulary.</dd>
+          <dt>Anatomy</dt><dd>Rounded container + text (+ optional dot/icon).</dd>
+          <dt>States</dt><dd>Static per status; no interactive states.</dd>
+          <dt>Variants</dt><dd>Waiting, Get Ready, Your Turn, Paused, Missed.</dd>
+          <dt>Sizes</dt><dd>Single size; scales with Dynamic Type.</dd>
+          <dt>Usage</dt><dd>Same vocabulary everywhere; one status pill per context.</dd>
+          <dt>A11y</dt><dd>Text carries meaning; color is reinforcement only. AA contrast on all fills.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.3 Token Display</h3>
+        <div class="demo-area">
+          <div style="text-align:center;"><div style="font-size:48px;font-weight:800;color:#0f766e;">A-24</div><div style="color:#5c6b66;font-size:13px;">Your token</div></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Show the patient's queue token as the hero element of the live screen.</dd>
+          <dt>Anatomy</dt><dd>Oversized numeral + small caption label.</dd>
+          <dt>States</dt><dd>Active, called (emphasis), completed (muted).</dd>
+          <dt>Variants</dt><dd>Patient token, current-serving token.</dd>
+          <dt>Sizes</dt><dd>Hero (live screen), inline (rows, history-free contexts).</dd>
+          <dt>Usage</dt><dd>Never more than one hero token per screen; largest element by design.</dd>
+          <dt>A11y</dt><dd>Announced with context ("Your token A-24"); not conveyed by size alone.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.4 Live Status Card</h3>
+        <div class="demo-area" style="display:block;max-width:300px;">
+          <div class="listrow current" style="justify-content:space-between;"><span>Token A-24</span><span class="statuspill sp-wait">Waiting</span></div>
+          <div class="listrow">Now serving <strong>A-19</strong></div>
+          <div class="listrow">5 ahead <span class="statuspill" style="background:#eef2f0;color:#45524d;">~25 min</span></div>
+          <span class="btn primary" style="display:block;margin-top:8px;">I'm on my way</span>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>The home surface: token, current token, people ahead, ETA, doctor status, primary action.</dd>
+          <dt>Anatomy</dt><dd>Token hero + status pill + metrics rows + "last updated" + one primary action.</dd>
+          <dt>States</dt><dd>Loading (skeleton), live, reconnecting, paused, called.</dd>
+          <dt>Variants</dt><dd>Patient view, caregiver view (labeled "for [patient]").</dd>
+          <dt>Sizes</dt><dd>Full-screen primary card; adapts to phone widths.</dd>
+          <dt>Usage</dt><dd>At most three numbers + one action; ETA shown as an honest range.</dd>
+          <dt>A11y</dt><dd>Logical reading order token &rarr; status &rarr; action; live-region updates announced politely.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.5 Text Fields &amp; OTP</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="field" style="max-width:280px;">Phone or email</div>
+          <div class="field focus" style="max-width:280px;margin-top:8px;">dev@example.com</div>
+          <div class="field error" style="max-width:280px;margin-top:8px;">Invalid code</div>
+          <div class="otp" style="margin-top:10px;"><span>4</span><span>1</span><span>9</span><span>2</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Collect identity (login), verification code, and booking details.</dd>
+          <dt>Anatomy</dt><dd>Label + field (+ helper/error text). OTP = grouped single-character cells.</dd>
+          <dt>States</dt><dd>Default, focus, filled, error, disabled.</dd>
+          <dt>Variants</dt><dd>Text, email/phone, numeric OTP.</dd>
+          <dt>Sizes</dt><dd>Single comfortable height (>= 44px), full-width on mobile.</dd>
+          <dt>Usage</dt><dd>Inline errors with recovery (resend code or contact reception); never dead-end.</dd>
+          <dt>A11y</dt><dd>Labels tied to inputs, error text linked and announced, numeric keypad for OTP.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.6 Notification &amp; Banner</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="banner info">Queue opened - you're in line.</div>
+          <div class="banner warn">Reconnecting - showing last known status.</div>
+          <div class="banner success">Arrival confirmed. We'll call you.</div>
+          <div class="banner error">You missed your turn - tap to keep your place.</div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Communicate queue events (push) and in-app status (banner/toast).</dd>
+          <dt>Anatomy</dt><dd>Icon + message (+ optional action). Deep-links to live status.</dd>
+          <dt>States</dt><dd>Info, warning, success, error.</dd>
+          <dt>Variants</dt><dd>Push notification, inline banner, transient toast.</dd>
+          <dt>Sizes</dt><dd>Full-width banner; standard OS push.</dd>
+          <dt>Usage</dt><dd>Tiered + de-duplicated; only "Called" overrides quiet hours.</dd>
+          <dt>A11y</dt><dd>Announced via live region; not color-only; critical alert adds sound + haptic.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.7 List Row (Queue Board)</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="listrow current"><span>A-19 - in room</span><span class="statuspill sp-turn">Serving</span></div>
+          <div class="listrow"><span>A-20 - arrived</span><span class="statuspill sp-wait">Next</span></div>
+          <div class="listrow"><span>A-21 - remote</span><span class="statuspill sp-wait">Waiting</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Staff queue board and any ordered patient list.</dd>
+          <dt>Anatomy</dt><dd>Token + arrival state + status pill (+ row actions on staff).</dd>
+          <dt>States</dt><dd>Default, current (highlighted), arrived, missed, completed.</dd>
+          <dt>Variants</dt><dd>Patient (read-only), staff (actionable).</dd>
+          <dt>Sizes</dt><dd>Comfortable single-line; wraps gracefully.</dd>
+          <dt>Usage</dt><dd>Current patient always visually distinct; actions kept low-effort.</dd>
+          <dt>A11y</dt><dd>Row semantics, action labels explicit, current row announced.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.8 Bottom Navigation</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="tabbar" style="max-width:320px;">
+            <div class="tab active">Home</div>
+            <div class="tab">Appointments</div>
+            <div class="tab">Alerts</div>
+            <div class="tab">Profile</div>
+          </div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Top-level patient navigation; thumb-reachable.</dd>
+          <dt>Anatomy</dt><dd>Icon + label per tab; active tab uses filled icon + accent.</dd>
+          <dt>States</dt><dd>Active, inactive, focus.</dd>
+          <dt>Variants</dt><dd>Patient tab bar; staff single-surface (board + overlays).</dd>
+          <dt>Sizes</dt><dd>Fixed height; targets >= 44px.</dd>
+          <dt>Usage</dt><dd>Home defaults to live status during an active queue.</dd>
+          <dt>A11y</dt><dd>Selected state announced; labels always visible (not icon-only).</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.9 State Blocks (Empty / Loading / Success / Error)</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="skel big"></div><div class="skel"></div><div class="skel" style="width:80%"></div>
+          <div class="banner success" style="margin-top:10px;">Checked in - we'll call you.</div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Define every non-happy screen so nothing feels broken or blank.</dd>
+          <dt>Anatomy</dt><dd>Illustration/skeleton + message + next action.</dd>
+          <dt>States</dt><dd>Empty, loading (skeleton), success, error.</dd>
+          <dt>Variants</dt><dd>No active queue, joining, arrival confirmed, couldn't load.</dd>
+          <dt>Sizes</dt><dd>Fills content area; preserves layout while loading.</dd>
+          <dt>Usage</dt><dd>Skeletons over spinners; empty states nudge the next useful action.</dd>
+          <dt>A11y</dt><dd>Loading + errors announced; last-known data kept visible on failure.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.10 Search Bar</h3>
+        <div class="demo-area">
+          <div class="searchbar"><span class="mag">&#128269;</span> Search clinics or doctors</div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Filter clinics and doctors when selecting where to book or check in.</dd>
+          <dt>Anatomy</dt><dd>Leading search icon + input + optional clear affordance.</dd>
+          <dt>States</dt><dd>Empty, focus, typing, results, no-results, disabled.</dd>
+          <dt>Variants</dt><dd>Inline (in a list header), full-width (dedicated search screen).</dd>
+          <dt>Sizes</dt><dd>Single comfortable height (>= 44px); full-width on mobile.</dd>
+          <dt>Usage Rules</dt><dd>Only where a list is long enough to warrant filtering; never as global navigation. No-results state offers a next step.</dd>
+          <dt>Accessibility Rules</dt><dd>Labeled input, search role, results count announced via live region, clear button has an explicit label.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.11 Generic Card</h3>
+        <div class="demo-area">
+          <div class="infocard"><div class="body"><div class="t">Card title</div><div class="s">Supporting description text.</div></div></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Base container that groups related content; parent pattern for all specialized cards.</dd>
+          <dt>Anatomy</dt><dd>Surface + optional media/icon + title + body (+ optional action).</dd>
+          <dt>States</dt><dd>Default, pressed (if tappable), selected, disabled.</dd>
+          <dt>Variants</dt><dd>Static, tappable, selectable. Specialized by Queue / Doctor / Clinic cards.</dd>
+          <dt>Sizes</dt><dd>Fluid width; padding 14-16px; radius-lg (14px).</dd>
+          <dt>Usage Rules</dt><dd>One idea per card; avoid nesting cards more than one level. Elevation E1-E2.</dd>
+          <dt>Accessibility Rules</dt><dd>If tappable, exposes a button/link role and an accessible name from its title.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.12 Queue Card</h3>
+        <div class="demo-area" style="display:block;max-width:300px;">
+          <div class="listrow current"><span>Token A-24</span><span class="statuspill sp-wait">Waiting</span></div>
+          <div class="listrow">Now serving <strong>A-19</strong> &middot; 5 ahead &middot; ~25 min</div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Compact queue summary for a patient's position; specialization of the Live Status Card (see 11.4).</dd>
+          <dt>Anatomy</dt><dd>Token + status pill + current-token/people-ahead/ETA + last-updated.</dd>
+          <dt>States</dt><dd>Waiting, get-ready, called, paused, missed, reconnecting.</dd>
+          <dt>Variants</dt><dd>Home hero (full Live Status Card), compact card (list/summary), caregiver-labeled.</dd>
+          <dt>Sizes</dt><dd>Hero (full width) and compact (list item).</dd>
+          <dt>Usage Rules</dt><dd>Reuses Live Status Card content rules: at most three numbers + one action; ETA as an honest range.</dd>
+          <dt>Accessibility Rules</dt><dd>Reading order token &rarr; status &rarr; metrics; live-region updates announced politely.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.13 Doctor Card</h3>
+        <div class="demo-area">
+          <div class="infocard"><span class="avatar">DR</span><div class="body"><div class="t">Dr. Rao</div><div class="s">General Medicine</div></div><span class="statuspill sp-turn">Active</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Present a doctor for selection during booking and show live consultation status.</dd>
+          <dt>Anatomy</dt><dd>Avatar + name + specialty + status pill (+ select affordance).</dd>
+          <dt>States</dt><dd>Default, selected, active/delayed/paused status, unavailable.</dd>
+          <dt>Variants</dt><dd>Selectable (booking list), read-only (live status context).</dd>
+          <dt>Sizes</dt><dd>List row and compact card.</dd>
+          <dt>Usage Rules</dt><dd>Non-clinical info only (name, specialty, status). No ratings, notes, or records - out of scope.</dd>
+          <dt>Accessibility Rules</dt><dd>Avatar decorative with name as accessible label; status conveyed by text + color; selectable exposes selected state.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.14 Clinic / Facility Card</h3>
+        <div class="demo-area">
+          <div class="infocard"><span class="avatar">MC</span><div class="body"><div class="t">Marina Clinic</div><div class="s">Downtown &middot; Open now</div></div></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Present a clinic/facility for selection when booking or checking in. (Fulfils the "hospital card" request without any hospital-management surface.)</dd>
+          <dt>Anatomy</dt><dd>Facility mark/initials + name + location + open/closed indicator (+ select).</dd>
+          <dt>States</dt><dd>Default, selected, open, closed, unavailable.</dd>
+          <dt>Variants</dt><dd>Selectable (booking), read-only (context header).</dd>
+          <dt>Sizes</dt><dd>List row and compact card.</dd>
+          <dt>Usage Rules</dt><dd>Identity and availability only - name, location, hours. No departments, bed, or admin data (scope guard).</dd>
+          <dt>Accessibility Rules</dt><dd>Accessible name from clinic name; open/closed stated in text, not color alone.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.15 Avatar</h3>
+        <div class="demo-area">
+          <span class="avatar sm">MA</span>
+          <span class="avatar">DR</span>
+          <span class="avatar lg">MC</span>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Represent a person or facility compactly (patient, caregiver, doctor, clinic).</dd>
+          <dt>Anatomy</dt><dd>Circular container with initials or a simple mark; optional status ring.</dd>
+          <dt>States</dt><dd>Default, with-status, placeholder (no image).</dd>
+          <dt>Variants</dt><dd>Initials, mark. Entity types: person, facility.</dd>
+          <dt>Sizes</dt><dd>SM 32px, MD 44px, LG 64px.</dd>
+          <dt>Usage Rules</dt><dd>Decorative support for a labeled entity; never the sole identifier of a person.</dd>
+          <dt>Accessibility Rules</dt><dd>Treated as decorative when a text label is adjacent; otherwise given an accessible name.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.16 App Bar</h3>
+        <div class="demo-area">
+          <div class="appbar"><span class="lead">&#8592; Back</span><span>Book appointment</span><span class="trail">Help</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Screen-level top bar: context title, back/close, and at most one contextual action.</dd>
+          <dt>Anatomy</dt><dd>Leading (back/close) + title + optional single trailing action.</dd>
+          <dt>States</dt><dd>Default, scrolled (elevated), with-action, disabled action.</dd>
+          <dt>Variants</dt><dd>Root (title only), sub-screen (back), modal (close).</dd>
+          <dt>Sizes</dt><dd>Standard height; title truncates with ellipsis.</dd>
+          <dt>Usage Rules</dt><dd>One title, at most one trailing action; never competes with the screen's primary button.</dd>
+          <dt>Accessibility Rules</dt><dd>Title is the screen heading; back/close have explicit labels and >= 44px targets.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.17 Tabs</h3>
+        <div class="demo-area">
+          <div class="segtabs"><span class="seg active">Upcoming</span><span class="seg">Check-in</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Switch between peer views within one screen (distinct from bottom-tab navigation, 11.8).</dd>
+          <dt>Anatomy</dt><dd>Segmented control or underline tabs + labels; one selected at a time.</dd>
+          <dt>States</dt><dd>Active, inactive, focus, disabled.</dd>
+          <dt>Variants</dt><dd>Segmented (2-3 items), underline (scrollable).</dd>
+          <dt>Sizes</dt><dd>Single height; labels always visible.</dd>
+          <dt>Usage Rules</dt><dd>Use for 2-4 closely related views; never for primary navigation or long lists.</dd>
+          <dt>Accessibility Rules</dt><dd>Tablist/tab/tabpanel semantics, selected state announced, arrow-key movement supported.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.18 Progress Indicators</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="progress"><span style="width:60%"></span></div>
+          <div class="steps" style="margin-top:12px;"><span class="dot done"></span><span class="dot done"></span><span class="dot"></span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Show determinate progress (multi-step booking) or position within a short flow.</dd>
+          <dt>Anatomy</dt><dd>Linear track + fill, or a row of step dots with a current marker.</dd>
+          <dt>States</dt><dd>Determinate (known %), stepped (step n of m), complete.</dd>
+          <dt>Variants</dt><dd>Linear bar, step dots.</dd>
+          <dt>Sizes</dt><dd>Full-width bar; compact dot row.</dd>
+          <dt>Usage Rules</dt><dd>Use determinate progress when the total is known; use a Loader (11.19) when it is not.</dd>
+          <dt>Accessibility Rules</dt><dd>Exposes progressbar role with value/min/max or "step n of m" as text.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.19 Loaders</h3>
+        <div class="demo-area">
+          <div class="spinner" role="img" aria-label="Loading"></div>
+          <span style="color:#5c6b66;font-size:14px;">Loading live status...</span>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Indicate indeterminate, short waits (fetching live status, joining queue).</dd>
+          <dt>Anatomy</dt><dd>Circular indeterminate indicator + optional short label.</dd>
+          <dt>States</dt><dd>Active only; resolves to content, success, or error.</dd>
+          <dt>Variants</dt><dd>Inline (in a button/row), block (centered on a panel).</dd>
+          <dt>Sizes</dt><dd>SM (inline ~20px), MD (block ~28px).</dd>
+          <dt>Usage Rules</dt><dd>Prefer skeletons (11.20) for full-screen content loads; use a loader for brief, bounded actions. Honors reduce-motion.</dd>
+          <dt>Accessibility Rules</dt><dd>Exposed as a busy/loading status and announced; paired with a text cue, not spin alone.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.20 Skeleton Screens</h3>
+        <div class="demo-area" style="display:block;">
+          <div class="skel big"></div><div class="skel"></div><div class="skel" style="width:80%"></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Placeholder layout during content load so the screen never collapses or flashes blank.</dd>
+          <dt>Anatomy</dt><dd>Neutral shapes mirroring the real layout (token, rows, action).</dd>
+          <dt>States</dt><dd>Loading; replaced by real content, empty, or error.</dd>
+          <dt>Variants</dt><dd>Live-status skeleton, list skeleton, card skeleton.</dd>
+          <dt>Sizes</dt><dd>Matches the target layout it stands in for.</dd>
+          <dt>Usage Rules</dt><dd>Default for first content load; preserve final layout to avoid shift. Shimmer is the only ambient motion.</dd>
+          <dt>Accessibility Rules</dt><dd>Marked as a busy/loading region; not announced element-by-element; reduce-motion disables shimmer.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.21 Dialog</h3>
+        <div class="demo-area">
+          <div class="dialog"><div style="font-weight:800;">Leave the queue?</div><p style="font-size:14px;color:#5c6b66;margin:6px 0 12px;">You'll lose your current place in line.</p><span class="btn secondary sm">Stay</span> <span class="btn danger sm">Leave</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Interrupt for a decision or confirmation that must not be missed (e.g. leaving the queue, closing a session with waiting patients).</dd>
+          <dt>Anatomy</dt><dd>Title + body + up to two actions (primary + secondary). Scrim behind.</dd>
+          <dt>States</dt><dd>Open, closing; action pressed/disabled.</dd>
+          <dt>Variants</dt><dd>Confirmation, destructive confirmation, informational.</dd>
+          <dt>Sizes</dt><dd>Centered, max ~320px; responsive to small screens.</dd>
+          <dt>Usage Rules</dt><dd>Reserve for consequential decisions; never for routine info (use Snackbar/Toast). At most two actions.</dd>
+          <dt>Accessibility Rules</dt><dd>Focus trapped, dialog role + labelled title, Escape/close available, focus returns to trigger on close.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.22 Bottom Sheet</h3>
+        <div class="demo-area">
+          <div class="sheet"><div class="grip"></div><div style="font-weight:800;margin-bottom:6px;">Confirm arrival</div><div class="listrow">I'm here now</div><div class="listrow">Running 5 min late</div></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Present contextual choices or a short secondary task without leaving the current screen.</dd>
+          <dt>Anatomy</dt><dd>Grip handle + optional title + list of options/content. Scrim behind.</dd>
+          <dt>States</dt><dd>Collapsed, expanded, dismissing.</dd>
+          <dt>Variants</dt><dd>Options list, form, informational.</dd>
+          <dt>Sizes</dt><dd>Content-height; caps at a portion of the viewport, then scrolls internally.</dd>
+          <dt>Usage Rules</dt><dd>Thumb-friendly alternative to a dialog for choices; dismiss by swipe-down or scrim tap. Not for critical confirmations (use Dialog).</dd>
+          <dt>Accessibility Rules</dt><dd>Focus moves into the sheet, dismiss is keyboard/AT-reachable, background inert while open.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.23 Snackbar</h3>
+        <div class="demo-area">
+          <div class="snackbar">Place held. <span class="action">Undo</span></div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Brief, low-priority confirmation of an action, with an optional single undo/action.</dd>
+          <dt>Anatomy</dt><dd>Short message + optional single action; auto-dismisses.</dd>
+          <dt>States</dt><dd>Entering, visible, auto-dismissing, action-pressed.</dd>
+          <dt>Variants</dt><dd>Message-only, message + action.</dd>
+          <dt>Sizes</dt><dd>Single line (wraps to two); anchored near the bottom, above the tab bar.</dd>
+          <dt>Usage Rules</dt><dd>One at a time; never for errors that need attention (use a banner/dialog). At most one action.</dd>
+          <dt>Accessibility Rules</dt><dd>Announced politely via live region; if an action exists, the display time is adequate or the action is also reachable elsewhere.</dd>
+        </dl>
+      </div>
+
+      <div class="spec-block">
+        <h3>11.24 Toast</h3>
+        <div class="demo-area">
+          <div class="banner success" style="max-width:300px;">Arrival confirmed.</div>
+        </div>
+        <dl class="spec-grid">
+          <dt>Purpose</dt><dd>Transient, non-blocking status feedback that requires no user action.</dd>
+          <dt>Anatomy</dt><dd>Icon + short message; no interactive controls.</dd>
+          <dt>States</dt><dd>Entering, visible, auto-dismissing.</dd>
+          <dt>Variants</dt><dd>Info, success, warning (styled from the banner tokens).</dd>
+          <dt>Sizes</dt><dd>Compact; anchored top or bottom, non-overlapping with the App Bar.</dd>
+          <dt>Usage Rules</dt><dd>For acknowledgements only; anything needing a decision or recovery uses a Snackbar action, banner, or dialog. Distinct from a push Notification (11.6).</dd>
+          <dt>Accessibility Rules</dt><dd>Announced politely; not the sole channel for critical information; color paired with icon + text.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="a11y">
+      <h2>12. Accessibility</h2>
+      <p>Healthcare-friendly for all ages is a system requirement. Targets WCAG AA, consistent with Phase 1 / Phase 2.</p>
+      <div class="grid">
+        <div class="mini-card"><h4>Color &amp; contrast</h4><ul><li>AA contrast on all text and UI.</li><li>Status = color + text + icon, never color alone.</li></ul></div>
+        <div class="mini-card"><h4>Type &amp; touch</h4><ul><li>Supports Dynamic Type; layouts survive scaling.</li><li>Minimum 44x44px touch targets.</li></ul></div>
+        <div class="mini-card"><h4>Screen readers</h4><ul><li>Labels on token, status, actions.</li><li>Live regions for queue updates and alerts.</li></ul></div>
+        <div class="mini-card"><h4>Motion &amp; input</h4><ul><li>Honors reduce-motion.</li><li>Full one-handed operation; RTL-ready.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="responsive">
+      <h2>13. Responsive Rules</h2>
+      <ul>
+        <li><strong>Mobile-first:</strong> designed for one-handed phone use; primary actions sit in the lower third.</li>
+        <li><strong>Breakpoint:</strong> single reflow at <code>760px</code> - multi-column grids collapse to one column; sections reduce padding.</li>
+        <li><strong>Fluid type:</strong> display and headings use clamp() so they scale with viewport without breaking.</li>
+        <li><strong>Content width:</strong> capped at <code>1120px</code> for tablet/large screens; centered with comfortable gutters.</li>
+        <li><strong>Wrapping:</strong> pill rows, tab bars, and flows wrap gracefully; tables scroll horizontally inside their own container.</li>
+        <li><strong>No horizontal page scroll:</strong> the body never scrolls sideways; only wide tables scroll within themselves.</li>
+      </ul>
+    </section>
+
+    <section id="dark">
+      <h2>14. Dark Theme</h2>
+      <p>A first-class dark theme for low-light clinics and evening use. Same tokens, remapped for a calm dark surface with a brightened teal accent that keeps AA contrast.</p>
+      <div class="dark-preview">
+        <h4>Dark preview</h4>
+        <div class="d-card">
+          <div class="d-accent" style="font-size:40px;">A-24</div>
+          <div class="d-muted" style="font-size:13px;">Your token</div>
+          <div style="margin-top:8px;">Now serving <span class="d-accent">A-19</span> &middot; <span class="d-muted">5 ahead &middot; ~25 min</span></div>
+          <span style="display:inline-block;margin-top:10px;background:#123b34;color:#4fd6c2;border:1px solid #1d5b50;border-radius:10px;padding:10px 16px;font-weight:800;">I'm on my way</span>
+        </div>
+        <div class="dark-swatches">
+          <div class="ds"><div class="c" style="background:#0c1512"></div><div class="t">bg #0C1512</div></div>
+          <div class="ds"><div class="c" style="background:#12201b"></div><div class="t">surface #12201B</div></div>
+          <div class="ds"><div class="c" style="background:#22332c"></div><div class="t">line #22332C</div></div>
+          <div class="ds"><div class="c" style="background:#4fd6c2"></div><div class="t">accent #4FD6C2</div></div>
+          <div class="ds"><div class="c" style="background:#e6efeb"></div><div class="t">text #E6EFEB</div></div>
+          <div class="ds"><div class="c" style="background:#8ba098"></div><div class="t">muted #8BA098</div></div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Token</th><th>Light</th><th>Dark</th></tr></thead>
+          <tbody>
+            <tr><td>bg</td><td>#F7FAF9</td><td>#0C1512</td></tr>
+            <tr><td>surface / card</td><td>#FFFFFF</td><td>#12201B</td></tr>
+            <tr><td>line</td><td>#DFE8E4</td><td>#22332C</td></tr>
+            <tr><td>text</td><td>#17201D</td><td>#E6EFEB</td></tr>
+            <tr><td>muted</td><td>#5C6B66</td><td>#8BA098</td></tr>
+            <tr><td>accent</td><td>#0F766E</td><td>#4FD6C2</td></tr>
+            <tr><td>accent-soft</td><td>#E3F5F2</td><td>#123B34</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Semantic hues shift to brighter, desaturated variants to preserve AA on dark surfaces.</li>
+        <li>Elevation uses lighter surface tints rather than heavier shadows in dark mode.</li>
+        <li>Theme follows the OS setting by default; never traps the user in one theme.</li>
+      </ul>
+    </section>
+
+    <section id="tokens">
+      <h2>15. Design Tokens</h2>
+      <p>Platform-agnostic token reference consolidating the values above. Names are the single source of truth; components reference tokens, not raw values.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Category</th><th>Token</th><th>Value</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td><code>color.accent</code></td><td>#0F766E</td><td>Primary brand / actions</td></tr>
+            <tr><td>Color</td><td><code>color.accent.strong</code></td><td>#134E4A</td><td>Text on soft-teal</td></tr>
+            <tr><td>Color</td><td><code>color.accent.soft</code></td><td>#E3F5F2</td><td>Highlights, pills</td></tr>
+            <tr><td>Color</td><td><code>color.bg</code></td><td>#F7FAF9</td><td>App canvas</td></tr>
+            <tr><td>Color</td><td><code>color.surface</code></td><td>#FFFFFF</td><td>Cards, inputs</td></tr>
+            <tr><td>Color</td><td><code>color.line</code></td><td>#DFE8E4</td><td>Borders, dividers</td></tr>
+            <tr><td>Color</td><td><code>color.text</code></td><td>#17201D</td><td>Primary text</td></tr>
+            <tr><td>Color</td><td><code>color.muted</code></td><td>#5C6B66</td><td>Secondary text</td></tr>
+            <tr><td>Color</td><td><code>color.success</code></td><td>#15803D</td><td>Your Turn / confirmed</td></tr>
+            <tr><td>Color</td><td><code>color.warning</code></td><td>#B45309</td><td>Get Ready / delayed</td></tr>
+            <tr><td>Color</td><td><code>color.danger</code></td><td>#B42318</td><td>Missed / error</td></tr>
+            <tr><td>Type</td><td><code>font.family</code></td><td>Inter</td><td>All text</td></tr>
+            <tr><td>Type</td><td><code>font.weight.regular/label/bold</code></td><td>400 / 700 / 800</td><td>Body / label / heading</td></tr>
+            <tr><td>Type</td><td><code>font.size.body</code></td><td>16px</td><td>Default reading size</td></tr>
+            <tr><td>Type</td><td><code>font.size.token</code></td><td>48px</td><td>Token hero numeral</td></tr>
+            <tr><td>Space</td><td><code>space.1 - space.14</code></td><td>4-56px (4pt base)</td><td>Padding, gaps</td></tr>
+            <tr><td>Radius</td><td><code>radius.sm/md/lg/xl/full</code></td><td>8 / 12 / 14 / 18 / 999px</td><td>Corner rounding</td></tr>
+            <tr><td>Elevation</td><td><code>elevation.0 - 3</code></td><td>none &rarr; 0 18px 45px</td><td>Layering</td></tr>
+            <tr><td>Motion</td><td><code>motion.fast/standard/emphasis</code></td><td>120 / 200 / 320ms</td><td>Transitions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="warning">All tokens are shared with light and dark themes; components must reference token names so a theme swap requires no component changes.</p>
+    </section>
+
+    <section id="summary">
+      <h2>16. System Summary</h2>
+      <p>MyTurn's design system is deliberately small and coherent: one teal-anchored palette, one legible typeface, a 4-point rhythm, gentle elevation, and a component set drawn strictly from the Phase 1 / Phase 2 flows. Every choice serves calm, glanceable clarity for patients of all ages.</p>
+      <div class="callout">One system, one promise: show your place, respect your time, and bring you back at exactly the right moment - in light or dark, on any phone.</div>
+    </section>
+  </main>
+
+  <footer>
+    MyTurn Phase 3 Design System &middot; Built on Phase 1 Baseline v1.0 &amp; Phase 2 UX &middot; Design before code &middot; Scope: live queue companion
+  </footer>
+</body>
+</html>

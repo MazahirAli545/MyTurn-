@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+Frontend/node_modules/
+Backend/node_modules/
+
+# Build output
+dist/
+build/
+Backend/dist/
+Frontend/android/app/build/
+Frontend/ios/build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+Frontend/.env
+Backend/.env
+
+# Native / tooling
+Frontend/ios/Pods/
+*.log
+.DS_Store
+coverage/
+
+# Prisma
+Backend/prisma/*.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+# Local generated caches and nested repository metadata
+.gradle-local/
+**/.gradle-local/
+**/.git/
+.tmp-native/
+# Android build caches and machine-specific files
+**/.gradle/
+**/.cxx/
+**/.kotlin/
+**/.idea/
+**/local.properties

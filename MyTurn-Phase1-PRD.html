@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTurn Phase 1 PRD</title>
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --text: #17201d;
+      --muted: #5c6b66;
+      --card: #ffffff;
+      --line: #dfe8e4;
+      --accent: #0f766e;
+      --accent-soft: #e3f5f2;
+      --warn: #b45309;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 56px 24px 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf8f6 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main, .hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(25px, 3vw, 38px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul, ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li { margin: 6px 0; }
+
+    .subtitle {
+      max-width: 790px;
+      color: var(--muted);
+      font-size: 21px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .meta div, section, .toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta div {
+      padding: 16px;
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .value {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    main { padding: 28px 0 64px; }
+
+    .toc {
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .toc ol {
+      columns: 2;
+      gap: 28px;
+      padding-left: 20px;
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    section {
+      padding: 28px;
+      margin: 18px 0;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: #fbfdfc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: #134e4a;
+      border: 1px solid #b7e2db;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .warning {
+      color: var(--warn);
+      font-weight: 800;
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto 40px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      main, .hero-inner, footer { width: min(100% - 28px, 1120px); }
+      .meta, .grid { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      section { padding: 22px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="eyebrow">Phase 1 Product Requirement Document</div>
+      <h1>MyTurn</h1>
+      <p class="subtitle">A premium healthcare mobile app that helps patients stop waiting outside the doctor's room and arrive only when their turn is near.</p>
+      <div class="pill-row">
+        <span class="pill">Official Baseline v1.0</span>
+        <span class="pill">Status: Approved for Phase 1</span>
+      </div>
+      <div class="meta">
+        <div><span class="label">Product</span><span class="value">MyTurn</span></div>
+        <div><span class="label">Scope</span><span class="value">Live queue companion</span></div>
+        <div><span class="label">Platform</span><span class="value">React Native mobile app</span></div>
+        <div><span class="label">Audience</span><span class="value">International clinics</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Document sections">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#vision">Product Vision</a></li>
+        <li><a href="#problem">Problem Statement</a></li>
+        <li><a href="#existing">Existing Problems</a></li>
+        <li><a href="#users">Target Users</a></li>
+        <li><a href="#personas">User Personas</a></li>
+        <li><a href="#journey">User Journey</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#mvp">MVP Features</a></li>
+        <li><a href="#future">Future Features</a></li>
+        <li><a href="#business">Business Goals</a></li>
+        <li><a href="#metrics">Success Metrics</a></li>
+        <li><a href="#stories">User Stories</a></li>
+        <li><a href="#edge">Edge Cases</a></li>
+        <li><a href="#functional">Functional Requirements</a></li>
+        <li><a href="#nonfunctional">Non-Functional Requirements</a></li>
+        <li><a href="#flow">Product Flow</a></li>
+        <li><a href="#constraints">Constraints</a></li>
+        <li><a href="#assumptions">Assumptions</a></li>
+        <li><a href="#roles">Roles &amp; Access Control</a></li>
+        <li><a href="#audit">Audit Trail</a></li>
+        <li><a href="#data">Data Minimization &amp; Retention</a></li>
+        <li><a href="#acceptance">Acceptance Criteria</a></li>
+        <li><a href="#risks">Risk Register</a></li>
+      </ol>
+    </nav>
+
+    <section id="vision">
+      <h2>1. Product Vision</h2>
+      <p>MyTurn is a premium healthcare mobile experience that gives patients confidence, clarity, and control over when to arrive for their doctor visit.</p>
+      <p>The product transforms the traditional waiting-room experience into a calm, transparent, live queue experience. Patients book or receive an appointment, get a queue token, track the doctor's live queue, see estimated waiting time, and receive timely notifications before their turn.</p>
+      <div class="callout">MyTurn helps patients arrive at the right time, not wait at the wrong place.</div>
+    </section>
+
+    <section id="problem">
+      <h2>2. Problem Statement</h2>
+      <p>Patients often arrive early for doctor appointments and wait physically outside clinics or doctor rooms without knowing how many people are ahead, whether the doctor is delayed, whether they can leave safely, or when they should return.</p>
+      <p>This creates anxiety, overcrowding, wasted time, poor patient satisfaction, and operational pressure on clinic staff.</p>
+    </section>
+
+    <section id="existing">
+      <h2>3. Existing Problems</h2>
+      <ul>
+        <li>Appointment time and actual consultation time are often disconnected.</li>
+        <li>Patients repeatedly ask reception for queue updates.</li>
+        <li>Doctor delays are not clearly communicated.</li>
+        <li>Patients cannot safely step away from the waiting area.</li>
+        <li>Waiting rooms become crowded and stressful.</li>
+        <li>Elderly patients, parents, and working professionals lose significant time.</li>
+        <li>Existing systems often focus on hospital operations, not patient waiting anxiety.</li>
+      </ul>
+    </section>
+
+    <section id="users">
+      <h2>4. Target Users</h2>
+      <div class="pill-row">
+        <span class="pill">Patients</span>
+        <span class="pill">Caregivers</span>
+        <span class="pill">Reception staff</span>
+        <span class="pill">Doctors</span>
+        <span class="pill">Premium clinics</span>
+        <span class="pill">Outpatient departments</span>
+      </div>
+      <p style="margin-top:16px;">Primary market: outpatient clinics, specialist clinics, diagnostic consultation centers, premium clinics, clinic chains, and selected hospital outpatient departments.</p>
+    </section>
+
+    <section id="personas">
+      <h2>5. User Personas</h2>
+      <div class="grid">
+        <div class="mini-card"><h3>Working Professional</h3><p>Needs accurate ETA and reliable notifications to avoid losing work hours at the clinic.</p></div>
+        <div class="mini-card"><h3>Parent</h3><p>Needs to avoid long waits with a restless child and know exactly when to arrive.</p></div>
+        <div class="mini-card"><h3>Elderly Patient</h3><p>Needs large text, simple language, and reduced physical waiting.</p></div>
+        <div class="mini-card"><h3>Receptionist</h3><p>Needs simple queue controls that reduce repeated patient questions.</p></div>
+        <div class="mini-card"><h3>Doctor</h3><p>Needs patients to arrive near their turn without adding workflow complexity.</p></div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <h2>6. User Journey</h2>
+      <ol>
+        <li>Patient books or receives an appointment.</li>
+        <li>Patient receives appointment confirmation and queue token.</li>
+        <li>On appointment day, patient opens MyTurn.</li>
+        <li>Patient sees doctor status, current token, their token, people ahead, and estimated wait.</li>
+        <li>Patient waits remotely if enough time remains.</li>
+        <li>MyTurn sends notification when the turn is approaching.</li>
+        <li>Patient travels to the clinic and confirms arrival.</li>
+        <li>Patient receives final call and enters consultation.</li>
+      </ol>
+    </section>
+
+    <section id="features">
+      <h2>7. Features</h2>
+      <ul>
+        <li>Appointment creation or appointment import</li>
+        <li>Queue token generation</li>
+        <li>Live queue tracking</li>
+        <li>Doctor status display</li>
+        <li>Current token, patient token, and people-ahead count</li>
+        <li>Estimated waiting time</li>
+        <li>Arrival recommendation</li>
+        <li>Push notifications</li>
+        <li>Basic patient check-in</li>
+        <li>Basic staff queue controls</li>
+        <li>Grace handling for missed turn</li>
+      </ul>
+    </section>
+
+    <section id="mvp">
+      <h2>8. MVP Features</h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h3>Patient MVP</h3>
+          <ul>
+            <li>View upcoming appointment</li>
+            <li>View queue token and live queue</li>
+            <li>View current token, people ahead, ETA, and doctor status</li>
+            <li>Receive approaching-turn and called notifications</li>
+            <li>Mark arrived or confirm availability</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h3>Staff MVP</h3>
+          <ul>
+            <li>Create or confirm appointment/token</li>
+            <li>Open and close queue session</li>
+            <li>Call next patient</li>
+            <li>Mark arrived, missed, completed</li>
+            <li>Pause/resume doctor queue</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <h2>9. Future Features</h2>
+      <ul>
+        <li>Caregiver and family accounts</li>
+        <li>SMS or WhatsApp fallback notifications</li>
+        <li>Calendar integration</li>
+        <li>Multi-location clinic support</li>
+        <li>Smarter ETA based on historical consultation patterns</li>
+        <li>Clinic-branded patient experience</li>
+        <li>Multi-language and RTL support</li>
+        <li>Reschedule flow and cancellation slots</li>
+        <li>Integration with existing clinic scheduling systems</li>
+      </ul>
+      <p class="warning">Deferred: payments, insurance, telehealth, chat, medical records, doctor discovery, ratings, triage, pharmacy, lab reports, and hospital management modules.</p>
+    </section>
+
+    <section id="business">
+      <h2>10. Business Goals</h2>
+      <ul>
+        <li>Reduce patient waiting-room frustration.</li>
+        <li>Help clinics offer a premium patient experience.</li>
+        <li>Reduce reception workload from repeated queue inquiries.</li>
+        <li>Improve clinic throughput perception and patient trust.</li>
+        <li>Create a focused SaaS product clinics can adopt without replacing existing systems.</li>
+        <li>Position MyTurn as a lightweight patient experience layer.</li>
+      </ul>
+    </section>
+
+    <section id="metrics">
+      <h2>11. Success Metrics</h2>
+      <div class="grid">
+        <div class="mini-card"><h3>Patient</h3><ul><li>Physical waiting time reduced</li><li>Arrival within recommended window</li><li>Patient satisfaction score</li><li>Missed turn rate</li></ul></div>
+        <div class="mini-card"><h3>Clinic</h3><ul><li>Fewer queue questions at reception</li><li>Staff adoption rate</li><li>Doctor delay visibility</li><li>No-show rate</li></ul></div>
+        <div class="mini-card"><h3>Product</h3><ul><li>ETA accuracy</li><li>Real-time update latency</li><li>Push delivery success</li><li>Queue reconnect success</li></ul></div>
+        <div class="mini-card"><h3>Phase 1 Targets</h3><ul><li>Status understood within 5 seconds</li><li>Queue updates within 3 seconds</li><li>ETA error within 10-15 minutes for MVP</li></ul></div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <h2>12. User Stories</h2>
+      <ul>
+        <li>As a patient, I want to see my token so I know my place in line.</li>
+        <li>As a patient, I want to see the current token so I know how far the queue has moved.</li>
+        <li>As a patient, I want to see estimated wait time so I can decide when to leave.</li>
+        <li>As a patient, I want to know if the doctor is delayed so I do not arrive too early.</li>
+        <li>As a caregiver, I want to track a family member's token so I can help them arrive on time.</li>
+        <li>As reception staff, I want to call the next patient so the queue updates automatically.</li>
+        <li>As reception staff, I want to pause the queue if the doctor is unavailable.</li>
+        <li>As a doctor, I want patients to arrive near their turn, not crowd the waiting area.</li>
+      </ul>
+    </section>
+
+    <section id="edge">
+      <h2>13. Edge Cases</h2>
+      <ul>
+        <li>Doctor is late, paused, unavailable, or called away for emergency.</li>
+        <li>Patient arrives too early, too late, or misses the turn.</li>
+        <li>Consultation takes much longer than average.</li>
+        <li>Queue order changes manually or walk-ins are inserted.</li>
+        <li>Push notification fails or notifications are disabled.</li>
+        <li>Socket disconnects, app is offline, or ETA becomes stale.</li>
+        <li>Clinic staff forgets to update the queue.</li>
+        <li>Patient has multiple appointments on the same day.</li>
+        <li>Patient uses screen reader, large text, low connectivity, or caregiver support.</li>
+      </ul>
+    </section>
+
+    <section id="functional">
+      <h2>14. Functional Requirements</h2>
+      <ul>
+        <li>System shall create or import appointments tied to patient, doctor, clinic, date, and session.</li>
+        <li>System shall generate or assign a queue token.</li>
+        <li>System shall show current token, patient token, people ahead, ETA, and doctor status.</li>
+        <li>System shall update queue state in real time and show last updated state.</li>
+        <li>System shall calculate estimated wait using position and average consultation duration.</li>
+        <li>System shall show wait as a range when accuracy is uncertain.</li>
+        <li>System shall send appointment, queue-started, approaching-turn, called, and missed-turn notifications.</li>
+        <li>System shall prevent duplicate notifications for the same queue event.</li>
+        <li>System shall request OS notification permission at first meaningful use and record the grant state per user.</li>
+        <li>System shall degrade gracefully when notifications are denied, disabled, or undelivered: the in-app live queue remains authoritative, and the patient is prompted to keep MyTurn open near their turn.</li>
+        <li>System shall authenticate every user and authorize each action against the user's role (patient, caregiver, staff).</li>
+        <li>System shall scope all queue, appointment, and audit data to the owning clinic tenant and reject cross-tenant access.</li>
+        <li>System shall record an audit entry for every queue state transition with actor, role, clinic, timestamp, and prior/next status.</li>
+        <li>System shall allow patient or staff to mark arrival.</li>
+        <li>System shall allow staff to open, close, pause, resume, and advance queue sessions.</li>
+      </ul>
+    </section>
+
+    <section id="nonfunctional">
+      <h2>15. Non-Functional Requirements</h2>
+      <ul>
+        <li><strong>Performance:</strong> Queue updates should appear within 3 seconds under normal conditions.</li>
+        <li><strong>Reliability:</strong> Real-time connection should reconnect automatically and recover state.</li>
+        <li><strong>Security:</strong> Patient data must be protected in transit and at rest.</li>
+        <li><strong>Privacy:</strong> Collect only data required for appointment and queue tracking.</li>
+        <li><strong>Accessibility:</strong> Large typography, high contrast, screen reader support, dynamic font scaling, clear touch targets.</li>
+        <li><strong>Scalability:</strong> Support multiple clinics, doctors, and concurrent queue sessions.</li>
+        <li><strong>Tenant isolation:</strong> Each clinic is an isolated tenant; data access is scoped by clinic and enforced on every read and write, including real-time channels.</li>
+        <li><strong>Auditability:</strong> Queue events are recorded to an append-only trail sufficient to reconstruct and reconcile any patient's queue history.</li>
+      </ul>
+    </section>
+
+    <section id="flow">
+      <h2>16. Product Flow</h2>
+      <div class="grid">
+        <div class="mini-card"><h3>Patient Flow</h3><p>Open app &rarr; view appointment &rarr; track live queue &rarr; receive arrival instruction &rarr; arrive &rarr; confirm arrival &rarr; get called.</p></div>
+        <div class="mini-card"><h3>Staff Flow</h3><p>Select session &rarr; open queue &rarr; confirm tokens &rarr; call next &rarr; update patient/doctor status &rarr; close session.</p></div>
+        <div class="mini-card"><h3>Notification Flow</h3><p>Appointment confirmed &rarr; queue opened &rarr; ETA threshold reached &rarr; turn approaching &rarr; patient called &rarr; grace alert if missed.</p></div>
+      </div>
+    </section>
+
+    <section id="constraints">
+      <h2>17. Constraints</h2>
+      <ul>
+        <li>Must solve only patient waiting uncertainty.</li>
+        <li>Must not become a hospital management system.</li>
+        <li>Must not include diagnosis, triage, or medical advice.</li>
+        <li>Must not require clinics to replace existing systems in Phase 1.</li>
+        <li>ETA accuracy depends on staff updates and consultation variability.</li>
+        <li><strong>Staff operational dependency:</strong> live accuracy requires staff to advance the queue promptly; if the queue is not updated, patient ETAs and calls stall until staff act. Staff onboarding and a clear, low-effort console are prerequisites for launch.</li>
+        <li>Push notifications are not guaranteed by mobile operating systems.</li>
+        <li>International compliance requirements vary by market.</li>
+      </ul>
+    </section>
+
+    <section id="assumptions">
+      <h2>18. Assumptions</h2>
+      <ul>
+        <li>Patients are willing to track their appointment through a mobile app.</li>
+        <li>Clinics want to reduce crowding and repeated queue questions.</li>
+        <li>Patients value time certainty more than broad healthcare features.</li>
+        <li>Staff can maintain queue state with minimal controls.</li>
+        <li>React Native is suitable for iOS and Android launch.</li>
+        <li>Socket.io can support real-time queue updates for MVP.</li>
+        <li>PostgreSQL is suitable for queue, appointment, and audit data.</li>
+        <li>Premium clinics will pay for improved patient experience.</li>
+      </ul>
+      <div class="callout">Phase 1 succeeds when a patient can instantly know: my token, who is being served, how long I have, whether the doctor is delayed, and when I should arrive.</div>
+    </section>
+
+    <section id="roles">
+      <h2>19. Roles &amp; Access Control</h2>
+      <p>Every user authenticates and acts under a single role. Actions are authorized server-side against that role; the client never decides its own permissions.</p>
+      <div class="grid">
+        <div class="mini-card"><h3>Patient</h3><ul><li>Owns their appointments and queue tokens.</li><li>Views own live queue, ETA, and doctor status.</li><li>Marks arrival, confirms availability.</li><li>Cannot view other patients or clinic-wide data.</li></ul></div>
+        <div class="mini-card"><h3>Caregiver</h3><ul><li>Linked to a patient by explicit consent.</li><li>Views the linked patient's queue and notifications.</li><li>Acts on the patient's behalf (arrival confirmation).</li><li>Access is revocable by the patient.</li></ul></div>
+        <div class="mini-card"><h3>Staff (Reception / Doctor)</h3><ul><li>Scoped to their own clinic tenant only.</li><li>Opens, pauses, resumes, advances, and closes queues.</li><li>Calls, marks arrived, missed, or completed.</li><li>Cannot access other clinics' queues or patients.</li></ul></div>
+        <div class="mini-card"><h3>Tenant Isolation</h3><ul><li>Each clinic is a separate tenant boundary.</li><li>All queries, mutations, and real-time channels are clinic-scoped.</li><li>Cross-tenant reads and writes are rejected by default.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="audit">
+      <h2>20. Audit Trail</h2>
+      <p>Queue events are recorded to an append-only trail. This exists to reconcile disputes, tune ETA accuracy, and prove correct operation &mdash; not to store clinical records.</p>
+      <ul>
+        <li>Recorded events: token issued, queue opened/closed, paused/resumed, patient called, arrived, completed, missed/no-show, requeued, cancelled.</li>
+        <li>Each entry captures: event type, actor, actor role, clinic, doctor/session, target token, prior status, next status, and server timestamp.</li>
+        <li>Entries are immutable once written; corrections are new entries, never edits.</li>
+        <li>Access to the trail is staff- and tenant-scoped and is itself access-logged.</li>
+      </ul>
+    </section>
+
+    <section id="data">
+      <h2>21. Data Minimization &amp; Retention</h2>
+      <ul>
+        <li><strong>Minimization:</strong> collect only what queue tracking requires &mdash; identity, contact for notifications, appointment, and queue state. No diagnoses, symptoms, or clinical notes.</li>
+        <li><strong>Encryption:</strong> all data encrypted in transit and at rest.</li>
+        <li><strong>Retention:</strong> active queue data is kept for the appointment day; queue and audit history are retained for a defined operational window (target 12 months) then anonymized or purged.</li>
+        <li><strong>Patient rights:</strong> patients can request export and deletion of their personal data; deletion removes PII while preserving anonymized operational metrics.</li>
+        <li><strong>Compliance posture:</strong> designed to align with GDPR and comparable regimes; per-market compliance confirmed before each international launch.</li>
+      </ul>
+    </section>
+
+    <section id="acceptance">
+      <h2>22. Acceptance Criteria</h2>
+      <p>Phase 1 is accepted when each of the following is demonstrably true:</p>
+      <ul>
+        <li>A patient can check in and see their token, current token, people ahead, ETA, and doctor status without contacting reception.</li>
+        <li>A queue state change made by staff is reflected on the patient device within 3 seconds under normal conditions.</li>
+        <li>A patient receives an approaching-turn notification before their turn and a called notification when called, with no duplicate push per event.</li>
+        <li>When notifications are denied or undelivered, the in-app live queue still shows correct, current state on reopen.</li>
+        <li>If the socket drops, the client reconnects automatically and reconciles to the authoritative server state.</li>
+        <li>Staff can open, pause, resume, advance, and close a queue, and mark arrived/missed/completed, with each action reflected live to affected patients.</li>
+        <li>A patient and staff of one clinic cannot access any data belonging to another clinic.</li>
+        <li>Every queue transition produces an audit entry with actor, role, clinic, timestamp, and prior/next status.</li>
+        <li>Each action a user performs is permitted only if their role authorizes it.</li>
+        <li>MVP ETA error stays within 10&ndash;15 minutes for the pilot workload.</li>
+      </ul>
+    </section>
+
+    <section id="risks">
+      <h2>23. Risk Register</h2>
+      <div class="grid">
+        <div class="mini-card"><h3>Business</h3><p><strong>Risk:</strong> clinics do not adopt or staff abandon the console.</p><p><strong>Mitigation:</strong> low-effort staff flow, clear ROI (fewer queue questions, less crowding), pilot before rollout.</p></div>
+        <div class="mini-card"><h3>Technical</h3><p><strong>Risk:</strong> real-time updates lag or state desyncs on reconnect.</p><p><strong>Mitigation:</strong> server is source of truth, transition-based events, automatic reconnect and reconciliation.</p></div>
+        <div class="mini-card"><h3>UX</h3><p><strong>Risk:</strong> patients distrust ETA and stay in the corridor anyway.</p><p><strong>Mitigation:</strong> honest ranges, &ldquo;last updated&rdquo; transparency, delay visibility, no false precision.</p></div>
+        <div class="mini-card"><h3>Security &amp; Privacy</h3><p><strong>Risk:</strong> cross-tenant data exposure or excess PII collection.</p><p><strong>Mitigation:</strong> tenant-scoped authorization on every path, data minimization, encryption, retention limits.</p></div>
+        <div class="mini-card"><h3>Scalability</h3><p><strong>Risk:</strong> concurrent queues and sockets exceed capacity at peak clinic hours.</p><p><strong>Mitigation:</strong> per-provider channels, emit-on-transition rather than polling, load targets validated before scale-out.</p></div>
+        <div class="mini-card"><h3>Operational</h3><p><strong>Risk:</strong> staff fail to advance the queue, stalling ETAs and calls.</p><p><strong>Mitigation:</strong> named staff dependency, onboarding, and graceful fallback to physical call-out.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MyTurn Phase 1 PRD &middot; Official Baseline v1.0 &middot; Design before code &middot; Focused on the waiting-room problem
+  </footer>
+</body>
+</html>

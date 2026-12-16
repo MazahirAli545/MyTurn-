@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTurn Phase 4 Mobile Screens</title>
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --text: #17201d;
+      --muted: #5c6b66;
+      --card: #ffffff;
+      --line: #dfe8e4;
+      --accent: #0f766e;
+      --accent-strong: #134e4a;
+      --accent-soft: #e3f5f2;
+      --warn: #b45309;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 56px 24px 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf8f6 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main, .hero-inner { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .eyebrow { color: var(--accent); font-weight: 800; text-transform: uppercase; font-size: 13px; }
+    h1 { margin: 10px 0 12px; font-size: clamp(40px, 7vw, 76px); line-height: 0.95; }
+    h2 { margin: 0 0 16px; font-size: clamp(25px, 3vw, 38px); line-height: 1.1; }
+    h3 { margin: 22px 0 8px; font-size: 20px; }
+    h4 { margin: 16px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin: 6px 0; }
+
+    .subtitle { max-width: 790px; color: var(--muted); font-size: 21px; }
+
+    .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+    .meta div, section, .toc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .meta div { padding: 16px; }
+    .label { display: block; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+    .value { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+
+    main { padding: 28px 0 64px; }
+    .toc { padding: 22px; margin-bottom: 22px; }
+    .toc ol { columns: 2; gap: 28px; padding-left: 20px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+
+    section { padding: 28px; margin: 18px 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .mini-card { background: #fbfdfc; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid #b7e2db; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
+    .warning { color: var(--warn); font-weight: 800; }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr:nth-child(even) td { background: #fbfdfc; }
+    code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; background: #eef4f2; padding: 1px 6px; border-radius: 6px; }
+
+    /* Screen spec block (mirrors Phase 3 spec pattern) */
+    .screen { border: 1px solid var(--line); border-radius: 16px; padding: 4px 2px; }
+    .spec-grid { display: grid; grid-template-columns: 160px 1fr; gap: 4px 16px; font-size: 14px; margin-top: 8px; }
+    .spec-grid dt { font-weight: 800; color: var(--accent); }
+    .spec-grid dd { margin: 0 0 6px; }
+
+    footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto 40px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      main, .hero-inner, footer { width: min(100% - 28px, 1120px); }
+      .meta, .grid, .grid-3 { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      section { padding: 22px; border-radius: 14px; }
+      .spec-grid { grid-template-columns: 1fr; gap: 2px; }
+      .spec-grid dt { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="eyebrow">Phase 4 Mobile Screen Specifications</div>
+      <h1>MyTurn</h1>
+      <p class="subtitle">Implementation-ready specs for all 20 mobile screens of the live-queue companion. Each screen defined across 17 fields, built on the Phase 1 PRD, Phase 2 UX, and Phase 3 design system.</p>
+      <div class="pill-row">
+        <span class="pill">20 screens</span>
+        <span class="pill">17 fields each</span>
+        <span class="pill">Uses Phase 3 components</span>
+        <span class="pill">Scope: live queue companion</span>
+      </div>
+      <div class="meta">
+        <div><span class="label">Deliverable</span><span class="value">Screen Specs</span></div>
+        <div><span class="label">Platform</span><span class="value">React Native</span></div>
+        <div><span class="label">Format</span><span class="value">Standalone HTML</span></div>
+        <div><span class="label">Audience</span><span class="value">Design + Dev</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Document sections">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#overview">Overview, Conventions &amp; Component Legend</a></li>
+        <li><a href="#splash">1. Splash</a></li>
+        <li><a href="#onboarding">2. Onboarding</a></li>
+        <li><a href="#login">3. Login</a></li>
+        <li><a href="#otp">4. OTP Verification</a></li>
+        <li><a href="#clinic">5. Hospital / Clinic Selection</a></li>
+        <li><a href="#doctor">6. Doctor Selection</a></li>
+        <li><a href="#booking">7. Appointment Booking</a></li>
+        <li><a href="#confirmation">8. Appointment Confirmation</a></li>
+        <li><a href="#home">9. Home Dashboard</a></li>
+        <li><a href="#today">10. Today's Appointment</a></li>
+        <li><a href="#livequeue">11. Live Queue</a></li>
+        <li><a href="#queuedetails">12. Queue Details</a></li>
+        <li><a href="#doctorstatus">13. Doctor Status</a></li>
+        <li><a href="#notifications">14. Notifications</a></li>
+        <li><a href="#profile">15. Profile</a></li>
+        <li><a href="#settings">16. Settings</a></li>
+        <li><a href="#help">17. Help &amp; Support</a></li>
+        <li><a href="#about">18. About</a></li>
+        <li><a href="#privacy">19. Privacy Policy</a></li>
+        <li><a href="#terms">20. Terms</a></li>
+      </ol>
+    </nav>
+
+    <section id="overview">
+      <h2>Overview, Conventions &amp; Component Legend</h2>
+      <p>Every screen below is specified with the same 17 fields so engineering can build directly from it. Component references (e.g. <code>Button (11.1)</code>) point to the Phase 3 Design System. No new components or scope are introduced - screens only compose existing Phase 1-3 foundations.</p>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>The 17 fields</h4>
+          <ol>
+            <li>Purpose</li><li>User Goal</li><li>Layout (top-to-bottom)</li><li>Components Used</li>
+            <li>Info Hierarchy</li><li>User Actions</li><li>Navigation</li><li>Validation</li>
+            <li>Business Rules</li><li>Empty</li><li>Loading</li><li>Error</li>
+            <li>Success</li><li>Edge Cases</li><li>Accessibility</li><li>Motion</li><li>Developer Notes</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>Scope guard</h4>
+          <ul>
+            <li>Live queue companion only - remove physical waiting.</li>
+            <li>No hospital-management, records, payments, telehealth, chat, or triage.</li>
+            <li>Clinic/doctor screens show identity and availability only.</li>
+            <li>Server is the source of truth for queue position, ETA, and status.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Component legend (Phase 3)</h4>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Ref</th><th>Component</th><th>Ref</th><th>Component</th></tr></thead>
+          <tbody>
+            <tr><td>11.1</td><td>Button</td><td>11.13</td><td>Doctor Card</td></tr>
+            <tr><td>11.2</td><td>Status Chips / Badges</td><td>11.14</td><td>Clinic / Facility Card</td></tr>
+            <tr><td>11.3</td><td>Token Display</td><td>11.15</td><td>Avatar</td></tr>
+            <tr><td>11.4</td><td>Live Status Card</td><td>11.16</td><td>App Bar</td></tr>
+            <tr><td>11.5</td><td>Text Fields &amp; OTP</td><td>11.17</td><td>Tabs</td></tr>
+            <tr><td>11.6</td><td>Notification &amp; Banner</td><td>11.18</td><td>Progress Indicators</td></tr>
+            <tr><td>11.7</td><td>List Row</td><td>11.19</td><td>Loaders</td></tr>
+            <tr><td>11.8</td><td>Bottom Navigation</td><td>11.20</td><td>Skeleton Screens</td></tr>
+            <tr><td>11.9</td><td>State Blocks</td><td>11.21</td><td>Dialog</td></tr>
+            <tr><td>11.10</td><td>Search Bar</td><td>11.22</td><td>Bottom Sheet</td></tr>
+            <tr><td>11.11</td><td>Generic Card</td><td>11.23</td><td>Snackbar</td></tr>
+            <tr><td>11.12</td><td>Queue Card</td><td>11.24</td><td>Toast</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">One promise across every screen: show your place, respect your time, and bring you back at exactly the right moment.</div>
+    </section>
+
+    <section id="splash">
+      <h2>1. Splash</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Brand entry point shown while the app boots and resolves session/auth.</dd>
+        <dt>User Goal</dt><dd>Get into the app quickly with no friction.</dd>
+        <dt>Screen Layout</dt><dd>Brand gradient canvas; centered MyTurn wordmark/mark; subtle loader below; version footnote at bottom.</dd>
+        <dt>Components Used</dt><dd>Logo/wordmark, Loader (11.19), background/surface tokens.</dd>
+        <dt>Information Hierarchy</dt><dd>Brand mark (primary) &gt; loading cue &gt; version.</dd>
+        <dt>User Actions</dt><dd>None - passive; auto-advances.</dd>
+        <dt>Navigation</dt><dd>Valid session &rarr; Home; otherwise &rarr; Onboarding (first run) or Login.</dd>
+        <dt>Validation Rules</dt><dd>Silent session/token validity check plus minimum display time.</dd>
+        <dt>Business Rules</dt><dd>Max splash ~2s; do not block on network beyond a timeout, then route to Login with an offline note.</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>The splash itself is the loading state (brand + spinner).</dd>
+        <dt>Error State</dt><dd>Boot/config failure &rarr; route to Login with a banner and retry.</dd>
+        <dt>Success State</dt><dd>Session resolved &rarr; route onward.</dd>
+        <dt>Edge Cases</dt><dd>Cold start offline; expired token; launched via deep-link (defer target until after auth).</dd>
+        <dt>Accessibility</dt><dd>Announce "Loading MyTurn"; respect reduce-motion (static logo).</dd>
+        <dt>Motion</dt><dd>Gentle fade/scale of the mark; reduce-motion &rarr; static.</dd>
+        <dt>Developer Notes</dt><dd>Resolve auth + minimal config; enforce min/max display window; pass deep-link through to post-auth.</dd>
+      </dl></div>
+    </section>
+
+    <section id="onboarding">
+      <h2>2. Onboarding</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Explain the single value - arrive at the right time, not wait - in a few slides.</dd>
+        <dt>User Goal</dt><dd>Understand what MyTurn does and proceed.</dd>
+        <dt>Screen Layout</dt><dd>Carousel of 2-3 slides (illustration + headline + one line); progress dots; primary "Get started"; "Skip".</dd>
+        <dt>Components Used</dt><dd>Progress Indicators (11.18 dots), Illustration, Button (11.1).</dd>
+        <dt>Information Hierarchy</dt><dd>Illustration/headline &gt; supporting line &gt; progress &gt; CTA.</dd>
+        <dt>User Actions</dt><dd>Swipe slides, Skip, Get started.</dd>
+        <dt>Navigation</dt><dd>&rarr; Login (or Home if already authenticated - typically first-run only).</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Shown only on first launch / after reinstall; skippable; never repeats once completed.</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>Illustrations preloaded; instant transitions.</dd>
+        <dt>Error State</dt><dd>N/A - static content.</dd>
+        <dt>Success State</dt><dd>Reaching last slide / Get started &rarr; Login.</dd>
+        <dt>Edge Cases</dt><dd>Text scaling; RTL slide direction; very small screens.</dd>
+        <dt>Accessibility</dt><dd>Each slide readable in order; dots labeled "step n of m"; swipe has a button alternative.</dd>
+        <dt>Motion</dt><dd>200ms slide between slides; reduce-motion &rarr; cross-fade.</dd>
+        <dt>Developer Notes</dt><dd>Persist an "onboarded" flag; content localizable; cap at 3 slides.</dd>
+      </dl></div>
+    </section>
+
+    <section id="login">
+      <h2>3. Login</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Authenticate patient/caregiver with a low-friction, passwordless identifier.</dd>
+        <dt>User Goal</dt><dd>Sign in fast to reach their queue.</dd>
+        <dt>Screen Layout</dt><dd>App bar/title; brief instruction; phone/email field; "Send code" primary; caregiver/help link; legal microcopy (Terms/Privacy links).</dd>
+        <dt>Components Used</dt><dd>Text Fields (11.5), Button (11.1), App Bar (11.16), Banner (11.6).</dd>
+        <dt>Information Hierarchy</dt><dd>Title &gt; field &gt; primary action &gt; secondary links.</dd>
+        <dt>User Actions</dt><dd>Enter phone/email, request code, open Terms/Privacy.</dd>
+        <dt>Navigation</dt><dd>&rarr; OTP Verification; links &rarr; Privacy / Terms.</dd>
+        <dt>Validation Rules</dt><dd>Non-empty; valid phone/email format; inline error on failure.</dd>
+        <dt>Business Rules</dt><dd>Rate-limit code requests; role determined server-side; collect minimal PII.</dd>
+        <dt>Empty State</dt><dd>Field placeholder guidance.</dd>
+        <dt>Loading State</dt><dd>"Send code" shows an inline loader; field locked while sending.</dd>
+        <dt>Error State</dt><dd>Invalid format inline; network error banner with retry.</dd>
+        <dt>Success State</dt><dd>Code sent &rarr; OTP screen with masked destination.</dd>
+        <dt>Edge Cases</dt><dd>International number formats; paste; OS autofill; repeated requests.</dd>
+        <dt>Accessibility</dt><dd>Labeled input, correct keyboard type, error tied to field and announced.</dd>
+        <dt>Motion</dt><dd>Button press 120ms; error banner slide-in.</dd>
+        <dt>Developer Notes</dt><dd>Debounce submit; server issues OTP; passwordless - store no password.</dd>
+      </dl></div>
+    </section>
+
+    <section id="otp">
+      <h2>4. OTP Verification</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Verify possession of the phone/email via a one-time code.</dd>
+        <dt>User Goal</dt><dd>Confirm identity and enter the app.</dd>
+        <dt>Screen Layout</dt><dd>App bar/back; "Enter the code sent to ***"; OTP cells; resend timer/link; verify (auto on complete).</dd>
+        <dt>Components Used</dt><dd>Text Fields &amp; OTP (11.5), Button (11.1), App Bar (11.16), Banner (11.6).</dd>
+        <dt>Information Hierarchy</dt><dd>Instruction + destination &gt; OTP cells &gt; resend &gt; help.</dd>
+        <dt>User Actions</dt><dd>Enter code, resend, edit destination (back).</dd>
+        <dt>Navigation</dt><dd>&rarr; Home / live status on success; back &rarr; Login.</dd>
+        <dt>Validation Rules</dt><dd>Numeric length; correctness server-side; expiry; attempt limits.</dd>
+        <dt>Business Rules</dt><dd>Code expiry (a few minutes); limited attempts then cooldown; resend throttled.</dd>
+        <dt>Empty State</dt><dd>Cells empty with focus on first.</dd>
+        <dt>Loading State</dt><dd>Verifying spinner after the last digit.</dd>
+        <dt>Error State</dt><dd>Wrong/expired &rarr; inline error; recovery is resend code or contact reception; too many &rarr; cooldown message.</dd>
+        <dt>Success State</dt><dd>Verified &rarr; route by role (patient / caregiver / staff).</dd>
+        <dt>Edge Cases</dt><dd>SMS autofill; paste full code; clock skew on expiry (server authoritative).</dd>
+        <dt>Accessibility</dt><dd>OTP announced; numeric keypad; resend countdown as text; error announced.</dd>
+        <dt>Motion</dt><dd>Subtle shake on error; reduce-motion &rarr; static error.</dd>
+        <dt>Developer Notes</dt><dd>Support OS autofill; server validates; never trust client for correctness.</dd>
+      </dl></div>
+    </section>
+
+    <section id="clinic">
+      <h2>5. Hospital / Clinic Selection</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Choose the clinic/facility to book at or check in to.</dd>
+        <dt>User Goal</dt><dd>Find and pick the right clinic quickly.</dd>
+        <dt>Screen Layout</dt><dd>App bar "Select clinic"; search bar; list of Clinic Cards (name, location, open/closed).</dd>
+        <dt>Components Used</dt><dd>Search Bar (11.10), Clinic / Facility Card (11.14), List Row (11.7), App Bar (11.16), Skeleton (11.20).</dd>
+        <dt>Information Hierarchy</dt><dd>Search &gt; clinic list (name &gt; location &gt; status).</dd>
+        <dt>User Actions</dt><dd>Search/filter, select clinic.</dd>
+        <dt>Navigation</dt><dd>&rarr; Doctor Selection (with clinic context).</dd>
+        <dt>Validation Rules</dt><dd>N/A for selection; handle no-results.</dd>
+        <dt>Business Rules</dt><dd>Show only MyTurn-enabled clinics; identity/availability only - no departments, beds, or admin data (scope guard).</dd>
+        <dt>Empty State</dt><dd>"No clinics found" with an adjust-search nudge.</dd>
+        <dt>Loading State</dt><dd>Skeleton list.</dd>
+        <dt>Error State</dt><dd>Load failure banner + retry; show cached list if available.</dd>
+        <dt>Success State</dt><dd>Selection advances carrying clinic context.</dd>
+        <dt>Edge Cases</dt><dd>Long lists; closed clinics; location unavailable; RTL.</dd>
+        <dt>Accessibility</dt><dd>Search labeled; results count announced; cards have accessible names; open/closed conveyed in text.</dd>
+        <dt>Motion</dt><dd>List items fade/rise 200ms.</dd>
+        <dt>Developer Notes</dt><dd>Server-filtered to enabled clinics; lazy-load/paginate long lists.</dd>
+      </dl></div>
+    </section>
+
+    <section id="doctor">
+      <h2>6. Doctor Selection</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Choose the doctor/provider whose queue to join.</dd>
+        <dt>User Goal</dt><dd>Pick the right doctor and see availability.</dd>
+        <dt>Screen Layout</dt><dd>App bar "Select doctor" (clinic context); optional search; list of Doctor Cards (avatar, name, specialty, live status).</dd>
+        <dt>Components Used</dt><dd>Doctor Card (11.13), Avatar (11.15), Status Chips (11.2), Search Bar (11.10), App Bar (11.16), Skeleton (11.20).</dd>
+        <dt>Information Hierarchy</dt><dd>Clinic context &gt; doctor list (name &gt; specialty &gt; status).</dd>
+        <dt>User Actions</dt><dd>Search, select doctor.</dd>
+        <dt>Navigation</dt><dd>&rarr; Appointment Booking.</dd>
+        <dt>Validation Rules</dt><dd>N/A; handle no-results.</dd>
+        <dt>Business Rules</dt><dd>Non-clinical info only (name, specialty, live status); no ratings or records (scope guard).</dd>
+        <dt>Empty State</dt><dd>"No doctors available" with a next step.</dd>
+        <dt>Loading State</dt><dd>Skeleton list.</dd>
+        <dt>Error State</dt><dd>Load failure banner + retry.</dd>
+        <dt>Success State</dt><dd>Doctor selected &rarr; booking.</dd>
+        <dt>Edge Cases</dt><dd>Doctor unavailable/paused; missing specialty; long names.</dd>
+        <dt>Accessibility</dt><dd>Cards labeled by name; status text + color; avatar decorative.</dd>
+        <dt>Motion</dt><dd>200ms item enter.</dd>
+        <dt>Developer Notes</dt><dd>Status from live provider state; selectable card exposes selected state.</dd>
+      </dl></div>
+    </section>
+
+    <section id="booking">
+      <h2>7. Appointment Booking</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Create/confirm an appointment or same-day check-in into the doctor's queue.</dd>
+        <dt>User Goal</dt><dd>Secure a slot/token with minimal steps.</dd>
+        <dt>Screen Layout</dt><dd>App bar; clinic + doctor summary; slot-vs-walk-in choice (tabs/segment); date/time (if slot); confirm patient details; primary "Join queue" / "Book".</dd>
+        <dt>Components Used</dt><dd>Tabs (11.17), Text Fields (11.5), Generic Card (11.11), Button (11.1), Progress Indicators (11.18), App Bar (11.16).</dd>
+        <dt>Information Hierarchy</dt><dd>Selection summary &gt; choice &gt; details &gt; primary action.</dd>
+        <dt>User Actions</dt><dd>Choose slot/walk-in, pick time, confirm details, submit.</dd>
+        <dt>Navigation</dt><dd>&rarr; Appointment Confirmation.</dd>
+        <dt>Validation Rules</dt><dd>Required fields; valid slot; prevent duplicate/double-join.</dd>
+        <dt>Business Rules</dt><dd>One active entry per patient per provider; booking or import feeds the same queue; token issued on submit.</dd>
+        <dt>Empty State</dt><dd>No slots &rarr; offer walk-in or other times.</dd>
+        <dt>Loading State</dt><dd>"Securing your token..." on submit.</dd>
+        <dt>Error State</dt><dd>Slot taken / validation error inline; network banner with retry.</dd>
+        <dt>Success State</dt><dd>Token issued &rarr; Confirmation.</dd>
+        <dt>Edge Cases</dt><dd>Slot taken concurrently; walk-in when queue closed; timezone/DST (server authoritative).</dd>
+        <dt>Accessibility</dt><dd>Labeled inputs; step announced; errors tied to fields.</dd>
+        <dt>Motion</dt><dd>Step transitions 200ms; button press 120ms.</dd>
+        <dt>Developer Notes</dt><dd>Idempotent submit (stable action id); server assigns token; reconcile duplicates on retry.</dd>
+      </dl></div>
+    </section>
+
+    <section id="confirmation">
+      <h2>8. Appointment Confirmation</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Confirm booking success and restate the essentials.</dd>
+        <dt>User Goal</dt><dd>Trust the booking is done and know what is next.</dd>
+        <dt>Screen Layout</dt><dd>Success check; token; clinic + doctor + date/time card; primary "View live status"; secondary "Done".</dd>
+        <dt>Components Used</dt><dd>State Blocks - success (11.9), Token Display (11.3), Generic Card (11.11), Button (11.1), Toast (11.24).</dd>
+        <dt>Information Hierarchy</dt><dd>Success confirmation &gt; token &gt; details &gt; primary CTA.</dd>
+        <dt>User Actions</dt><dd>Go to live status, done.</dd>
+        <dt>Navigation</dt><dd>&rarr; Live Queue / Home.</dd>
+        <dt>Validation Rules</dt><dd>N/A (post-success).</dd>
+        <dt>Business Rules</dt><dd>Reflects the server-issued token; no payment step (scope).</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>Brief while fetching the created entry.</dd>
+        <dt>Error State</dt><dd>If confirmation fetch fails, show token from the submit response + retry link.</dd>
+        <dt>Success State</dt><dd>This screen is the success state.</dd>
+        <dt>Edge Cases</dt><dd>Back-nav must not re-submit; deep-link share.</dd>
+        <dt>Accessibility</dt><dd>Success announced; token read with context; CTA labeled.</dd>
+        <dt>Motion</dt><dd>Calm 320ms success settle (not celebratory); reduce-motion static.</dd>
+        <dt>Developer Notes</dt><dd>Land directly on live status per Phase 2; guard against re-POST on back.</dd>
+      </dl></div>
+    </section>
+
+    <section id="home">
+      <h2>9. Home Dashboard</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Central hub showing the active queue and key entry points.</dd>
+        <dt>User Goal</dt><dd>See what matters now and jump to live status.</dd>
+        <dt>Screen Layout</dt><dd>App bar/greeting; active-queue card (if any); quick actions (Book / Check-in); upcoming appointment; bottom navigation.</dd>
+        <dt>Components Used</dt><dd>Live Status Card (11.4) / Queue Card (11.12), Generic Card (11.11), Button (11.1), Bottom Navigation (11.8), Skeleton (11.20).</dd>
+        <dt>Information Hierarchy</dt><dd>Active queue (primary) &gt; upcoming &gt; quick actions.</dd>
+        <dt>User Actions</dt><dd>Open live queue, book/check-in, switch tabs.</dd>
+        <dt>Navigation</dt><dd>Tabs (Home / Appointments / Alerts / Profile); &rarr; Live Queue.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>During an active queue, Home surfaces/opens live status; at most one active entry shown.</dd>
+        <dt>Empty State</dt><dd>No active queue &rarr; "Book or check in" nudge.</dd>
+        <dt>Loading State</dt><dd>Skeleton cards.</dd>
+        <dt>Error State</dt><dd>Load failure banner; show cached content.</dd>
+        <dt>Success State</dt><dd>Content rendered; live card updates in place.</dd>
+        <dt>Edge Cases</dt><dd>Multiple appointments same day; paused doctor; offline.</dd>
+        <dt>Accessibility</dt><dd>Landmark structure; live card announced; tab selected state exposed.</dd>
+        <dt>Motion</dt><dd>Card enter 200ms; queue updates cross-fade.</dd>
+        <dt>Developer Notes</dt><dd>Deep-link notifications straight to live status; reflect connection state.</dd>
+      </dl></div>
+    </section>
+
+    <section id="today">
+      <h2>10. Today's Appointment</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Focused view of the appointment happening today.</dd>
+        <dt>User Goal</dt><dd>See today's booking and its live progress at a glance.</dd>
+        <dt>Screen Layout</dt><dd>App bar; appointment card (clinic/doctor/time); queue summary; primary "View live queue"; arrival action.</dd>
+        <dt>Components Used</dt><dd>Generic Card (11.11), Queue Card (11.12), Status Chips (11.2), Button (11.1), App Bar (11.16).</dd>
+        <dt>Information Hierarchy</dt><dd>Today's appointment &gt; queue summary &gt; actions.</dd>
+        <dt>User Actions</dt><dd>View live queue, mark on-my-way/arrived, cancel.</dd>
+        <dt>Navigation</dt><dd>&rarr; Live Queue; &rarr; Queue Details.</dd>
+        <dt>Validation Rules</dt><dd>Action availability gated by queue state.</dd>
+        <dt>Business Rules</dt><dd>Only today's active entry; arrival actions per queue state.</dd>
+        <dt>Empty State</dt><dd>"No appointment today" with a book nudge.</dd>
+        <dt>Loading State</dt><dd>Skeleton.</dd>
+        <dt>Error State</dt><dd>Load failure banner + retry; show cached.</dd>
+        <dt>Success State</dt><dd>Live summary shown.</dd>
+        <dt>Edge Cases</dt><dd>Multiple appointments today; appointment cancelled by clinic; offline.</dd>
+        <dt>Accessibility</dt><dd>Clear headings; actions labeled; status text + color.</dd>
+        <dt>Motion</dt><dd>200ms enter; updates cross-fade.</dd>
+        <dt>Developer Notes</dt><dd>Derives from the same queue entry as Live Queue - single source of truth.</dd>
+      </dl></div>
+    </section>
+
+    <section id="livequeue">
+      <h2>11. Live Queue</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>The core screen - live position and when to head in.</dd>
+        <dt>User Goal</dt><dd>Know my place, ETA, and whether to leave/return - without asking anyone.</dd>
+        <dt>Screen Layout</dt><dd>App bar (clinic/doctor + connection chip); your token (hero); now serving (current token); patients ahead; ETA range + expected call time; doctor status pill; queue timeline; "updated Xm ago"; primary action (On my way / Arrived); connection banner when degraded.</dd>
+        <dt>Components Used</dt><dd>Live Status Card (11.4), Token Display (11.3), Status Chips (11.2), Progress Indicators / timeline (11.18), Banner (11.6), Loader (11.19), Snackbar/Toast (11.23/11.24), Button (11.1).</dd>
+        <dt>Information Hierarchy</dt><dd>Your token (largest) &gt; now serving &gt; patients ahead &gt; ETA / expected call &gt; doctor status &gt; timeline &gt; freshness / action.</dd>
+        <dt>User Actions</dt><dd>On my way, Arrived, view Queue Details, pull-to-refresh, cancel.</dd>
+        <dt>Navigation</dt><dd>&rarr; Queue Details; &rarr; Doctor Status; notifications deep-link here.</dd>
+        <dt>Validation Rules</dt><dd>Actions valid per state; guard duplicate arrival.</dd>
+        <dt>Business Rules</dt><dd>Server-computed position/ETA (never client); at most three numbers + one action; ETA is an honest range; READY threshold triggers the "get ready" nudge.</dd>
+        <dt>Empty State</dt><dd>Not in a queue &rarr; "Join a queue" nudge (rare on this screen).</dd>
+        <dt>Loading State</dt><dd>Skeleton of token/rows (not a blank spinner).</dd>
+        <dt>Error State</dt><dd>"Couldn't reach the queue" with last-known token + retry.</dd>
+        <dt>Success State</dt><dd>Called state &rarr; unmistakable "It's your turn - Room N".</dd>
+        <dt>Edge Cases</dt><dd>Out-of-order call, paused, missed/no-show, requeue, long consult, walk-ins inserted.</dd>
+        <dt>Accessibility</dt><dd>Reading order token &gt; status &gt; action; polite live-region updates; Called alert adds sound + haptic; AA contrast.</dd>
+        <dt>Motion</dt><dd>Position changes cross-fade/slide 200ms; Called uses 320ms emphasis + haptic; reduce-motion &rarr; static.</dd>
+        <dt>Developer Notes</dt><dd>One provider room; snapshot + transition model; reconcile on reconnect; de-dup alerts against push.</dd>
+      </dl></div>
+      <h4>Live Queue - required data &amp; real-time behavior</h4>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Element</th><th>Specification</th></tr></thead>
+          <tbody>
+            <tr><td>Current Token</td><td>Now-serving number from the server; prominent but secondary to your token.</td></tr>
+            <tr><td>Your Token</td><td>Hero Token Display (11.3); the largest element on screen; the patient's own queue number.</td></tr>
+            <tr><td>Patients Ahead</td><td>Count of waiting entries ahead by join order; server-derived, not computed on device.</td></tr>
+            <tr><td>Estimated Waiting Time</td><td>Server-computed range = patients ahead x rolling average consult duration; shown as an honest range, widening when uncertain.</td></tr>
+            <tr><td>Doctor Status</td><td>Status Chip (11.2): Active / Delayed / Paused, from provider events.</td></tr>
+            <tr><td>Queue Timeline</td><td>Progress Indicator (11.18) showing joined &rarr; ready &rarr; called with a current marker.</td></tr>
+            <tr><td>Live Updates</td><td>Transition-based via Socket.io; UI reflects changes without manual refresh; shows "updated Xm ago".</td></tr>
+            <tr><td>Expected Call Time</td><td>Approximate clock window derived as now + estimated waiting time; presented as a soft window, not a precise countdown.</td></tr>
+            <tr><td>Refresh Behaviour</td><td>Pull-to-refresh forces a snapshot resync; also auto-resyncs on app foreground.</td></tr>
+            <tr><td>Offline Behaviour</td><td>Last-known token/position kept and marked not live; state-changing actions deferred until reconnect.</td></tr>
+            <tr><td>Reconnect Behaviour</td><td>Capped exponential backoff with jitter; on reconnect, request a snapshot and reconcile before showing any value as live.</td></tr>
+            <tr><td>Socket Update Behaviour</td><td>One room per provider; server is the source of truth; snapshot + transition tolerates missed events; alerts de-duplicated across socket + push.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="queuedetails">
+      <h2>12. Queue Details</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Deeper view of the queue for context and reassurance.</dd>
+        <dt>User Goal</dt><dd>Understand queue movement and the history of my status.</dd>
+        <dt>Screen Layout</dt><dd>App bar; token summary; detailed timeline of status events (joined, ready, called); average consult time; doctor status; back to live.</dd>
+        <dt>Components Used</dt><dd>Progress / timeline (11.18), List Row (11.7), Status Chips (11.2), Generic Card (11.11), App Bar (11.16).</dd>
+        <dt>Information Hierarchy</dt><dd>Token/position &gt; timeline &gt; supporting stats.</dd>
+        <dt>User Actions</dt><dd>Scroll timeline, return to live, cancel.</dd>
+        <dt>Navigation</dt><dd>&larr; Live Queue; &rarr; Doctor Status.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Read-only detail; no medical data; timeline surfaced minimally from the Phase 1 audit trail.</dd>
+        <dt>Empty State</dt><dd>Sparse timeline early ("just joined").</dd>
+        <dt>Loading State</dt><dd>Skeleton timeline.</dd>
+        <dt>Error State</dt><dd>Load failure banner; show last-known.</dd>
+        <dt>Success State</dt><dd>Timeline reflects live transitions.</dd>
+        <dt>Edge Cases</dt><dd>Requeue entries; long timelines; offline stale data.</dd>
+        <dt>Accessibility</dt><dd>Timeline as an ordered list; each event labeled with its time.</dd>
+        <dt>Motion</dt><dd>New events fade-in.</dd>
+        <dt>Developer Notes</dt><dd>Uses server events with versioning; reconciles on reconnect.</dd>
+      </dl></div>
+    </section>
+
+    <section id="doctorstatus">
+      <h2>13. Doctor Status</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Show the doctor's live availability and any delay.</dd>
+        <dt>User Goal</dt><dd>Know if the doctor is active/delayed/paused to time arrival.</dd>
+        <dt>Screen Layout</dt><dd>App bar; doctor card (avatar/name/specialty); status pill (Active / Delayed / Paused) + optional reason; average consult; back.</dd>
+        <dt>Components Used</dt><dd>Doctor Card (11.13), Status Chips (11.2), Avatar (11.15), Generic Card (11.11), Banner (11.6).</dd>
+        <dt>Information Hierarchy</dt><dd>Doctor identity &gt; status &gt; supporting detail.</dd>
+        <dt>User Actions</dt><dd>View, return to live.</dd>
+        <dt>Navigation</dt><dd>&larr; Live Queue / Queue Details.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Status broadcast by staff/pause events; non-clinical information only.</dd>
+        <dt>Empty State</dt><dd>No status yet &rarr; "Status will appear when the queue opens".</dd>
+        <dt>Loading State</dt><dd>Skeleton.</dd>
+        <dt>Error State</dt><dd>Load failure banner; show last-known status.</dd>
+        <dt>Success State</dt><dd>Live status shown.</dd>
+        <dt>Edge Cases</dt><dd>Paused/emergency; doctor left; long delay.</dd>
+        <dt>Accessibility</dt><dd>Status text + color; reason readable by assistive tech.</dd>
+        <dt>Motion</dt><dd>Status change animates gently.</dd>
+        <dt>Developer Notes</dt><dd>Reflects provider state events; pause reason optional.</dd>
+      </dl></div>
+    </section>
+
+    <section id="notifications">
+      <h2>14. Notifications</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>History/center of queue and appointment alerts.</dd>
+        <dt>User Goal</dt><dd>Review alerts and jump to the relevant screen.</dd>
+        <dt>Screen Layout</dt><dd>App bar "Alerts"; list of notification rows (icon, title, time); empty state; each row deep-links.</dd>
+        <dt>Components Used</dt><dd>List Row (11.7), Notification &amp; Banner (11.6), State Blocks - empty (11.9), App Bar (11.16), Skeleton (11.20).</dd>
+        <dt>Information Hierarchy</dt><dd>Newest alerts first (title &gt; time).</dd>
+        <dt>User Actions</dt><dd>Tap to open target, clear / mark read.</dd>
+        <dt>Navigation</dt><dd>&rarr; Live Queue / relevant screen via deep-link.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Tiered events (queue opened / approaching / called / missed); de-duplicated; deep-link to live status.</dd>
+        <dt>Empty State</dt><dd>"You're all caught up" - neutral, not an error.</dd>
+        <dt>Loading State</dt><dd>Skeleton list.</dd>
+        <dt>Error State</dt><dd>Load failure banner; show cached.</dd>
+        <dt>Success State</dt><dd>List reflects delivered alerts.</dd>
+        <dt>Edge Cases</dt><dd>Permission denied (show enable prompt); many alerts; stale after outage.</dd>
+        <dt>Accessibility</dt><dd>Each row labeled with type + time; unread state not conveyed by color alone.</dd>
+        <dt>Motion</dt><dd>New item slide-in; reduce-motion &rarr; fade.</dd>
+        <dt>Developer Notes</dt><dd>Mirror of push tiers; respects de-dup and permission/fallback behavior from Phase 1-3.</dd>
+      </dl></div>
+    </section>
+
+    <section id="profile">
+      <h2>15. Profile</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Manage personal details and caregiver links.</dd>
+        <dt>User Goal</dt><dd>View/edit their info and manage caregivers.</dd>
+        <dt>Screen Layout</dt><dd>App bar; avatar + name; personal details (phone/email); caregiver links section (invite/revoke); sign out.</dd>
+        <dt>Components Used</dt><dd>Avatar (11.15), List Row (11.7), Text Fields (11.5), Button (11.1), Dialog (11.21).</dd>
+        <dt>Information Hierarchy</dt><dd>Identity &gt; details &gt; caregivers &gt; sign out.</dd>
+        <dt>User Actions</dt><dd>Edit details, invite/revoke caregiver, sign out.</dd>
+        <dt>Navigation</dt><dd>&rarr; Settings; caregiver invite flow.</dd>
+        <dt>Validation Rules</dt><dd>Valid phone/email on edit; confirm destructive actions.</dd>
+        <dt>Business Rules</dt><dd>Consent-based caregiver linking, revocable; minimal PII; role-scoped access.</dd>
+        <dt>Empty State</dt><dd>No caregivers &rarr; "Add a caregiver" nudge.</dd>
+        <dt>Loading State</dt><dd>Skeleton fields.</dd>
+        <dt>Error State</dt><dd>Save failure inline/banner with retry.</dd>
+        <dt>Success State</dt><dd>Saved toast; caregiver-added confirmation.</dd>
+        <dt>Edge Cases</dt><dd>Duplicate invite; revoke an active caregiver; re-login on another device.</dd>
+        <dt>Accessibility</dt><dd>Labeled fields; destructive actions confirmed; changes announced.</dd>
+        <dt>Motion</dt><dd>Save toast; dialog transitions.</dd>
+        <dt>Developer Notes</dt><dd>Caregiver = consent invite/accept; data export/delete per Phase 1 data rights.</dd>
+      </dl></div>
+    </section>
+
+    <section id="settings">
+      <h2>16. Settings</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>App preferences: notifications, appearance, language, data.</dd>
+        <dt>User Goal</dt><dd>Adjust how the app notifies and looks.</dd>
+        <dt>Screen Layout</dt><dd>App bar; grouped rows: Notifications (permission + toggles), Appearance (light/dark/system), Language, Data (export/delete), legal links.</dd>
+        <dt>Components Used</dt><dd>List Row (11.7), Tabs/segment (11.17), Dialog (11.21), Toast (11.24), App Bar (11.16).</dd>
+        <dt>Information Hierarchy</dt><dd>Notifications &gt; appearance &gt; language &gt; data &gt; legal.</dd>
+        <dt>User Actions</dt><dd>Toggle notifications, change theme/language, request data export/delete, open legal.</dd>
+        <dt>Navigation</dt><dd>&rarr; Privacy / Terms / Help; OS settings for permission.</dd>
+        <dt>Validation Rules</dt><dd>Confirm data deletion (destructive).</dd>
+        <dt>Business Rules</dt><dd>Notification permission + fallback behavior; theme follows OS by default; data minimization/retention and export/delete per Phase 1.</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>Local settings instant; async for data requests.</dd>
+        <dt>Error State</dt><dd>Permission blocked &rarr; deep-link to OS settings; request failure banner.</dd>
+        <dt>Success State</dt><dd>Setting saved toast; data request acknowledged.</dd>
+        <dt>Edge Cases</dt><dd>Notifications denied at OS level; RTL for language; theme switch mid-session.</dd>
+        <dt>Accessibility</dt><dd>Toggles labeled with state; theme respects contrast; changes announced.</dd>
+        <dt>Motion</dt><dd>Toggle 120ms; theme cross-fade.</dd>
+        <dt>Developer Notes</dt><dd>Persist prefs; record permission grant state; never trap the user in one theme.</dd>
+      </dl></div>
+    </section>
+
+    <section id="help">
+      <h2>17. Help &amp; Support</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Get help and contact support/reception.</dd>
+        <dt>User Goal</dt><dd>Resolve a problem or reach a human.</dd>
+        <dt>Screen Layout</dt><dd>App bar; FAQ search; FAQ list (accordion rows); contact options (reception/support); app info link.</dd>
+        <dt>Components Used</dt><dd>Search Bar (11.10), List Row - accordion (11.7), Button (11.1), App Bar (11.16).</dd>
+        <dt>Information Hierarchy</dt><dd>Search &gt; FAQ &gt; contact.</dd>
+        <dt>User Actions</dt><dd>Search/read FAQ, contact reception/support.</dd>
+        <dt>Navigation</dt><dd>&rarr; About; external contact (phone/email).</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>In-scope help only (queue/app usage); no medical advice (scope guard).</dd>
+        <dt>Empty State</dt><dd>No FAQ match &rarr; contact prompt.</dd>
+        <dt>Loading State</dt><dd>Skeleton FAQ.</dd>
+        <dt>Error State</dt><dd>Load failure banner; show cached FAQ.</dd>
+        <dt>Success State</dt><dd>Answer shown / contact initiated.</dd>
+        <dt>Edge Cases</dt><dd>Offline (show cached, disable net-dependent contact); very long FAQ.</dd>
+        <dt>Accessibility</dt><dd>Accordions expandable via assistive tech; search labeled.</dd>
+        <dt>Motion</dt><dd>Accordion expand 200ms.</dd>
+        <dt>Developer Notes</dt><dd>FAQ content localizable; contact = reception fallback (matches auth recovery copy).</dd>
+      </dl></div>
+    </section>
+
+    <section id="about">
+      <h2>18. About</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>App identity, version, and credits.</dd>
+        <dt>User Goal</dt><dd>See what the app is and its version.</dd>
+        <dt>Screen Layout</dt><dd>App bar; logo; app name/tagline; version/build; links (Privacy, Terms, licenses).</dd>
+        <dt>Components Used</dt><dd>Logo, List Row (11.7), App Bar (11.16).</dd>
+        <dt>Information Hierarchy</dt><dd>Brand &gt; version &gt; legal links.</dd>
+        <dt>User Actions</dt><dd>Open Privacy / Terms / licenses.</dd>
+        <dt>Navigation</dt><dd>&rarr; Privacy / Terms.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Static content; version from build.</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>Instant.</dd>
+        <dt>Error State</dt><dd>N/A.</dd>
+        <dt>Success State</dt><dd>Content shown.</dd>
+        <dt>Edge Cases</dt><dd>Long version strings; RTL.</dd>
+        <dt>Accessibility</dt><dd>Readable order; links labeled.</dd>
+        <dt>Motion</dt><dd>None / minimal.</dd>
+        <dt>Developer Notes</dt><dd>Version injected at build; licenses bundled.</dd>
+      </dl></div>
+    </section>
+
+    <section id="privacy">
+      <h2>19. Privacy Policy</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Present the privacy policy in-app.</dd>
+        <dt>User Goal</dt><dd>Understand how their data is handled.</dd>
+        <dt>Screen Layout</dt><dd>App bar "Privacy"; scrollable policy with section headings; last-updated; back.</dd>
+        <dt>Components Used</dt><dd>App Bar (11.16), scroll content, List Row anchors (11.7).</dd>
+        <dt>Information Hierarchy</dt><dd>Title/last-updated &gt; sections.</dd>
+        <dt>User Actions</dt><dd>Scroll, follow section links, back.</dd>
+        <dt>Navigation</dt><dd>&larr; Settings / About / Login.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Reflects data minimization/retention and patient rights (Phase 1 &sect;21); localizable.</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>Skeleton text if remote; instant if bundled.</dd>
+        <dt>Error State</dt><dd>Remote load failure &rarr; show bundled fallback + banner.</dd>
+        <dt>Success State</dt><dd>Policy displayed.</dd>
+        <dt>Edge Cases</dt><dd>Very long content; offline (bundled copy); version mismatch.</dd>
+        <dt>Accessibility</dt><dd>Proper heading structure; long-form readable; adjustable text size.</dd>
+        <dt>Motion</dt><dd>None.</dd>
+        <dt>Developer Notes</dt><dd>Prefer bundled copy with remote update; always show last-updated date.</dd>
+      </dl></div>
+    </section>
+
+    <section id="terms">
+      <h2>20. Terms</h2>
+      <div class="screen"><dl class="spec-grid">
+        <dt>Screen Purpose</dt><dd>Present the terms of service in-app.</dd>
+        <dt>User Goal</dt><dd>Understand the terms of using MyTurn.</dd>
+        <dt>Screen Layout</dt><dd>App bar "Terms"; scrollable terms with section headings; last-updated; back.</dd>
+        <dt>Components Used</dt><dd>App Bar (11.16), scroll content, List Row anchors (11.7).</dd>
+        <dt>Information Hierarchy</dt><dd>Title/last-updated &gt; sections.</dd>
+        <dt>User Actions</dt><dd>Scroll, follow section links, back.</dd>
+        <dt>Navigation</dt><dd>&larr; Settings / About / Login.</dd>
+        <dt>Validation Rules</dt><dd>N/A.</dd>
+        <dt>Business Rules</dt><dd>Scoped to app usage of the live-queue companion; no clinical or medical terms; localizable.</dd>
+        <dt>Empty State</dt><dd>N/A.</dd>
+        <dt>Loading State</dt><dd>Skeleton text if remote; instant if bundled.</dd>
+        <dt>Error State</dt><dd>Remote load failure &rarr; show bundled fallback + banner.</dd>
+        <dt>Success State</dt><dd>Terms displayed.</dd>
+        <dt>Edge Cases</dt><dd>Very long content; offline (bundled copy); version mismatch.</dd>
+        <dt>Accessibility</dt><dd>Proper heading structure; long-form readable; adjustable text size.</dd>
+        <dt>Motion</dt><dd>None.</dd>
+        <dt>Developer Notes</dt><dd>Prefer bundled copy with remote update; show last-updated and version.</dd>
+      </dl></div>
+    </section>
+  </main>
+
+  <footer>
+    MyTurn Phase 4 Mobile Screens &middot; 20 screens x 17 fields &middot; Built on Phase 1-3 &middot; Scope: live queue companion
+  </footer>
+</body>
+</html>

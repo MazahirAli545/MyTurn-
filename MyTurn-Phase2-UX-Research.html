@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTurn Phase 2 UX Research</title>
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --text: #17201d;
+      --muted: #5c6b66;
+      --card: #ffffff;
+      --line: #dfe8e4;
+      --accent: #0f766e;
+      --accent-soft: #e3f5f2;
+      --warn: #b45309;
+      --warn-soft: #fdf1e0;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --ok: #15803d;
+      --ok-soft: #e7f6ec;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 56px 24px 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf8f6 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main, .hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(25px, 3vw, 38px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    h4 {
+      margin: 16px 0 6px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul, ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li { margin: 6px 0; }
+
+    .subtitle {
+      max-width: 790px;
+      color: var(--muted);
+      font-size: 21px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .meta div, section, .toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta div { padding: 16px; }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .value {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    main { padding: 28px 0 64px; }
+
+    .toc {
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .toc ol {
+      columns: 2;
+      gap: 28px;
+      padding-left: 20px;
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    section {
+      padding: 28px;
+      margin: 18px 0;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: #fbfdfc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: #134e4a;
+      border: 1px solid #b7e2db;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .warning { color: var(--warn); font-weight: 800; }
+
+    /* --- Phase 2 UX primitives (pure CSS, no dependencies) --- */
+
+    /* Horizontal flow of nodes with ASCII-safe connectors */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+
+    .node {
+      background: var(--accent-soft);
+      border: 1px solid #b7e2db;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #134e4a;
+    }
+
+    .node.decision {
+      background: var(--warn-soft);
+      border-color: #f0d3a8;
+      color: #7c4a09;
+    }
+
+    .node.terminal {
+      background: var(--ok-soft);
+      border-color: #b8e2c6;
+      color: #14532d;
+    }
+
+    .node.error {
+      background: var(--danger-soft);
+      border-color: #f2c4bf;
+      color: #7a1a13;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 0 2px;
+    }
+
+    /* Journey map table */
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: #134e4a;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody tr:nth-child(even) td { background: #fbfdfc; }
+
+    .emo { font-size: 15px; font-weight: 800; }
+    .emo.low { color: var(--danger); }
+    .emo.mid { color: var(--warn); }
+    .emo.high { color: var(--ok); }
+
+    /* Decision tree (nested lists) */
+    .tree { margin-top: 12px; }
+    .tree ul { list-style: none; padding-left: 18px; border-left: 2px solid var(--line); margin: 6px 0 6px 6px; }
+    .tree > ul { border-left: none; padding-left: 0; }
+    .tree li { position: relative; }
+    .tree .q { font-weight: 800; color: var(--accent); }
+    .tree .branch { color: var(--muted); font-weight: 700; }
+
+    /* Information architecture tree */
+    .ia { margin-top: 12px; font-size: 14px; }
+    .ia ul { list-style: none; padding-left: 20px; border-left: 2px solid var(--line); margin: 4px 0 4px 8px; }
+    .ia > ul { border-left: none; padding-left: 0; }
+    .ia .root { font-weight: 800; }
+    .ia .lvl1 { font-weight: 700; }
+
+    /* State cards (empty / loading / success / error) */
+    .state {
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #fbfdfc;
+    }
+    .state h4 { margin-top: 0; }
+    .state.empty { border-color: #cdd8d3; }
+    .state.loading { border-color: #b7e2db; background: var(--accent-soft); }
+    .state.success { border-color: #b8e2c6; background: var(--ok-soft); }
+    .state.errorstate { border-color: #f2c4bf; background: var(--danger-soft); }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin-bottom: 8px;
+    }
+    .tag.empty { background: #eef2f0; color: #45524d; }
+    .tag.loading { background: #cdeeea; color: #0f766e; }
+    .tag.success { background: #cdeccf; color: #15803d; }
+    .tag.error { background: #f7d3ce; color: #b42318; }
+
+    /* Phone mockup for screen hierarchy */
+    .phones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .phone {
+      width: 200px;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 14px 12px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .phone .screen-title { font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+    .phone .bar {
+      background: #f0f5f3;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      margin: 6px 0;
+      color: var(--muted);
+    }
+    .phone .bar.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 800;
+      text-align: center;
+    }
+    .phone .bar.big {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      background: var(--accent-soft);
+      border-color: #b7e2db;
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto 40px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      main, .hero-inner, footer { width: min(100% - 28px, 1120px); }
+      .meta, .grid, .grid-3 { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      section { padding: 22px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="eyebrow">Phase 2 UX Research &amp; User Experience</div>
+      <h1>MyTurn</h1>
+      <p class="subtitle">User journeys, flows, information architecture, states, and interaction principles for a premium healthcare app that ends physical waiting outside the doctor's room.</p>
+      <div class="pill-row">
+        <span class="pill">Builds on Phase 1 Baseline v1.0</span>
+        <span class="pill">Design-only &middot; No implementation</span>
+        <span class="pill">Mobile-first</span>
+      </div>
+      <div class="meta">
+        <div><span class="label">Discipline</span><span class="value">UX Research &amp; Product Design</span></div>
+        <div><span class="label">Scope</span><span class="value">Live queue companion</span></div>
+        <div><span class="label">Platform</span><span class="value">React Native mobile app</span></div>
+        <div><span class="label">Audience</span><span class="value">Patients of all ages</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Document sections">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#basis">Research Basis &amp; Scope Guard</a></li>
+        <li><a href="#painpoints">User Pain Points</a></li>
+        <li><a href="#journey">User Journey Maps</a></li>
+        <li><a href="#ia">Information Architecture</a></li>
+        <li><a href="#nav">Navigation Structure</a></li>
+        <li><a href="#screens">Screen Hierarchy</a></li>
+        <li><a href="#flows">User Flow Diagrams</a></li>
+        <li><a href="#auth">Authentication Flow</a></li>
+        <li><a href="#booking">Appointment Booking Flow</a></li>
+        <li><a href="#queue">Queue Tracking Flow</a></li>
+        <li><a href="#notify">Notification Flow</a></li>
+        <li><a href="#decision">Decision Trees</a></li>
+        <li><a href="#errors">Error Flows</a></li>
+        <li><a href="#states">Empty, Loading &amp; Success States</a></li>
+        <li><a href="#a11y">Accessibility Considerations</a></li>
+        <li><a href="#principles">Interaction Principles</a></li>
+        <li><a href="#mobile">Mobile-first Experience</a></li>
+        <li><a href="#bestpractices">UX Best Practices</a></li>
+        <li><a href="#improvements">UX Improvements</a></li>
+        <li><a href="#summary">Design Summary</a></li>
+      </ol>
+    </nav>
+
+    <section id="basis">
+      <h2>1. Research Basis &amp; Scope Guard</h2>
+      <p>This document is the UX research and design layer for the approved <strong>MyTurn Phase 1 PRD (Official Baseline v1.0)</strong>. It translates that scope into journeys, flows, and screen behavior. It adds no new product capability.</p>
+      <div class="grid">
+        <div class="mini-card"><h3>In scope</h3><ul><li>Experience design for the one problem: remove physical waiting.</li><li>Patient, caregiver, and staff roles from the baseline.</li><li>Booking, queue tracking, notifications, and their states.</li></ul></div>
+        <div class="mini-card"><h3>Out of scope (unchanged)</h3><ul><li>Payments, insurance, telehealth, chat, records, triage.</li><li>Hospital management modules.</li><li>Any feature not present in Phase 1 baseline.</li></ul></div>
+      </div>
+      <div class="callout">The design goal in one line: a patient always knows their token, who is being served, how long they have, whether the doctor is delayed, and when to arrive.</div>
+    </section>
+
+    <section id="painpoints">
+      <h2>2. User Pain Points</h2>
+      <p>Distilled from the baseline problem statement and mapped to the design response that resolves each one.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Pain point</th><th>Who feels it</th><th>Design response</th></tr></thead>
+          <tbody>
+            <tr><td>Not knowing how many people are ahead</td><td>All patients</td><td>Live position and current-token always visible on home</td></tr>
+            <tr><td>Cannot tell if the doctor is delayed</td><td>All patients</td><td>Explicit doctor status pill (Active / Delayed / Paused)</td></tr>
+            <tr><td>Afraid to step away and lose the turn</td><td>Working professionals, parents</td><td>ETA + approaching-turn notification give permission to leave</td></tr>
+            <tr><td>Repeatedly asking reception for updates</td><td>Patients &amp; staff</td><td>Self-serve live status removes the need to ask</td></tr>
+            <tr><td>Uncertainty causes anxiety</td><td>Elderly, anxious patients</td><td>Honest ETA ranges, "last updated", calm visual tone</td></tr>
+            <tr><td>Small text and complex screens</td><td>Elderly patients</td><td>Large type, one primary action per screen, high contrast</td></tr>
+            <tr><td>Helping a family member remotely</td><td>Caregivers</td><td>Caregiver-linked view of the patient's queue</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="journey">
+      <h2>3. User Journey Maps</h2>
+      <p>End-to-end experience across stages, with the patient's emotional state and the design opportunity at each step. Sentiment: <span class="emo low">low</span> <span class="emo mid">neutral</span> <span class="emo high">positive</span>.</p>
+
+      <h3>3.1 Patient journey (appointment day)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Stage</th><th>Patient action</th><th>Thinking</th><th>Feeling</th><th>Design opportunity</th></tr></thead>
+          <tbody>
+            <tr><td>Before</td><td>Opens app, checks token</td><td>"When should I leave home?"</td><td class="emo mid">Neutral</td><td>Show ETA early with clear arrival window</td></tr>
+            <tr><td>Waiting remotely</td><td>Glances at live queue</td><td>"Is the line moving?"</td><td class="emo mid">Watchful</td><td>Live position + doctor status, no refresh needed</td></tr>
+            <tr><td>Trigger</td><td>Gets approaching-turn alert</td><td>"Time to head over"</td><td class="emo high">Reassured</td><td>Single, timely, actionable notification</td></tr>
+            <tr><td>Travel &amp; arrive</td><td>Confirms arrival</td><td>"Did they register me?"</td><td class="emo mid">Slightly anxious</td><td>Clear arrival confirmation + success state</td></tr>
+            <tr><td>Called</td><td>Receives called alert</td><td>"That's me - Room 4"</td><td class="emo high">Confident</td><td>Unmistakable full-screen call with room</td></tr>
+            <tr><td>After</td><td>Consultation begins</td><td>"That was calm"</td><td class="emo high">Satisfied</td><td>Quiet close-out, no clutter</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2 Caregiver journey</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Stage</th><th>Action</th><th>Feeling</th><th>Design opportunity</th></tr></thead>
+          <tbody>
+            <tr><td>Link</td><td>Accepts patient's caregiver invite</td><td class="emo mid">Responsible</td><td>Simple consent-based linking</td></tr>
+            <tr><td>Monitor</td><td>Tracks the patient's queue remotely</td><td class="emo mid">Attentive</td><td>Same live view, labeled "for [patient]"</td></tr>
+            <tr><td>Assist</td><td>Confirms arrival on their behalf</td><td class="emo high">Helpful</td><td>Delegated actions clearly attributed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.3 Staff journey</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Stage</th><th>Action</th><th>Feeling</th><th>Design opportunity</th></tr></thead>
+          <tbody>
+            <tr><td>Open</td><td>Starts the queue session</td><td class="emo mid">Focused</td><td>One-tap open, clear session context</td></tr>
+            <tr><td>Run</td><td>Calls next, marks arrived/done</td><td class="emo mid">Busy</td><td>Low-effort controls, big call button</td></tr>
+            <tr><td>Exception</td><td>Pauses when doctor steps out</td><td class="emo mid">Managing</td><td>Pause broadcasts status to all patients</td></tr>
+            <tr><td>Close</td><td>Ends the session</td><td class="emo high">Done</td><td>Safe close-out with remaining-patients guard</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ia">
+      <h2>4. Information Architecture</h2>
+      <p>Two role-focused surfaces sharing one backend. Depth is deliberately shallow - the live status is never more than one tap away.</p>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>Patient app</h4>
+          <div class="ia">
+            <ul>
+              <li class="root">MyTurn (Patient)
+                <ul>
+                  <li class="lvl1">Home / Live Status
+                    <ul><li>Token, current token, people ahead</li><li>ETA + doctor status</li><li>Primary action (On my way / Arrived)</li></ul>
+                  </li>
+                  <li class="lvl1">Appointments
+                    <ul><li>Upcoming</li><li>Booking / check-in</li></ul>
+                  </li>
+                  <li class="lvl1">Notifications</li>
+                  <li class="lvl1">Profile &amp; Caregivers
+                    <ul><li>Personal details</li><li>Caregiver links</li><li>Notification permissions</li></ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mini-card">
+          <h4>Staff console</h4>
+          <div class="ia">
+            <ul>
+              <li class="root">MyTurn (Staff)
+                <ul>
+                  <li class="lvl1">Queue Board
+                    <ul><li>Ordered list + current patient</li><li>Call / Arrived / Done / Missed</li><li>Pause / Resume</li></ul>
+                  </li>
+                  <li class="lvl1">Sessions
+                    <ul><li>Open / Close</li><li>Doctor &amp; room</li></ul>
+                  </li>
+                  <li class="lvl1">Patient Detail
+                    <ul><li>Arrival state</li><li>Requeue</li></ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nav">
+      <h2>5. Navigation Structure</h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h3>Patient (bottom tab bar)</h3>
+          <p>Four thumb-reachable tabs. Home opens directly to live status - the default destination on every launch during an active queue.</p>
+          <div class="pill-row">
+            <span class="pill">Home</span>
+            <span class="pill">Appointments</span>
+            <span class="pill">Alerts</span>
+            <span class="pill">Profile</span>
+          </div>
+        </div>
+        <div class="mini-card">
+          <h3>Staff (single working surface)</h3>
+          <p>Queue board is the persistent home. Sessions and patient detail open as focused overlays, never burying the live board.</p>
+          <div class="pill-row">
+            <span class="pill">Queue Board</span>
+            <span class="pill">Sessions</span>
+            <span class="pill">Patient Detail</span>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:12px;"><strong>Rule:</strong> during an active queue, the app deep-links every notification straight to live status - no navigation puzzle when a patient is anxious.</p>
+    </section>
+
+    <section id="screens">
+      <h2>6. Screen Hierarchy</h2>
+      <p>Low-fidelity structure of the core patient screens. Hierarchy per screen: at most three numbers and one primary action.</p>
+      <div class="phones">
+        <div class="phone">
+          <div class="screen-title">Live Status (Home)</div>
+          <div class="bar big">Token A-24</div>
+          <div class="bar">Now serving: A-19</div>
+          <div class="bar">5 people ahead</div>
+          <div class="bar">Est. wait ~25 min</div>
+          <div class="bar">Doctor: Active</div>
+          <div class="bar primary">I'm on my way</div>
+        </div>
+        <div class="phone">
+          <div class="screen-title">Check-in / Booking</div>
+          <div class="bar">Select clinic</div>
+          <div class="bar">Select doctor</div>
+          <div class="bar">Confirm identity</div>
+          <div class="bar primary">Join queue</div>
+        </div>
+        <div class="phone">
+          <div class="screen-title">Your Turn</div>
+          <div class="bar big">It's your turn</div>
+          <div class="bar">Room 4</div>
+          <div class="bar">Token A-24</div>
+          <div class="bar primary">I'm here</div>
+        </div>
+        <div class="phone">
+          <div class="screen-title">Staff Queue Board</div>
+          <div class="bar">Now: A-19 (in room)</div>
+          <div class="bar">Next: A-20</div>
+          <div class="bar">Waiting: 6 &middot; Avg 8 min</div>
+          <div class="bar primary">Call next</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flows">
+      <h2>7. User Flow Diagrams</h2>
+      <p>High-level flows expressed as node paths. Green = terminal, amber = decision, red = error branch.</p>
+
+      <h3>7.1 First-time patient</h3>
+      <div class="flow">
+        <span class="node">Install</span><span class="arrow">&rarr;</span>
+        <span class="node">Sign up</span><span class="arrow">&rarr;</span>
+        <span class="node">Verify identity</span><span class="arrow">&rarr;</span>
+        <span class="node">Book / check in</span><span class="arrow">&rarr;</span>
+        <span class="node">Live status</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Consultation</span>
+      </div>
+
+      <h3>7.2 Returning patient (fast path)</h3>
+      <div class="flow">
+        <span class="node">Open app</span><span class="arrow">&rarr;</span>
+        <span class="node">Auto-login</span><span class="arrow">&rarr;</span>
+        <span class="node">Live status</span><span class="arrow">&rarr;</span>
+        <span class="node decision">Turn near?</span><span class="arrow">&rarr;</span>
+        <span class="node">Travel &amp; arrive</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Called</span>
+      </div>
+    </section>
+
+    <section id="auth">
+      <h2>8. Authentication Flow</h2>
+      <p>Role-aware and low-friction, matching the baseline's patient / caregiver / staff roles. Returning users skip straight to live status.</p>
+      <div class="flow">
+        <span class="node">Launch</span><span class="arrow">&rarr;</span>
+        <span class="node decision">Session valid?</span><span class="arrow">&rarr;</span>
+        <span class="node">Enter phone / email</span><span class="arrow">&rarr;</span>
+        <span class="node">One-time code</span><span class="arrow">&rarr;</span>
+        <span class="node decision">Role?</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Patient home</span>
+      </div>
+      <div class="grid" style="margin-top:14px;">
+        <div class="mini-card"><h4>Valid session</h4><p>Skip login entirely; land on live status. Re-auth only on token expiry or new device.</p></div>
+        <div class="mini-card"><h4>Role routing</h4><p>Patient &rarr; live status. Caregiver &rarr; linked patient's status. Staff &rarr; queue board (clinic-scoped).</p></div>
+        <div class="mini-card"><h4>Caregiver linking</h4><p>Consent-based: patient issues an invite; caregiver accepts. Revocable anytime from profile.</p></div>
+        <div class="mini-card"><h4>Failure handling</h4><p>Wrong / expired code shows an inline error; the user can resend the code or contact reception, never dead-ending.</p></div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <h2>9. Appointment Booking Flow</h2>
+      <p>Covers both booking and same-day check-in into the same queue (baseline supports appointment creation or import).</p>
+      <div class="flow">
+        <span class="node">Appointments</span><span class="arrow">&rarr;</span>
+        <span class="node">Select clinic</span><span class="arrow">&rarr;</span>
+        <span class="node">Select doctor</span><span class="arrow">&rarr;</span>
+        <span class="node decision">Slot or walk-in?</span><span class="arrow">&rarr;</span>
+        <span class="node">Confirm details</span><span class="arrow">&rarr;</span>
+        <span class="node">Queue token issued</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Live status</span>
+      </div>
+      <ul>
+        <li>Confirmation screen restates clinic, doctor, date, and token before committing.</li>
+        <li>On success, the patient is dropped directly onto live status - no extra taps.</li>
+        <li>Booking never blocks queue tracking; an imported appointment lands in the same place.</li>
+      </ul>
+    </section>
+
+    <section id="queue">
+      <h2>10. Queue Tracking Flow</h2>
+      <p>The heart of the product. Server is the source of truth; the client renders and reacts to transitions.</p>
+      <div class="flow">
+        <span class="node">Joined</span><span class="arrow">&rarr;</span>
+        <span class="node">Waiting (position + ETA)</span><span class="arrow">&rarr;</span>
+        <span class="node decision">Turn near?</span><span class="arrow">&rarr;</span>
+        <span class="node">Get ready (head over)</span><span class="arrow">&rarr;</span>
+        <span class="node">Arrived</span><span class="arrow">&rarr;</span>
+        <span class="node">Called (room)</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">In consultation</span>
+      </div>
+      <div class="grid" style="margin-top:14px;">
+        <div class="mini-card"><h4>Always visible</h4><p>Token, current token, people ahead, ETA range, doctor status, last-updated time.</p></div>
+        <div class="mini-card"><h4>Honest ETA</h4><p>Shown as a range that widens when uncertain - never a false-precise countdown.</p></div>
+        <div class="mini-card"><h4>Live, not polled</h4><p>Updates arrive on transitions; the screen reflects them without a manual refresh.</p></div>
+        <div class="mini-card"><h4>Authoritative on reconnect</h4><p>After any dropout, the live screen reconciles to server state and shows current truth.</p></div>
+      </div>
+    </section>
+
+    <section id="notify">
+      <h2>11. Notification Flow</h2>
+      <p>Tiered and de-duplicated. Every push deep-links to live status. Time-critical "Called" is the only tier that overrides quiet hours.</p>
+      <div class="flow">
+        <span class="node">Queue opened</span><span class="arrow">&rarr;</span>
+        <span class="node">Approaching turn</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Called (Room)</span><span class="arrow">&rarr;</span>
+        <span class="node error">Missed &rarr; grace alert</span>
+      </div>
+      <div class="grid" style="margin-top:14px;">
+        <div class="mini-card"><h4>Permission</h4><p>Requested at first meaningful use, with a plain-language reason. Grant state is recorded per user.</p></div>
+        <div class="mini-card"><h4>Fallback when denied / undelivered</h4><p>The in-app live queue stays authoritative; the patient is prompted to keep MyTurn open near their turn.</p></div>
+        <div class="mini-card"><h4>De-duplication</h4><p>Exactly one push per queue event - no repeated or conflicting alerts.</p></div>
+        <div class="mini-card"><h4>Priority</h4><p>"Called" bypasses quiet hours with sound/haptic; earlier tiers respect them.</p></div>
+      </div>
+    </section>
+
+    <section id="decision">
+      <h2>12. Decision Trees</h2>
+
+      <h3>12.1 "Should the patient leave the waiting area?"</h3>
+      <div class="tree">
+        <ul>
+          <li><span class="q">Is ETA &gt; safe travel time?</span>
+            <ul>
+              <li><span class="branch">Yes &rarr;</span> Encourage remote waiting; schedule approaching-turn alert.</li>
+              <li><span class="branch">No &rarr;</span>
+                <span class="q">Is the patient already at the clinic?</span>
+                <ul>
+                  <li><span class="branch">Yes &rarr;</span> Show "stay nearby"; suppress travel prompt.</li>
+                  <li><span class="branch">No &rarr;</span> Prompt "head over now".</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h3>12.2 "Patient did not respond to the call"</h3>
+      <div class="tree">
+        <ul>
+          <li><span class="q">Called and no arrival within grace window?</span>
+            <ul>
+              <li><span class="branch">No &rarr;</span> Keep position; await arrival.</li>
+              <li><span class="branch">Yes &rarr;</span>
+                <span class="q">Grace expired?</span>
+                <ul>
+                  <li><span class="branch">No &rarr;</span> Send grace alert "tap to keep your place".</li>
+                  <li><span class="branch">Yes &rarr;</span> Mark no-show; staff may requeue; notify patient of new state.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="errors">
+      <h2>13. Error Flows</h2>
+      <p>Errors never dead-end. Each has a plain message, a recovery action, and preserves the patient's place in line.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Situation</th><th>What the patient sees</th><th>Recovery</th></tr></thead>
+          <tbody>
+            <tr><td>Connection lost</td><td>Non-blocking banner: "Reconnecting - showing last known status"</td><td>Auto-retry; reconcile to server on reconnect</td></tr>
+            <tr><td>Stale ETA</td><td>"Updated a few minutes ago" label</td><td>Refresh on reconnect; widen range honestly</td></tr>
+            <tr><td>Notifications denied</td><td>Gentle inline notice with enable shortcut</td><td>Keep app-open guidance; live screen stays source of truth</td></tr>
+            <tr><td>Login code fails</td><td>Inline field error + resend</td><td>Resend code or contact reception</td></tr>
+            <tr><td>Queue paused (doctor out)</td><td>Status pill "Paused" + reason if given</td><td>Hold position; notify on resume</td></tr>
+            <tr><td>Missed turn</td><td>Clear "you missed your turn" + next step</td><td>Grace window or staff requeue</td></tr>
+            <tr><td>Server / clinic offline</td><td>"Live updates unavailable" with reassurance place is held</td><td>Fallback to physical call-out at clinic</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="states">
+      <h2>14. Empty, Loading &amp; Success States</h2>
+      <p>Every screen defines its non-happy states so nothing ever feels broken or blank.</p>
+      <div class="grid-3">
+        <div class="state empty">
+          <span class="tag empty">Empty</span>
+          <h4>No appointment yet</h4>
+          <p>"No active queue. Book or check in to get your token." Primary action: <strong>Book / Check in</strong>.</p>
+        </div>
+        <div class="state loading">
+          <span class="tag loading">Loading</span>
+          <h4>Fetching live status</h4>
+          <p>Skeleton of token, position, and ETA rows - not a blank spinner. Preserves layout to reduce anxiety.</p>
+        </div>
+        <div class="state success">
+          <span class="tag success">Success</span>
+          <h4>Arrival confirmed</h4>
+          <p>"You're checked in. We'll call you when it's your turn." Calm confirmation, auto-returns to live status.</p>
+        </div>
+        <div class="state empty">
+          <span class="tag empty">Empty</span>
+          <h4>No notifications</h4>
+          <p>"You're all caught up." Neutral, reassuring - not an error.</p>
+        </div>
+        <div class="state loading">
+          <span class="tag loading">Loading</span>
+          <h4>Joining queue</h4>
+          <p>Optimistic "Securing your token..." with a clear resolved success or retry.</p>
+        </div>
+        <div class="state errorstate">
+          <span class="tag error">Error</span>
+          <h4>Couldn't load</h4>
+          <p>"We couldn't reach the queue. Retry." Shows last-known token; never a raw error code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="a11y">
+      <h2>15. Accessibility Considerations</h2>
+      <p>Healthcare-friendly for all ages is a requirement, not a nicety. Targets WCAG AA from the baseline.</p>
+      <div class="grid">
+        <div class="mini-card"><h4>Perceivable</h4><ul><li>AA contrast; status shown by text + icon + color, never color alone.</li><li>Large default type; supports OS dynamic type / font scaling.</li><li>Screen-reader labels on token, status pill, and primary action.</li></ul></div>
+        <div class="mini-card"><h4>Operable</h4><ul><li>Minimum 44x44pt touch targets; one primary action per screen.</li><li>No time-limited interactions the user can't extend.</li><li>Thumb-reachable navigation for one-handed use.</li></ul></div>
+        <div class="mini-card"><h4>Understandable</h4><ul><li>Plain, non-clinical language; short sentences.</li><li>Consistent placement of token, ETA, and status.</li><li>Errors explained in human terms with a next step.</li></ul></div>
+        <div class="mini-card"><h4>Robust &amp; inclusive</h4><ul><li>RTL-ready for international markets.</li><li>Works on older devices and low connectivity.</li><li>Haptic + sound + visual for the critical "Called" alert.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <h2>16. Interaction Principles</h2>
+      <div class="grid">
+        <div class="mini-card"><h3>1. One glance, one truth</h3><p>The most important number (your position/turn) is the largest thing on screen.</p></div>
+        <div class="mini-card"><h3>2. One primary action</h3><p>Each screen has exactly one obvious next step; everything else is demoted.</p></div>
+        <div class="mini-card"><h3>3. Honest over precise</h3><p>Ranges and "last updated" build trust; false countdowns destroy it.</p></div>
+        <div class="mini-card"><h3>4. Calm by default</h3><p>Quiet visuals; the app only raises its voice for the "Called" moment.</p></div>
+        <div class="mini-card"><h3>5. Always recoverable</h3><p>No dead ends - every error and empty state offers a way forward.</p></div>
+        <div class="mini-card"><h3>6. Reflect, don't compute</h3><p>The client mirrors server truth; ordering and ETA are never invented on-device.</p></div>
+      </div>
+    </section>
+
+    <section id="mobile">
+      <h2>17. Mobile-first Experience</h2>
+      <ul>
+        <li><strong>Thumb zone first:</strong> primary actions and navigation sit in the lower third of the screen.</li>
+        <li><strong>Glanceable:</strong> status readable in under 5 seconds, from a lock-screen notification or a quick open.</li>
+        <li><strong>One-handed:</strong> the full core loop works with a single hand while standing or walking.</li>
+        <li><strong>Interrupt-friendly:</strong> the app assumes it's checked in short bursts; state is instantly re-readable.</li>
+        <li><strong>Battery &amp; data light:</strong> transition-based updates, not constant polling.</li>
+        <li><strong>Offline grace:</strong> last-known status stays on screen with a clear "reconnecting" cue.</li>
+      </ul>
+    </section>
+
+    <section id="bestpractices">
+      <h2>18. UX Best Practices</h2>
+      <div class="grid">
+        <div class="mini-card"><h4>Progressive disclosure</h4><p>Show only what the moment needs; details are one tap deeper, never crowding home.</p></div>
+        <div class="mini-card"><h4>Consistency</h4><p>Token, ETA, and status keep the same position and styling on every screen.</p></div>
+        <div class="mini-card"><h4>Feedback for every action</h4><p>Taps produce immediate, visible response - optimistic UI with clear resolution.</p></div>
+        <div class="mini-card"><h4>Error prevention</h4><p>Confirmation before booking; guards before closing a session with waiting patients.</p></div>
+        <div class="mini-card"><h4>Recognition over recall</h4><p>Plain labels and clear states; patients never memorize codes or steps.</p></div>
+        <div class="mini-card"><h4>Trust signals</h4><p>"Last updated", honest ranges, and delay transparency keep the ETA believable.</p></div>
+      </div>
+    </section>
+
+    <section id="improvements">
+      <h2>19. UX Improvements</h2>
+      <p>Refinements that strengthen the Phase 1 experience without expanding scope or adding features.</p>
+      <ul>
+        <li>Standardize the status pill vocabulary (Waiting / Get Ready / Your Turn / Paused / Missed) across all screens.</li>
+        <li>Add a persistent "last updated" timestamp to the live screen to reinforce trust during quiet periods.</li>
+        <li>Use skeleton loaders instead of spinners so the layout never collapses while loading.</li>
+        <li>Deep-link every notification directly to live status to remove navigation friction under stress.</li>
+        <li>Give the "Called" state a distinct full-screen treatment so it can't be missed or confused.</li>
+        <li>Provide an explicit caregiver attribution label so delegated actions are transparent.</li>
+        <li>Ensure every empty state doubles as an onboarding nudge toward the next useful action.</li>
+      </ul>
+      <p class="warning">All improvements stay within Phase 1 baseline scope - no payments, records, triage, or hospital-management surface introduced.</p>
+    </section>
+
+    <section id="summary">
+      <h2>20. Design Summary</h2>
+      <p>The MyTurn experience is intentionally small: a calm, glanceable live status; a single honest ETA; timely, de-duplicated notifications; and never a dead end. Every flow, state, and principle here serves the one promise of the Phase 1 baseline.</p>
+      <div class="callout">Leave the corridor with confidence - MyTurn shows your place, respects your time, and brings you back at exactly the right moment.</div>
+    </section>
+  </main>
+
+  <footer>
+    MyTurn Phase 2 UX Research &middot; Built on Phase 1 Baseline v1.0 &middot; Design before code &middot; Focused on the waiting-room problem
+  </footer>
+</body>
+</html>

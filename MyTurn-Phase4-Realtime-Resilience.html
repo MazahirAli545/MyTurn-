@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTurn Phase 4 Real-time Resilience</title>
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --text: #17201d;
+      --muted: #5c6b66;
+      --card: #ffffff;
+      --line: #dfe8e4;
+      --accent: #0f766e;
+      --accent-strong: #134e4a;
+      --accent-soft: #e3f5f2;
+      --warn: #b45309;
+      --warn-soft: #fdf1e0;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --ok: #15803d;
+      --ok-soft: #e7f6ec;
+      --info: #33507c;
+      --info-soft: #e8eef7;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 56px 24px 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf8f6 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    main, .hero-inner { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .eyebrow { color: var(--accent); font-weight: 800; text-transform: uppercase; font-size: 13px; }
+    h1 { margin: 10px 0 12px; font-size: clamp(40px, 7vw, 76px); line-height: 0.95; }
+    h2 { margin: 0 0 16px; font-size: clamp(25px, 3vw, 38px); line-height: 1.1; }
+    h3 { margin: 22px 0 8px; font-size: 20px; }
+    h4 { margin: 16px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin: 6px 0; }
+
+    .subtitle { max-width: 790px; color: var(--muted); font-size: 21px; }
+
+    .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+    .meta div, section, .toc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .meta div { padding: 16px; }
+    .label { display: block; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+    .value { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+
+    main { padding: 28px 0 64px; }
+    .toc { padding: 22px; margin-bottom: 22px; }
+    .toc ol { columns: 2; gap: 28px; padding-left: 20px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+
+    section { padding: 28px; margin: 18px 0; }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .mini-card { background: #fbfdfc; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid #b7e2db; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
+    .warning { color: var(--warn); font-weight: 800; }
+
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr:nth-child(even) td { background: #fbfdfc; }
+    code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; background: #eef4f2; padding: 1px 6px; border-radius: 6px; }
+
+    /* Design-system components reused from Phase 3 */
+    .statuspill { display: inline-block; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; }
+    .banner { border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin: 6px 0; border: 1px solid var(--line); }
+    .banner.info { background: var(--accent-soft); color: var(--accent-strong); border-color: #b7e2db; }
+    .banner.warn { background: var(--warn-soft); color: #7c4a09; border-color: #f0d3a8; }
+    .banner.error { background: var(--danger-soft); color: #7a1a13; border-color: #f2c4bf; }
+    .banner.success { background: var(--ok-soft); color: #14532d; border-color: #b8e2c6; }
+    .snackbar { display: inline-flex; align-items: center; gap: 14px; background: #17201d; color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 700; }
+    .snackbar .action { color: #7fdccd; font-weight: 800; }
+    .spinner { width: 24px; height: 24px; border-radius: 999px; border: 3px solid var(--accent-soft); border-top-color: var(--accent); display: inline-block; vertical-align: middle; }
+
+    /* Connection-state chips */
+    .cstate { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; border: 1px solid var(--line); }
+    .cstate .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+    .cstate.live { background: var(--ok-soft); color: #14532d; border-color: #b8e2c6; }
+    .cstate.live .dot { background: var(--ok); }
+    .cstate.recon { background: var(--warn-soft); color: #7c4a09; border-color: #f0d3a8; }
+    .cstate.recon .dot { background: var(--warn); }
+    .cstate.stale { background: var(--info-soft); color: var(--info); border-color: #c6d3ea; }
+    .cstate.stale .dot { background: var(--info); }
+    .cstate.offline { background: var(--danger-soft); color: #7a1a13; border-color: #f2c4bf; }
+    .cstate.offline .dot { background: var(--danger); }
+
+    /* Flow / state-machine nodes */
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+    .node { background: var(--accent-soft); border: 1px solid #b7e2db; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; color: var(--accent-strong); }
+    .node.decision { background: var(--warn-soft); border-color: #f0d3a8; color: #7c4a09; }
+    .node.terminal { background: var(--ok-soft); border-color: #b8e2c6; color: #14532d; }
+    .node.error { background: var(--danger-soft); border-color: #f2c4bf; color: #7a1a13; }
+    .arrow { color: var(--muted); font-weight: 800; font-size: 16px; padding: 0 2px; }
+
+    footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto 40px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      main, .hero-inner, footer { width: min(100% - 28px, 1120px); }
+      .meta, .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      section { padding: 22px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="eyebrow">Phase 4 Real-time Resilience</div>
+      <h1>MyTurn</h1>
+      <p class="subtitle">Offline, reconnect, and socket behavior for the live-queue companion: how MyTurn stays trustworthy when the network wavers - server always the source of truth, the patient never left guessing.</p>
+      <div class="pill-row">
+        <span class="pill">Built on Phase 1-3</span>
+        <span class="pill">Uses Phase 3 tokens &amp; components</span>
+        <span class="pill">Scope: live queue companion</span>
+      </div>
+      <div class="meta">
+        <div><span class="label">Deliverable</span><span class="value">Resilience Spec</span></div>
+        <div><span class="label">Transport</span><span class="value">Socket.io</span></div>
+        <div><span class="label">Format</span><span class="value">Standalone HTML</span></div>
+        <div><span class="label">Audience</span><span class="value">Patients of all ages</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Document sections">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#scope">Overview &amp; Scope Guard</a></li>
+        <li><a href="#states">Connection State Model</a></li>
+        <li><a href="#machine">Connection State Machine</a></li>
+        <li><a href="#lifecycle">Socket Lifecycle &amp; Events</a></li>
+        <li><a href="#backoff">Reconnection Strategy</a></li>
+        <li><a href="#reconcile">State Reconciliation</a></li>
+        <li><a href="#offline">Offline Behavior</a></li>
+        <li><a href="#stale">Stale Data Handling</a></li>
+        <li><a href="#patientux">Patient UX by State</a></li>
+        <li><a href="#staff">Staff Behavior</a></li>
+        <li><a href="#notify">Notifications as Fallback</a></li>
+        <li><a href="#delivery">Event Delivery &amp; Idempotency</a></li>
+        <li><a href="#errors">Error &amp; Recovery Flows</a></li>
+        <li><a href="#edge">Edge Cases</a></li>
+        <li><a href="#mapping">Component &amp; Token Mapping</a></li>
+        <li><a href="#a11y">Accessibility</a></li>
+        <li><a href="#acceptance">Acceptance Criteria</a></li>
+        <li><a href="#summary">Summary</a></li>
+      </ol>
+    </nav>
+
+    <section id="scope">
+      <h2>1. Overview &amp; Scope Guard</h2>
+      <p>This spec defines how MyTurn behaves when the real-time connection degrades: going offline, reconnecting, and re-syncing socket state. It exists to protect the core promise - a patient can leave the corridor and trust the app to bring them back at the right moment - even across a flaky mobile network.</p>
+      <div class="grid">
+        <div class="mini-card"><h4>Principles</h4><ul><li><strong>Server is the source of truth</strong> - the client renders and reconciles, never invents queue order or ETA.</li><li><strong>Never a blank or frozen screen</strong> - last-known state stays visible with an honest freshness cue.</li><li><strong>Degrade, don't fail</strong> - connectivity loss is a visible, recoverable state, not an error dead-end.</li><li><strong>Push is the safety net</strong> - notifications back up the live channel when the socket is down.</li></ul></div>
+        <div class="mini-card"><h4>Scope guard</h4><ul><li>Applies only to the live-queue companion experience.</li><li>No hospital-management, records, payments, telehealth, or triage.</li><li>No new product features - this specifies behavior of existing Phase 1-3 flows under poor connectivity.</li></ul></div>
+      </div>
+      <div class="callout">When the network wavers, MyTurn tells the truth: what it knows, how fresh it is, and what happens next.</div>
+    </section>
+
+    <section id="states">
+      <h2>2. Connection State Model</h2>
+      <p>The client tracks one connection state at a time, surfaced with a consistent chip built from Phase 3 status tokens.</p>
+      <div class="pill-row">
+        <span class="cstate live"><span class="dot"></span>Live</span>
+        <span class="cstate recon"><span class="dot"></span>Reconnecting</span>
+        <span class="cstate stale"><span class="dot"></span>Stale</span>
+        <span class="cstate offline"><span class="dot"></span>Offline</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>State</th><th>Meaning</th><th>Data shown</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Live</strong></td><td>Socket connected, receiving events</td><td>Current, authoritative</td><td>All actions enabled</td></tr>
+            <tr><td><strong>Reconnecting</strong></td><td>Socket dropped, retrying with backoff</td><td>Last-known + "reconnecting" cue</td><td>State-changing actions queued or disabled</td></tr>
+            <tr><td><strong>Stale</strong></td><td>Connected recently but no fresh update within threshold</td><td>Last-known + "updated Xm ago"</td><td>Enabled; ETA range widens</td></tr>
+            <tr><td><strong>Offline</strong></td><td>No network; retries paused until connectivity returns</td><td>Last-known + "offline" cue</td><td>Read-only; actions deferred</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Freshness threshold:</strong> if no event or heartbeat is received within a defined window (target 30s), the screen moves Live &rarr; Stale even while the socket appears open, so the patient is never misled by a silent connection.</p>
+    </section>
+
+    <section id="machine">
+      <h2>3. Connection State Machine</h2>
+      <p>Transitions are driven by socket lifecycle events and the freshness timer. Green = healthy, amber = decision/degraded, red = lost.</p>
+      <div class="flow">
+        <span class="node terminal">Live</span><span class="arrow">&rarr;</span>
+        <span class="node decision">disconnect / timeout</span><span class="arrow">&rarr;</span>
+        <span class="node">Reconnecting</span><span class="arrow">&rarr;</span>
+        <span class="node decision">network gone?</span><span class="arrow">&rarr;</span>
+        <span class="node error">Offline</span>
+      </div>
+      <div class="flow">
+        <span class="node error">Offline</span><span class="arrow">&rarr;</span>
+        <span class="node decision">network back</span><span class="arrow">&rarr;</span>
+        <span class="node">Reconnecting</span><span class="arrow">&rarr;</span>
+        <span class="node">resync snapshot</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Live</span>
+      </div>
+      <div class="flow">
+        <span class="node terminal">Live</span><span class="arrow">&rarr;</span>
+        <span class="node decision">no update &gt; 30s</span><span class="arrow">&rarr;</span>
+        <span class="node">Stale</span><span class="arrow">&rarr;</span>
+        <span class="node decision">fresh event</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Live</span>
+      </div>
+      <ul>
+        <li>Every path back to <strong>Live</strong> passes through a snapshot resync (see Section 6) - the client never resumes on assumptions.</li>
+        <li><strong>Reconnecting</strong> and <strong>Offline</strong> differ only by cause: retrying vs. no network. Both show last-known data.</li>
+      </ul>
+    </section>
+
+    <section id="lifecycle">
+      <h2>4. Socket Lifecycle &amp; Events</h2>
+      <p>Socket.io transport, one room per provider (<code>provider:{id}</code>). The client reacts to transport events and applies domain events on top of a snapshot.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Event</th><th>Origin</th><th>Client response</th></tr></thead>
+          <tbody>
+            <tr><td><code>connect</code></td><td>transport</td><td>Request <code>queue:resync</code>; on snapshot, set Live</td></tr>
+            <tr><td><code>disconnect(reason)</code></td><td>transport</td><td>Set Reconnecting (or Offline if network down); keep last-known state</td></tr>
+            <tr><td><code>connect_error</code></td><td>transport</td><td>Stay Reconnecting; continue backoff</td></tr>
+            <tr><td><code>reconnect_attempt</code></td><td>transport</td><td>Update attempt counter; keep cue visible</td></tr>
+            <tr><td><code>queue:snapshot</code></td><td>server</td><td>Replace local state with authoritative snapshot; set Live</td></tr>
+            <tr><td><code>queue.updated</code></td><td>server</td><td>Apply transition; reset freshness timer</td></tr>
+            <tr><td><code>entry.ready / called / completed</code></td><td>server</td><td>Update status + trigger the matching notification tier</td></tr>
+            <tr><td><code>heartbeat</code> (optional)</td><td>server</td><td>Reset freshness timer even without a state change</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Domain events are <strong>additive on top of a snapshot</strong>. A missed event is never fatal because the next reconnect re-snapshots the whole queue.</p>
+    </section>
+
+    <section id="backoff">
+      <h2>5. Reconnection Strategy</h2>
+      <p>Exponential backoff with jitter, capped, and paused when there is no network - so we neither hammer the server nor drain the battery.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Attempt</th><th>Base delay</th><th>With jitter (+/-20%)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>0.5s</td><td>~0.4-0.6s</td></tr>
+            <tr><td>2</td><td>1s</td><td>~0.8-1.2s</td></tr>
+            <tr><td>3</td><td>2s</td><td>~1.6-2.4s</td></tr>
+            <tr><td>4</td><td>4s</td><td>~3.2-4.8s</td></tr>
+            <tr><td>5</td><td>8s</td><td>~6.4-9.6s</td></tr>
+            <tr><td>6+</td><td>cap 30s</td><td>~24-36s steady retry</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid">
+        <div class="mini-card"><h4>Rules</h4><ul><li>Jitter prevents reconnect stampedes after a shared outage.</li><li>Backoff <strong>pauses</strong> when the OS reports no connectivity; resumes instantly on network-up.</li><li>While the app is foregrounded near a patient's turn, retries continue at the cap - MyTurn never gives up on an active queue.</li></ul></div>
+        <div class="mini-card"><h4>Foreground vs background</h4><ul><li>Foreground: active retry per the table.</li><li>Background: rely on push notifications; reconnect on next foreground.</li><li>On foreground, force an immediate resync regardless of timer.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="reconcile">
+      <h2>6. State Reconciliation</h2>
+      <p>On every (re)connect the client discards optimistic assumptions and adopts the server snapshot. This is the single most important resilience behavior.</p>
+      <div class="flow">
+        <span class="node">connect</span><span class="arrow">&rarr;</span>
+        <span class="node">request queue:resync</span><span class="arrow">&rarr;</span>
+        <span class="node">receive snapshot</span><span class="arrow">&rarr;</span>
+        <span class="node decision">diff vs local</span><span class="arrow">&rarr;</span>
+        <span class="node">reconcile UI</span><span class="arrow">&rarr;</span>
+        <span class="node terminal">Live</span>
+      </div>
+      <ul>
+        <li><strong>Snapshot wins:</strong> token, position, current-serving, ETA, and doctor status all come from the server snapshot.</li>
+        <li><strong>Catch-up notifications:</strong> if status advanced while disconnected (e.g. now Called), the client surfaces the current state and fires the appropriate alert once - de-duplicated against any push already shown.</li>
+        <li><strong>No double actions:</strong> a queued patient action (e.g. "arrived") is reconciled against the snapshot; if already recorded, it is not re-sent.</li>
+        <li><strong>Monotonic UI:</strong> never move the patient backwards visually unless the server truly did (rare requeue), and label it clearly when it happens.</li>
+      </ul>
+    </section>
+
+    <section id="offline">
+      <h2>7. Offline Behavior</h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>What the patient sees</h4>
+          <div class="banner warn">Offline - showing your last known status.</div>
+          <ul>
+            <li>Last-known token, position, and ETA remain on screen, visibly marked as not live.</li>
+            <li>Connection chip switches to <span class="cstate offline"><span class="dot"></span>Offline</span>.</li>
+            <li>A calm, non-alarming tone - offline is expected on the move.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>What is disabled or deferred</h4>
+          <ul>
+            <li>State-changing actions (join, arrived, cancel) are deferred with clear feedback, not silently dropped.</li>
+            <li>A deferred action shows "Will retry when you're back online" and auto-sends on reconnect (then reconciles).</li>
+            <li>Read-only viewing always works from cache.</li>
+          </ul>
+        </div>
+      </div>
+      <p><strong>Cache policy:</strong> only the last-known live snapshot is cached, in memory/session - just enough to render the current screen. No long-term offline store; this is a live product, not an offline-first one (consistent with Phase 1 non-goals).</p>
+    </section>
+
+    <section id="stale">
+      <h2>8. Stale Data Handling</h2>
+      <p>A connection can look open yet deliver nothing. MyTurn treats silence as a first-class state so the ETA is never quietly wrong.</p>
+      <div class="grid">
+        <div class="mini-card"><h4>Detection</h4><ul><li>Freshness timer resets on every event/heartbeat.</li><li>No refresh within threshold (30s) &rarr; state becomes Stale.</li></ul></div>
+        <div class="mini-card"><h4>Presentation</h4><ul><li>Persistent "Updated Xm ago" label near the token.</li><li>ETA shown as a <strong>wider honest range</strong> the longer data is stale.</li><li>Chip shows <span class="cstate stale"><span class="dot"></span>Stale</span> until a fresh event arrives.</li></ul></div>
+      </div>
+      <div class="banner info">Updated 2 min ago - reconnecting for the latest.</div>
+    </section>
+
+    <section id="patientux">
+      <h2>9. Patient UX by State</h2>
+      <p>Each state maps to a specific, reusable Phase 3 surface - never a raw error code.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>State</th><th>Chip</th><th>Surface (Phase 3 component)</th><th>Copy</th></tr></thead>
+          <tbody>
+            <tr><td>Live</td><td><span class="cstate live"><span class="dot"></span>Live</span></td><td>No banner; normal Live Status Card</td><td>-</td></tr>
+            <tr><td>Reconnecting</td><td><span class="cstate recon"><span class="dot"></span>Reconnecting</span></td><td>Warning banner + inline spinner</td><td>"Reconnecting - showing last known status"</td></tr>
+            <tr><td>Stale</td><td><span class="cstate stale"><span class="dot"></span>Stale</span></td><td>Info banner + "updated Xm ago"</td><td>"Updated 2 min ago - reconnecting for the latest"</td></tr>
+            <tr><td>Offline</td><td><span class="cstate offline"><span class="dot"></span>Offline</span></td><td>Warning banner, read-only</td><td>"Offline - showing your last known status"</td></tr>
+            <tr><td>Recovered</td><td><span class="cstate live"><span class="dot"></span>Live</span></td><td>Transient snackbar/toast</td><td>"Back online - status updated"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pill-row" style="margin-top:12px;">
+        <span class="banner warn" style="margin:0;">Reconnecting - showing last known status <span class="spinner" style="width:16px;height:16px;"></span></span>
+      </div>
+      <div class="pill-row">
+        <span class="snackbar">Back online - status updated <span class="action">Dismiss</span></span>
+      </div>
+      <ul>
+        <li>Banners are non-blocking; the token and primary action stay reachable at all times.</li>
+        <li>Recovery is acknowledged briefly (toast/snackbar) then the app returns to calm Live.</li>
+      </ul>
+    </section>
+
+    <section id="staff">
+      <h2>10. Staff Behavior</h2>
+      <div class="grid">
+        <div class="mini-card"><h4>Queue board resilience</h4><ul><li>Same state model on the staff console; the board shows a Reconnecting/Offline banner.</li><li>On reconnect, the board re-snapshots so staff never call from a stale list.</li><li>Actions taken while briefly disconnected are reconciled; duplicates are rejected server-side (idempotency, Section 12).</li></ul></div>
+        <div class="mini-card"><h4>Fallback</h4><ul><li>If live updates are unavailable, staff can still call patients physically - the app degrades to a manual-safe path.</li><li>Physical call-out remains the ultimate backstop (consistent with Phase 1 constraints).</li></ul></div>
+      </div>
+    </section>
+
+    <section id="notify">
+      <h2>11. Notifications as Fallback</h2>
+      <p>Push notifications are the safety net when the socket is down or the app is backgrounded - the reason both channels exist.</p>
+      <ul>
+        <li>Time-critical events (approaching turn, Called) are delivered by push independent of the socket.</li>
+        <li>On reconnect, the client reconciles against a snapshot and <strong>de-duplicates</strong>: it will not re-alert for an event a push already delivered.</li>
+        <li>If notifications are denied or undelivered, the in-app live screen remains authoritative and prompts the patient to keep MyTurn open near their turn (per Phase 1-3).</li>
+        <li>Exactly one alert per queue event across both channels combined.</li>
+      </ul>
+      <div class="banner success">It's your turn - Room 4. (Delivered by push even while the socket was reconnecting.)</div>
+    </section>
+
+    <section id="delivery">
+      <h2>12. Event Delivery &amp; Idempotency</h2>
+      <div class="grid">
+        <div class="mini-card"><h4>Ordering &amp; gaps</h4><ul><li>Snapshot + transition model tolerates missed events - the next resync restores truth.</li><li>Events carry a monotonic sequence/version so the client can detect and discard stale or out-of-order messages.</li></ul></div>
+        <div class="mini-card"><h4>Idempotency</h4><ul><li>Client actions carry a stable id; the server ignores duplicates from retries after reconnect.</li><li>Re-applying the same snapshot or event is a no-op - safe to resync repeatedly.</li></ul></div>
+      </div>
+      <p class="warning">The client must never assume delivery. Correctness comes from re-snapshotting, not from replaying a perfect event stream.</p>
+    </section>
+
+    <section id="errors">
+      <h2>13. Error &amp; Recovery Flows</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Situation</th><th>Detection</th><th>Behavior</th><th>Recovery</th></tr></thead>
+          <tbody>
+            <tr><td>Socket drops mid-queue</td><td><code>disconnect</code></td><td>Reconnecting banner; last-known kept</td><td>Backoff retry &rarr; resync &rarr; Live</td></tr>
+            <tr><td>No network</td><td>OS offline</td><td>Offline banner; retries paused</td><td>Auto-resume + resync on network-up</td></tr>
+            <tr><td>Silent stall</td><td>Freshness timeout</td><td>Stale label; wider ETA range</td><td>Force reconnect; resync on next event</td></tr>
+            <tr><td>Missed events</td><td>Version gap</td><td>Ignore partial; request snapshot</td><td>Snapshot restores full state</td></tr>
+            <tr><td>Action sent while offline</td><td>Deferred queue</td><td>"Will retry when online"</td><td>Auto-send + reconcile on reconnect</td></tr>
+            <tr><td>Token/session expired during outage</td><td>Auth error on resync</td><td>Re-auth prompt, place preserved</td><td>Silent re-auth &rarr; resync</td></tr>
+            <tr><td>Server/clinic offline</td><td>Repeated connect_error</td><td>"Live updates unavailable" + reassurance place is held</td><td>Fallback to physical call-out</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every row ends in a recoverable path; no state strands the patient or drops their place in line.</p>
+    </section>
+
+    <section id="edge">
+      <h2>14. Edge Cases</h2>
+      <ul>
+        <li><strong>Background/foreground:</strong> socket may be suspended in background; on foreground, force an immediate resync before showing any number as live.</li>
+        <li><strong>Network switch (Wi-Fi &harr; cellular):</strong> treated as a reconnect; resync rather than trusting the pre-switch state.</li>
+        <li><strong>Airplane mode toggled:</strong> Offline &rarr; Reconnecting &rarr; resync on network-up.</li>
+        <li><strong>Called while offline:</strong> push delivers the call; on reconnect, snapshot confirms and the app de-dupes the alert.</li>
+        <li><strong>Long outage past the turn:</strong> snapshot reflects missed/no-show or requeue; the patient sees the true current state with the next step, never a false "you're next".</li>
+        <li><strong>Multiple devices / re-login:</strong> each device resyncs to the same authoritative snapshot; a single active queue entry is preserved.</li>
+        <li><strong>Clock skew:</strong> ETA and "updated Xm ago" are computed from server timestamps, immune to device clock drift.</li>
+      </ul>
+    </section>
+
+    <section id="mapping">
+      <h2>15. Component &amp; Token Mapping</h2>
+      <p>This spec adds no new components - it composes existing Phase 3 foundations.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Resilience surface</th><th>Phase 3 component</th><th>Tokens</th></tr></thead>
+          <tbody>
+            <tr><td>Reconnecting notice</td><td>Banner (11.6), Loader (11.19)</td><td><code>color.warning</code>, <code>radius.md</code></td></tr>
+            <tr><td>Offline notice</td><td>Banner (11.6)</td><td><code>color.warning</code> / neutral, <code>elevation-1</code></td></tr>
+            <tr><td>Stale label</td><td>Caption text, Status Chip (11.2)</td><td><code>color.information</code> #33507C, <code>color.muted</code></td></tr>
+            <tr><td>Connection chip</td><td>Status Chips / Badges (11.2)</td><td><code>color.success/warning/error/information</code>, <code>radius.full</code></td></tr>
+            <tr><td>Recovery acknowledgement</td><td>Snackbar (11.23) / Toast (11.24)</td><td><code>color.text</code> surface, <code>motion.emphasis</code></td></tr>
+            <tr><td>Loading during resync</td><td>Skeleton Screens (11.20), Loader (11.19)</td><td><code>radius.sm</code>, <code>color.accent.soft</code></td></tr>
+            <tr><td>Queue view</td><td>Live Status Card (11.4) / Queue Card (11.12)</td><td><code>color.accent</code>, <code>font.size.token</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="a11y">
+      <h2>16. Accessibility</h2>
+      <ul>
+        <li>Connection changes are announced via a polite live region ("Reconnecting", "Back online") - not by color alone.</li>
+        <li>Connection chips pair a colored dot with text; meaning never depends on the dot color.</li>
+        <li>Reconnecting/offline banners are perceivable to screen readers and do not steal focus from the primary action.</li>
+        <li>The critical "Called" alert reaches the patient by push + sound + haptic even if the socket is down.</li>
+        <li>Freshness ("updated Xm ago") is real text, readable by assistive tech, not an icon-only cue.</li>
+        <li>Reduce-motion honored: spinners and shimmer collapse to static loading text.</li>
+      </ul>
+    </section>
+
+    <section id="acceptance">
+      <h2>17. Acceptance Criteria</h2>
+      <ul>
+        <li>On socket drop, the app shows a Reconnecting state within ~1s and keeps the last-known token/position visible.</li>
+        <li>On reconnect, the client requests a snapshot and reconciles before presenting any value as live.</li>
+        <li>With no network, the app shows Offline, pauses retries, and auto-resumes + resyncs on network-up.</li>
+        <li>A connection open but silent for &gt; 30s transitions to Stale with an "updated Xm ago" label.</li>
+        <li>Reconnection uses capped exponential backoff with jitter; it does not hammer the server or spin the battery.</li>
+        <li>An action attempted while offline is deferred with clear feedback and sent exactly once on reconnect.</li>
+        <li>A queue event that occurred during an outage produces exactly one alert across socket + push combined.</li>
+        <li>The patient is never shown a false "you're next"; post-outage state always reflects the server snapshot.</li>
+        <li>Connection state changes are announced to assistive tech and conveyed by text, not color alone.</li>
+        <li>No new components or scope introduced; only Phase 3 foundations are used.</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>18. Summary</h2>
+      <p>MyTurn's resilience model is deliberately simple: four honest connection states, capped backoff, and a single rule that makes it all correct - on every reconnect, re-snapshot from the server and reconcile. Push notifications backstop the moments that matter. The patient always sees the truth and their place in line, network permitting or not.</p>
+      <div class="callout">Weak signal, strong trust: MyTurn keeps your place and tells you exactly how fresh it knows - then quietly catches up the moment it can.</div>
+    </section>
+  </main>
+
+  <footer>
+    MyTurn Phase 4 Real-time Resilience &middot; Built on Phase 1-3 &middot; Server is the source of truth &middot; Scope: live queue companion
+  </footer>
+</body>
+</html>

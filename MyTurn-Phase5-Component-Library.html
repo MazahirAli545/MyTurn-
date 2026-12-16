@@ -1,0 +1,2245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTurn Phase 5 Component Library</title>
+  <style>
+    :root {
+      --bg: #f7faf9; --text: #17201d; --muted: #5c6b66; --card: #ffffff; --line: #dfe8e4;
+      --accent: #0f766e; --accent-strong: #134e4a; --accent-soft: #e3f5f2;
+      --warn: #b45309; --danger: #b42318; --ok: #15803d; --info: #33507c;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    header { padding: 56px 24px 32px; background: linear-gradient(180deg, #ffffff 0%, #edf8f6 100%); border-bottom: 1px solid var(--line); }
+    main, .hero-inner { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { color: var(--accent); font-weight: 800; text-transform: uppercase; font-size: 13px; }
+    h1 { margin: 10px 0 12px; font-size: clamp(40px, 7vw, 76px); line-height: 0.95; }
+    h2 { margin: 0 0 16px; font-size: clamp(25px, 3vw, 38px); line-height: 1.1; }
+    h3 { margin: 22px 0 8px; font-size: 20px; }
+    h4 { margin: 16px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin: 6px 0; }
+    .subtitle { max-width: 790px; color: var(--muted); font-size: 21px; }
+    .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+    .meta div, section, .toc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .meta div { padding: 16px; }
+    .label { display: block; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+    .value { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+    main { padding: 28px 0 64px; }
+    .toc { padding: 22px; margin-bottom: 22px; }
+    .toc > ol { columns: 2; gap: 28px; padding-left: 20px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    .toc .cat { font-weight: 800; margin-top: 8px; }
+    .toc ul { list-style: none; padding-left: 12px; margin: 4px 0; }
+    .toc ul li { margin: 2px 0; font-size: 14px; }
+    section { padding: 28px; margin: 18px 0; }
+    .callout { background: var(--accent-soft); border-left: 5px solid var(--accent); border-radius: 14px; padding: 18px; margin: 18px 0 0; font-size: 19px; font-weight: 800; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .mini-card { background: #fbfdfc; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid #b7e2db; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
+    .warning { color: var(--warn); font-weight: 800; }
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr:nth-child(even) td { background: #fbfdfc; }
+    code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; background: #eef4f2; padding: 1px 6px; border-radius: 6px; }
+    .comp { border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 14px 0; background: #fbfdfc; }
+    .comp h3 { margin-top: 0; }
+    .spec-grid { display: grid; grid-template-columns: 190px 1fr; gap: 4px 16px; font-size: 14px; margin-top: 8px; }
+    .spec-grid dt { font-weight: 800; color: var(--accent); }
+    .spec-grid dd { margin: 0 0 6px; }
+    .catnote { color: var(--muted); }
+    footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto 40px; color: var(--muted); text-align: center; }
+    @media (max-width: 760px) {
+      header { padding-top: 36px; }
+      main, .hero-inner, footer { width: min(100% - 28px, 1120px); }
+      .meta, .grid, .grid-3 { grid-template-columns: 1fr; }
+      .toc > ol { columns: 1; }
+      section { padding: 22px; border-radius: 14px; }
+      .spec-grid { grid-template-columns: 1fr; gap: 2px; }
+      .spec-grid dt { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="eyebrow">Phase 5 Component Library</div>
+      <h1>MyTurn</h1>
+      <p class="subtitle">A reusable, React-Native-ready component library for the live-queue companion. 70 components, each specified across 20 fields, built on the Phase 3 Design System and Phase 4 Mobile Screens.</p>
+      <div class="pill-row">
+        <span class="pill">70 components</span>
+        <span class="pill">20 fields each</span>
+        <span class="pill">Built on Phase 3 &amp; 4</span>
+        <span class="pill">Scope: live queue companion</span>
+      </div>
+      <div class="meta">
+        <div><span class="label">Deliverable</span><span class="value">Component Library</span></div>
+        <div><span class="label">Platform</span><span class="value">React Native</span></div>
+        <div><span class="label">Format</span><span class="value">Standalone HTML</span></div>
+        <div><span class="label">Audience</span><span class="value">Design + Dev</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="Document sections">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#overview">Overview, How to Read &amp; Scope Guard</a></li>
+        <li><a href="#foundation-tokens">Foundation: Design Tokens</a></li>
+        <li><a href="#foundation-states">Foundation: Global State Model</a></li>
+        <li><a href="#foundation-a11y">Foundation: Accessibility Standard</a></li>
+        <li><a href="#foundation-animation">Foundation: Animation Catalog</a></li>
+        <li class="cat"><a href="#cat-buttons">Buttons</a>
+          <ul>
+            <li><a href="#c-primary-button">Primary Button</a></li>
+            <li><a href="#c-secondary-button">Secondary Button</a></li>
+            <li><a href="#c-outlined-button">Outlined Button</a></li>
+            <li><a href="#c-text-button">Text Button</a></li>
+            <li><a href="#c-icon-button">Icon Button</a></li>
+            <li><a href="#c-fab">Floating Action Button</a></li>
+            <li><a href="#c-back-button">Back Button</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-inputs">Inputs</a>
+          <ul>
+            <li><a href="#c-text-input">Text Input</a></li>
+            <li><a href="#c-search-input">Search Input</a></li>
+            <li><a href="#c-otp-input">OTP Input</a></li>
+            <li><a href="#c-phone-input">Phone Number Input</a></li>
+            <li><a href="#c-dropdown">Dropdown</a></li>
+            <li><a href="#c-date-picker">Date Picker</a></li>
+            <li><a href="#c-time-picker">Time Picker</a></li>
+            <li><a href="#c-checkbox">Checkbox</a></li>
+            <li><a href="#c-radio-button">Radio Button</a></li>
+            <li><a href="#c-switch">Switch</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-queue">Queue Components</a>
+          <ul>
+            <li><a href="#c-queue-card">Queue Card</a></li>
+            <li><a href="#c-current-token-card">Current Token Card</a></li>
+            <li><a href="#c-your-token-card">Your Token Card</a></li>
+            <li><a href="#c-queue-progress">Queue Progress</a></li>
+            <li><a href="#c-queue-timeline">Queue Timeline</a></li>
+            <li><a href="#c-queue-position-indicator">Queue Position Indicator</a></li>
+            <li><a href="#c-estimated-wait-card">Estimated Wait Card</a></li>
+            <li><a href="#c-live-queue-banner">Live Queue Banner</a></li>
+            <li><a href="#c-doctor-status-widget">Doctor Status Widget</a></li>
+            <li><a href="#c-patients-ahead-widget">Patients Ahead Widget</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-appointment">Appointment Components</a>
+          <ul>
+            <li><a href="#c-appointment-card">Appointment Card</a></li>
+            <li><a href="#c-booking-summary">Booking Summary</a></li>
+            <li><a href="#c-appointment-status">Appointment Status</a></li>
+            <li><a href="#c-confirmation-card">Confirmation Card</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-doctor">Doctor Components</a>
+          <ul>
+            <li><a href="#c-doctor-card">Doctor Card</a></li>
+            <li><a href="#c-doctor-avatar">Doctor Avatar</a></li>
+            <li><a href="#c-doctor-availability-badge">Doctor Availability Badge</a></li>
+            <li><a href="#c-department-tag">Department Tag</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-hospital">Hospital Components</a>
+          <ul>
+            <li><a href="#c-hospital-card">Hospital Card</a></li>
+            <li><a href="#c-department-card">Department Card</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-notification">Notification Components</a>
+          <ul>
+            <li><a href="#c-notification-card">Notification Card</a></li>
+            <li><a href="#c-notification-badge">Notification Badge</a></li>
+            <li><a href="#c-unread-indicator">Unread Indicator</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-profile">Profile Components</a>
+          <ul>
+            <li><a href="#c-profile-card">Profile Card</a></li>
+            <li><a href="#c-avatar">Avatar</a></li>
+            <li><a href="#c-information-row">Information Row</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-navigation">Navigation Components</a>
+          <ul>
+            <li><a href="#c-top-app-bar">Top App Bar</a></li>
+            <li><a href="#c-bottom-navigation">Bottom Navigation</a></li>
+            <li><a href="#c-tabs">Tabs</a></li>
+            <li><a href="#c-drawer">Drawer</a></li>
+            <li><a href="#c-bottom-sheet">Bottom Sheet</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-status">Status Components</a>
+          <ul>
+            <li><a href="#c-status-badge">Status Badge</a></li>
+            <li><a href="#c-queue-status">Queue Status</a></li>
+            <li><a href="#c-appointment-status-ref">Appointment Status (see Appointment)</a></li>
+            <li><a href="#c-doctor-status">Doctor Status</a></li>
+            <li><a href="#c-success-badge">Success Badge</a></li>
+            <li><a href="#c-warning-badge">Warning Badge</a></li>
+            <li><a href="#c-error-badge">Error Badge</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-feedback">Feedback Components</a>
+          <ul>
+            <li><a href="#c-snackbar">Snackbar</a></li>
+            <li><a href="#c-toast">Toast</a></li>
+            <li><a href="#c-alert-dialog">Alert Dialog</a></li>
+            <li><a href="#c-confirmation-dialog">Confirmation Dialog</a></li>
+            <li><a href="#c-loading-indicator">Loading Indicator</a></li>
+            <li><a href="#c-skeleton-loader">Skeleton Loader</a></li>
+            <li><a href="#c-empty-state">Empty State</a></li>
+            <li><a href="#c-error-state">Error State</a></li>
+            <li><a href="#c-offline-state">Offline State</a></li>
+            <li><a href="#c-retry-widget">Retry Widget</a></li>
+          </ul>
+        </li>
+        <li class="cat"><a href="#cat-utility">Utility Components</a>
+          <ul>
+            <li><a href="#c-divider">Divider</a></li>
+            <li><a href="#c-tag">Tag</a></li>
+            <li><a href="#c-tooltip">Tooltip</a></li>
+            <li><a href="#c-calendar">Calendar</a></li>
+            <li><a href="#c-timeline">Timeline</a></li>
+            <li><a href="#c-progress-indicator">Progress Indicator</a></li>
+          </ul>
+        </li>
+      </ol>
+    </nav>
+
+    <section id="overview">
+      <h2>Overview, How to Read &amp; Scope Guard</h2>
+      <p>This library specifies every reusable UI component for the MyTurn live-queue companion. It is a design/engineering reference - not application code. Each component carries the same 20 fields so React Native developers can build directly from it.</p>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>The 20 fields (per component)</h4>
+          <ol>
+            <li>Component Name</li><li>Purpose</li><li>Description</li><li>Usage Guidelines</li>
+            <li>Visual Hierarchy</li><li>Component Anatomy</li><li>Variants</li><li>Sizes</li>
+            <li>Properties (Props)</li><li>States</li><li>Interaction Behaviour</li><li>Accessibility Rules</li>
+            <li>Responsive Behaviour</li><li>Animation Behaviour</li><li>Design Tokens Used</li><li>Typography Rules</li>
+            <li>Spacing Rules</li><li>Do's</li><li>Don'ts</li><li>Developer Notes</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>How to read (reuse model)</h4>
+          <ul>
+            <li>Four Foundations define the shared <strong>tokens</strong>, <strong>11 states</strong>, <strong>accessibility standard</strong>, and <strong>animation catalog</strong> once.</li>
+            <li>Each component's States, Accessibility, and Animation fields <strong>reference the Foundations</strong> and add only component-specific notes - keeping the library DRY and consistent.</li>
+            <li>Specialized components compose base ones (e.g. Queue Timeline builds on Timeline) rather than duplicating them.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="mini-card">
+          <h4>Scope guard</h4>
+          <ul>
+            <li>Live queue companion only.</li>
+            <li>No hospital-management, records, payments, telehealth, chat, or triage.</li>
+            <li><strong>Hospital Card is a clinic/facility card only</strong> - identity and availability, never admin/beds/departments-as-management.</li>
+            <li>No new features; no screen redesigns; Phase 1-4 requirements unchanged.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Naming &amp; de-duplication</h4>
+          <ul>
+            <li>Every component has one canonical definition and one anchor.</li>
+            <li><strong>Appointment Status</strong> is listed under both Appointment and Status groups; it is defined once (Appointment Components) and cross-referenced from Status Components - no duplicate spec.</li>
+            <li>Status variants (Queue/Doctor/Success/Warning/Error) compose the base Status Badge.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">One system, 70 reusable parts, one promise: show your place, respect your time, bring you back at the right moment.</div>
+    </section>
+
+    <section id="foundation-tokens">
+      <h2>Foundation: Design Tokens</h2>
+      <p>Tokens are inherited from the Phase 3 Design System. Components reference token names, never raw values.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Category</th><th>Token</th><th>Value</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td><code>color.primary</code></td><td>#0F766E</td><td>Primary actions, brand, active nav</td></tr>
+            <tr><td>Color</td><td><code>color.secondary</code></td><td>#134E4A</td><td>Secondary emphasis, text on soft fills</td></tr>
+            <tr><td>Color</td><td><code>color.accent</code></td><td>#E3F5F2</td><td>Highlight fills, selected rows, pills</td></tr>
+            <tr><td>Color</td><td><code>color.success</code></td><td>#15803D</td><td>Confirmed, called, Your Turn</td></tr>
+            <tr><td>Color</td><td><code>color.warning</code></td><td>#B45309</td><td>Delayed, get ready, caution</td></tr>
+            <tr><td>Color</td><td><code>color.error</code></td><td>#B42318</td><td>Errors, missed, destructive</td></tr>
+            <tr><td>Color</td><td><code>color.information</code></td><td>#33507C</td><td>Neutral notices, Paused</td></tr>
+            <tr><td>Color</td><td><code>color.background</code></td><td>#F7FAF9</td><td>App canvas</td></tr>
+            <tr><td>Color</td><td><code>color.surface / card</code></td><td>#FFFFFF</td><td>Surfaces, cards, inputs</td></tr>
+            <tr><td>Color</td><td><code>color.border</code></td><td>#DFE8E4</td><td>Dividers, borders</td></tr>
+            <tr><td>Color</td><td><code>color.disabled</code></td><td>#E7EDEB</td><td>Disabled surface (text #9FB0AA)</td></tr>
+            <tr><td>Color</td><td><code>color.text / muted</code></td><td>#17201D / #5C6B66</td><td>Primary / secondary text</td></tr>
+            <tr><td>Radius</td><td><code>radius.sm/md/lg/xl/full</code></td><td>8 / 12 / 14 / 18 / 999px</td><td>Corner rounding</td></tr>
+            <tr><td>Space</td><td><code>space.1 - space.14</code></td><td>4-56px (4pt base)</td><td>Padding, gaps</td></tr>
+            <tr><td>Elevation</td><td><code>elevation.0 - 3</code></td><td>none -&gt; 0 18px 45px</td><td>Layering</td></tr>
+            <tr><td>Motion</td><td><code>motion.fast/standard/emphasis</code></td><td>120 / 200 / 320ms</td><td>Transitions</td></tr>
+            <tr><td>Type</td><td><code>font.family</code></td><td>Inter</td><td>All text</td></tr>
+            <tr><td>Type</td><td><code>font.token / body / button / caption</code></td><td>48 / 16 / 15 / 13px</td><td>Token, body, button, caption</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="foundation-states">
+      <h2>Foundation: Global State Model</h2>
+      <p>Every component addresses this 11-state model. Where a state is not meaningful for a component (e.g. a Divider has no Pressed state), the component's States field marks it <em>not applicable</em> - the model is still the reference.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>State</th><th>Definition</th><th>Default treatment</th></tr></thead>
+          <tbody>
+            <tr><td>Default</td><td>Resting, interactive-ready</td><td>Base tokens, full opacity</td></tr>
+            <tr><td>Focused</td><td>Keyboard/AT focus</td><td>Visible focus ring (accent, 3px soft)</td></tr>
+            <tr><td>Pressed</td><td>Active touch</td><td>Subtle scale/opacity, 120ms</td></tr>
+            <tr><td>Selected</td><td>Chosen among peers</td><td>Accent fill/border, selected announced</td></tr>
+            <tr><td>Disabled</td><td>Not actionable</td><td>Disabled tokens, no focus, announced</td></tr>
+            <tr><td>Loading</td><td>Async in progress</td><td>Inline loader/skeleton, action locked</td></tr>
+            <tr><td>Success</td><td>Positive outcome</td><td>Success color + text/icon</td></tr>
+            <tr><td>Warning</td><td>Caution</td><td>Warning color + text/icon</td></tr>
+            <tr><td>Error</td><td>Failure/invalid</td><td>Error color + text, recovery offered</td></tr>
+            <tr><td>Offline</td><td>No live connection</td><td>Last-known shown, actions deferred</td></tr>
+            <tr><td>Empty</td><td>No content</td><td>Empty message + next action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="foundation-a11y">
+      <h2>Foundation: Accessibility Standard</h2>
+      <p>Every component meets these six requirements (WCAG AA baseline, healthcare-friendly for all ages). Component Accessibility Rules add only specifics.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Requirement</th><th>Standard</th></tr></thead>
+          <tbody>
+            <tr><td>Touch target size</td><td>Minimum 44x44pt interactive area, regardless of visual size.</td></tr>
+            <tr><td>Screen reader support</td><td>Every element exposes role, name, value, and state to assistive tech.</td></tr>
+            <tr><td>VoiceOver / TalkBack</td><td>Correct focus order; state changes announced; custom actions labeled on iOS and Android.</td></tr>
+            <tr><td>Dynamic font scaling</td><td>Honors OS Dynamic Type / font scale; layouts reflow without clipping.</td></tr>
+            <tr><td>Color contrast</td><td>Text and essential UI meet AA (>= 4.5:1 body, >= 3:1 large/UI).</td></tr>
+            <tr><td>Color blind support</td><td>Meaning never by color alone - paired with text, icon, or shape.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="foundation-animation">
+      <h2>Foundation: Animation Catalog</h2>
+      <p>Ten canonical animations. Component Animation Behaviour references these by name and notes duration/easing overrides. All honor <code>prefers-reduced-motion</code> by collapsing to instant state changes or cross-fades.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Animation</th><th>Trigger</th><th>Motion (default)</th></tr></thead>
+          <tbody>
+            <tr><td>Press</td><td>Touch down/up</td><td>Scale 0.98 / opacity, 120ms ease-out</td></tr>
+            <tr><td>Focus</td><td>Focus gained</td><td>Focus ring fade-in, 120ms</td></tr>
+            <tr><td>Selection</td><td>Item selected</td><td>Fill/checkmark settle, 200ms</td></tr>
+            <tr><td>Loading</td><td>Async wait</td><td>Spinner rotate / skeleton shimmer (only ambient loop)</td></tr>
+            <tr><td>Success</td><td>Positive result</td><td>Calm check/settle, 320ms (not celebratory)</td></tr>
+            <tr><td>Error</td><td>Failure/invalid</td><td>Gentle shake/fade, 200ms, once</td></tr>
+            <tr><td>Queue update</td><td>Position/ETA change</td><td>Cross-fade/slide, 200ms</td></tr>
+            <tr><td>Token change</td><td>Now-serving advances</td><td>Number roll/cross-fade, 200-320ms</td></tr>
+            <tr><td>Entrance</td><td>Mount/appear</td><td>Fade + rise, 200ms standard easing</td></tr>
+            <tr><td>Exit</td><td>Dismiss/unmount</td><td>Fade + descend, 200ms; sheets reverse-rise</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="cat-buttons">
+      <h2>Buttons</h2>
+      <p class="catnote">Action controls in descending emphasis. Exactly one Primary per screen; all others support or navigate.</p>
+
+      <div class="comp" id="c-primary-button">
+        <h3>Primary Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Primary Button</dd>
+          <dt>Purpose</dt><dd>Trigger the single most important action on a screen.</dd>
+          <dt>Description</dt><dd>High-emphasis filled button in brand teal; the clear next step.</dd>
+          <dt>Usage Guidelines</dt><dd>Use for the key action (Join queue, On my way, Arrived, Call next); exactly one primary per view.</dd>
+          <dt>Visual Hierarchy</dt><dd>Highest-emphasis control; solid fill draws the eye first.</dd>
+          <dt>Component Anatomy</dt><dd>Filled container + label (+ optional leading icon) + optional inline loader.</dd>
+          <dt>Variants</dt><dd>Default, with-icon, destructive (danger fill), full-width.</dd>
+          <dt>Sizes</dt><dd>SM 36, MD 44 (default), LG 52; height always &gt;= 44pt target.</dd>
+          <dt>Properties (Props)</dt><dd>label (text), onPress (action), icon (optional), loading (bool), disabled (bool), variant (default|danger), fullWidth (bool).</dd>
+          <dt>States</dt><dd>Default filled; Focused ring; Pressed scale 120ms; Selected n/a; Disabled disabled tokens; Loading inline spinner replaces label and locks; Success/Warning/Error surfaced via toast/status color; Offline tap deferred with cue; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap triggers action; disabled/loading block repeat taps; debounced to prevent double submit.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=button, label describes action, disabled/loading announced; 44pt target even at SM.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width on narrow screens; label truncates with ellipsis; scales with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press, Focus, Loading, Entrance per Catalog; reduce-motion &rarr; static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary, text-on-primary #FFFFFF, radius.md, elevation.1, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Button text 15px/800, letter-spacing +0.01em, line-height 1.0 (SM 13, LG 17).</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3 x space-4; icon gap space-2.</dd>
+          <dt>Do's</dt><dd>Keep one primary per screen; use action verbs.</dd>
+          <dt>Don'ts</dt><dd>Don't show two primaries; don't use for navigation only.</dd>
+          <dt>Developer Notes</dt><dd>Idempotent onPress; expose testID; map variant to tokens, never raw hex.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-secondary-button">
+        <h3>Secondary Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Secondary Button</dd>
+          <dt>Purpose</dt><dd>Offer a supporting action beside the primary.</dd>
+          <dt>Description</dt><dd>Medium-emphasis button: white surface, teal label and border-light fill.</dd>
+          <dt>Usage Guidelines</dt><dd>Pair with a Primary (e.g. Cancel, Not now); never the sole call to action for the key step.</dd>
+          <dt>Visual Hierarchy</dt><dd>Below Primary; visible but does not compete for first glance.</dd>
+          <dt>Component Anatomy</dt><dd>Surface container + label (+ optional icon).</dd>
+          <dt>Variants</dt><dd>Default, with-icon, full-width.</dd>
+          <dt>Sizes</dt><dd>SM 36, MD 44, LG 52; &gt;= 44pt target.</dd>
+          <dt>Properties (Props)</dt><dd>label, onPress, icon (optional), loading (bool), disabled (bool), fullWidth (bool).</dd>
+          <dt>States</dt><dd>Default surface; Focused ring; Pressed 120ms; Selected n/a; Disabled tokens; Loading inline spinner; Success/Warning/Error via context; Offline deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap triggers supporting action; debounced; disabled blocks taps.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=button; label states action; 44pt target.</dd>
+          <dt>Responsive Behaviour</dt><dd>Stacks under Primary on narrow screens; truncates; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press, Focus, Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.primary (label), color.border, radius.md, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Button text 15px/800, +0.01em.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3 x space-4; icon gap space-2.</dd>
+          <dt>Do's</dt><dd>Use alongside a Primary; keep labels short.</dd>
+          <dt>Don'ts</dt><dd>Don't out-emphasize the Primary; don't stack many.</dd>
+          <dt>Developer Notes</dt><dd>Shares Button base with Primary; differs only by tokens/variant.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-outlined-button">
+        <h3>Outlined Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Outlined Button</dd>
+          <dt>Purpose</dt><dd>Low-emphasis action that still needs a defined boundary.</dd>
+          <dt>Description</dt><dd>Transparent fill with a teal border and label.</dd>
+          <dt>Usage Guidelines</dt><dd>Tertiary actions where a Secondary is too heavy but a Text Button too subtle.</dd>
+          <dt>Visual Hierarchy</dt><dd>Below Secondary; boundary gives affordance without weight.</dd>
+          <dt>Component Anatomy</dt><dd>Bordered container + label (+ optional icon).</dd>
+          <dt>Variants</dt><dd>Default, with-icon, full-width.</dd>
+          <dt>Sizes</dt><dd>SM 36, MD 44, LG 52; &gt;= 44pt target.</dd>
+          <dt>Properties (Props)</dt><dd>label, onPress, icon (optional), disabled (bool), fullWidth (bool).</dd>
+          <dt>States</dt><dd>Default bordered; Focused ring; Pressed soft fill 120ms; Selected n/a; Disabled tokens; Loading inline spinner; Success/Warning/Error via context; Offline deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap triggers action; pressed adds subtle fill; debounced.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=button; border not sole indicator (label present); 44pt target.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width option; truncates; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press (soft fill), Focus, Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (border/label), transparent fill, radius.md, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Button text 15px/800, +0.01em.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3 x space-4; icon gap space-2.</dd>
+          <dt>Do's</dt><dd>Use for optional/tertiary actions.</dd>
+          <dt>Don'ts</dt><dd>Don't rely on border alone for state; don't use as Primary.</dd>
+          <dt>Developer Notes</dt><dd>Button base variant=outlined; ensure border meets 3:1 contrast.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-text-button">
+        <h3>Text Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Text Button</dd>
+          <dt>Purpose</dt><dd>Lowest-emphasis inline action.</dd>
+          <dt>Description</dt><dd>Label-only button, no fill or border.</dd>
+          <dt>Usage Guidelines</dt><dd>Inline/secondary actions (Skip, Resend, Edit, Not now).</dd>
+          <dt>Visual Hierarchy</dt><dd>Lowest emphasis; reads as an actionable link.</dd>
+          <dt>Component Anatomy</dt><dd>Label (+ optional leading icon) with generous tap padding.</dd>
+          <dt>Variants</dt><dd>Default, with-icon, inline (within text).</dd>
+          <dt>Sizes</dt><dd>SM/MD; visual height flexible but &gt;= 44pt tap area.</dd>
+          <dt>Properties (Props)</dt><dd>label, onPress, icon (optional), disabled (bool).</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed opacity 120ms; Selected n/a; Disabled muted; Loading rare (spinner); Success/Warning/Error via context; Offline deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap triggers action; larger invisible hit area than visible label.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=button; expanded 44pt hit area despite small text.</dd>
+          <dt>Responsive Behaviour</dt><dd>Wraps inline; scales with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press (opacity), Focus per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (label), transparent, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Button text 15px/800 or inline 15px/700, +0.01em.</dd>
+          <dt>Spacing Rules</dt><dd>Tap padding space-2 to space-3 around label.</dd>
+          <dt>Do's</dt><dd>Use for low-stakes inline actions.</dd>
+          <dt>Don'ts</dt><dd>Don't use for primary/destructive actions; don't crowd many together.</dd>
+          <dt>Developer Notes</dt><dd>Ensure hit slop keeps 44pt; distinct from plain links visually.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-icon-button">
+        <h3>Icon Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Icon Button</dd>
+          <dt>Purpose</dt><dd>Compact, icon-only action where space is tight.</dd>
+          <dt>Description</dt><dd>A single tappable icon with no visible label.</dd>
+          <dt>Usage Guidelines</dt><dd>App bar actions, row actions (refresh, close, more); only for well-understood icons.</dd>
+          <dt>Visual Hierarchy</dt><dd>Quiet, secondary; recedes until needed.</dd>
+          <dt>Component Anatomy</dt><dd>Icon glyph centered in a 44pt tap area (+ optional badge).</dd>
+          <dt>Variants</dt><dd>Default, with-badge, toggle (active/inactive).</dd>
+          <dt>Sizes</dt><dd>Icon 20/24/28; tap area always &gt;= 44x44pt.</dd>
+          <dt>Properties (Props)</dt><dd>icon, onPress, accessibilityLabel (required), disabled (bool), active (bool), badgeCount (optional).</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected/active accent; Disabled muted; Loading spinner swap; Success/Warning/Error via color; Offline deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap triggers action; toggle variant flips active state.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; <strong>accessibilityLabel required</strong> (icon-only); role=button; 44pt target; icon not sole meaning for SR.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed tap area; icon scales modestly with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press, Focus, Selection (toggle), Loading per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text/muted (icon), color.primary (active), radius.full, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>N/A (no visible label); badge uses caption 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Icon centered with &gt;= space-2 inset to reach 44pt.</dd>
+          <dt>Do's</dt><dd>Always provide an accessible label; use recognizable icons.</dd>
+          <dt>Don'ts</dt><dd>Don't use ambiguous icons without a tooltip; don't shrink the tap area.</dd>
+          <dt>Developer Notes</dt><dd>Enforce accessibilityLabel at the prop layer; icons are font/vector assets supplied by the app, not defined here.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-fab">
+        <h3>Floating Action Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Floating Action Button (FAB)</dd>
+          <dt>Purpose</dt><dd>Persistent, high-emphasis shortcut to the screen's primary create action.</dd>
+          <dt>Description</dt><dd>Elevated circular button floating above content.</dd>
+          <dt>Usage Guidelines</dt><dd>Use sparingly for one dominant action (e.g. Book / Check in) on list/home screens.</dd>
+          <dt>Visual Hierarchy</dt><dd>Highest on-screen affordance via elevation and color; sits above content.</dd>
+          <dt>Component Anatomy</dt><dd>Circular filled container + icon (+ optional extended label).</dd>
+          <dt>Variants</dt><dd>Standard (circular), extended (icon + label).</dd>
+          <dt>Sizes</dt><dd>Standard 56, mini 40, extended auto-width; &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>icon, label (extended only), onPress, accessibilityLabel, disabled (bool), extended (bool).</dd>
+          <dt>States</dt><dd>Default elevated; Focused ring; Pressed 120ms; Selected n/a; Disabled muted/no elevation; Loading spinner; Success/Warning/Error rare; Offline deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap triggers create action; may hide on scroll-down, show on scroll-up.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; accessibilityLabel required; role=button; 44pt+; does not obscure focused content.</dd>
+          <dt>Responsive Behaviour</dt><dd>Anchored bottom-end within safe area; extended collapses to icon on small widths.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (scale-fade), Press, scroll hide/show per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary, text-on-primary, radius.full, elevation.3, motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Extended label: button text 15px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Margin space-4 from screen edges; safe-area aware.</dd>
+          <dt>Do's</dt><dd>One FAB per screen; reserve for the dominant action.</dd>
+          <dt>Don'ts</dt><dd>Don't cover the bottom navigation or primary content; don't use multiple.</dd>
+          <dt>Developer Notes</dt><dd>Respect safe-area insets; coordinate with Bottom Navigation placement.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-back-button">
+        <h3>Back Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Back Button</dd>
+          <dt>Purpose</dt><dd>Return to the previous screen in the navigation stack.</dd>
+          <dt>Description</dt><dd>Leading affordance (chevron + optional label) in the Top App Bar.</dd>
+          <dt>Usage Guidelines</dt><dd>Present on all sub-screens; omitted on root tabs.</dd>
+          <dt>Visual Hierarchy</dt><dd>Quiet, consistent leading position; never competes with the title.</dd>
+          <dt>Component Anatomy</dt><dd>Back chevron (+ optional "Back"/title label) in a 44pt tap area.</dd>
+          <dt>Variants</dt><dd>Icon-only, icon + label, close (X) for modals.</dd>
+          <dt>Sizes</dt><dd>Icon 24; tap area &gt;= 44x44pt.</dd>
+          <dt>Properties (Props)</dt><dd>onPress, label (optional), variant (back|close), accessibilityLabel.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected n/a; Disabled rare; Loading n/a; Success/Warning/Error n/a; Offline still navigates (local); Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap pops the stack or closes the modal; also maps to Android hardware back.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; accessibilityLabel "Back"/"Close"; first in focus order; 44pt target.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed leading slot; label hidden on narrow widths.</dd>
+          <dt>Animation Behaviour</dt><dd>Press, Focus; screen Exit transition owned by navigator per Catalog.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text/muted, motion.fast; app-bar surface tokens.</dd>
+          <dt>Typography Rules</dt><dd>Optional label: 13-15px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Leading inset space-2 to space-3.</dd>
+          <dt>Do's</dt><dd>Keep placement consistent; mirror for RTL.</dd>
+          <dt>Don'ts</dt><dd>Don't hide it on sub-screens; don't override system back unexpectedly.</dd>
+          <dt>Developer Notes</dt><dd>Integrate with navigation library; handle Android hardware back; mirror chevron in RTL.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-inputs">
+      <h2>Inputs</h2>
+      <p class="catnote">Data-entry controls. All share label + field + helper/error anatomy, inline validation, and &gt;= 44pt targets.</p>
+
+      <div class="comp" id="c-text-input">
+        <h3>Text Input</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Text Input</dd>
+          <dt>Purpose</dt><dd>Capture a single line of free text.</dd>
+          <dt>Description</dt><dd>Labeled field with optional helper and inline error.</dd>
+          <dt>Usage Guidelines</dt><dd>Names, email, generic short text; pair every field with a visible label.</dd>
+          <dt>Visual Hierarchy</dt><dd>Label &gt; field &gt; helper/error.</dd>
+          <dt>Component Anatomy</dt><dd>Label + input box + optional leading/trailing icon + helper/error text.</dd>
+          <dt>Variants</dt><dd>Default, with-icon, multiline, read-only.</dd>
+          <dt>Sizes</dt><dd>Single height &gt;= 44pt; full-width on mobile.</dd>
+          <dt>Properties (Props)</dt><dd>label, value, onChange, placeholder, helper, error, disabled (bool), maxLength, keyboardType.</dd>
+          <dt>States</dt><dd>Default; Focused accent border + ring; Pressed n/a; Selected (text) n/a; Disabled tokens; Loading async validate spinner; Success valid check; Warning soft note; Error red border + message; Offline edits kept, submit deferred; Empty placeholder. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Focus opens keyboard; validates on blur/submit; clears via trailing action.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; label tied to field; error linked and announced; correct keyboard; 44pt target.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; grows for multiline; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Focus (border/ring), Error (shake), Success (check) per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.border, color.primary (focus), color.error, radius.md, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Input 15-16px/400; label 13px/700; error/helper caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3; label gap space-1; helper gap space-1.</dd>
+          <dt>Do's</dt><dd>Always show a label; give specific error text.</dd>
+          <dt>Don'ts</dt><dd>Don't use placeholder as the only label; don't block typing on transient errors.</dd>
+          <dt>Developer Notes</dt><dd>Controlled input; expose testID; validation messages localizable.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-search-input">
+        <h3>Search Input</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Search Input</dd>
+          <dt>Purpose</dt><dd>Filter a list of clinics or doctors.</dd>
+          <dt>Description</dt><dd>Rounded field with leading search icon and clear affordance.</dd>
+          <dt>Usage Guidelines</dt><dd>Use where a list is long enough to warrant filtering; not as global navigation.</dd>
+          <dt>Visual Hierarchy</dt><dd>Search icon + query text; results update below.</dd>
+          <dt>Component Anatomy</dt><dd>Leading search icon + input + clear (X) button.</dd>
+          <dt>Variants</dt><dd>Inline (list header), full-width (search screen).</dd>
+          <dt>Sizes</dt><dd>Single height &gt;= 44pt; full-width.</dd>
+          <dt>Properties (Props)</dt><dd>value, onChange, placeholder, onClear, loading (bool), resultsCount.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed n/a; Selected n/a; Disabled rare; Loading trailing spinner; Success results shown; Warning n/a; Error load-failure inline; Offline uses cached list; Empty no-results message. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Debounced query; clear resets; results announced.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=search; labeled; results count announced via live region; clear labeled.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; pinned header optional; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Focus, Loading, results Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.border, color.primary, radius.full, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Input 15px/400; no-results caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3; icon gaps space-2.</dd>
+          <dt>Do's</dt><dd>Debounce queries; offer a next step on no-results.</dd>
+          <dt>Don'ts</dt><dd>Don't search on every keystroke without debounce; don't hide the clear action.</dd>
+          <dt>Developer Notes</dt><dd>Composes Text Input; server-side filter for long lists.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-otp-input">
+        <h3>OTP Input</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>OTP Input</dd>
+          <dt>Purpose</dt><dd>Enter a one-time verification code.</dd>
+          <dt>Description</dt><dd>Grouped single-character cells that auto-advance.</dd>
+          <dt>Usage Guidelines</dt><dd>Passwordless login verification only.</dd>
+          <dt>Visual Hierarchy</dt><dd>Cells are the focus; resend/help sit below.</dd>
+          <dt>Component Anatomy</dt><dd>N equal cells + hidden joined value + resend link/timer.</dd>
+          <dt>Variants</dt><dd>4-digit, 6-digit.</dd>
+          <dt>Sizes</dt><dd>Cell ~40x48; group fits width; &gt;= 44pt effective.</dd>
+          <dt>Properties (Props)</dt><dd>length, value, onChange, onComplete, error, resendIn (seconds), onResend.</dd>
+          <dt>States</dt><dd>Default empty; Focused active cell ring; Pressed n/a; Selected n/a; Disabled during cooldown; Loading verifying spinner; Success verified; Warning n/a; Error wrong/expired shake + message; Offline verify deferred; Empty first cell focused. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Auto-advance on entry; backspace steps back; paste fills all; auto-submit on complete.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; announced as a code field; numeric keypad; resend countdown as text; error announced.</dd>
+          <dt>Responsive Behaviour</dt><dd>Cells scale to width; Dynamic Type on digits.</dd>
+          <dt>Animation Behaviour</dt><dd>Focus, Error (shake), Success per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.border, color.primary, color.error, radius.md, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Digits 20px/800, centered.</dd>
+          <dt>Spacing Rules</dt><dd>Cell gap space-2; group margin space-3.</dd>
+          <dt>Do's</dt><dd>Support OS autofill and paste; recovery = resend or contact reception.</dd>
+          <dt>Don'ts</dt><dd>Don't trust the client for correctness; don't block paste.</dd>
+          <dt>Developer Notes</dt><dd>Server validates; enforce attempt limits and expiry server-side.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-phone-input">
+        <h3>Phone Number Input</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Phone Number Input</dd>
+          <dt>Purpose</dt><dd>Capture an international phone number.</dd>
+          <dt>Description</dt><dd>Country-code selector + national number field.</dd>
+          <dt>Usage Guidelines</dt><dd>Login/identity and contact for notifications.</dd>
+          <dt>Visual Hierarchy</dt><dd>Country code &gt; number &gt; helper/error.</dd>
+          <dt>Component Anatomy</dt><dd>Dial-code dropdown + numeric field + helper/error.</dd>
+          <dt>Variants</dt><dd>Default, with preset country.</dd>
+          <dt>Sizes</dt><dd>Single height &gt;= 44pt; full-width.</dd>
+          <dt>Properties (Props)</dt><dd>value, onChange, countryCode, onCountryChange, error, disabled (bool).</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed (code selector); Selected country; Disabled tokens; Loading validate; Success valid; Warning n/a; Error invalid format message; Offline submit deferred; Empty placeholder. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Select country code; numeric keypad; formats/validates on blur.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; both parts labeled; phone keypad; error announced; 44pt targets.</dd>
+          <dt>Responsive Behaviour</dt><dd>Code selector compresses; number grows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Focus, Selection (code), Error per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.border, color.primary, color.error, radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Input 15-16px/400; code 15px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3; gap space-2 between code and number.</dd>
+          <dt>Do's</dt><dd>Default to the user's region; validate international formats.</dd>
+          <dt>Don'ts</dt><dd>Don't assume a fixed format; don't strip the country code.</dd>
+          <dt>Developer Notes</dt><dd>Use a vetted phone format/validation lib; store E.164.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-dropdown">
+        <h3>Dropdown</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Dropdown</dd>
+          <dt>Purpose</dt><dd>Select one option from a short list.</dd>
+          <dt>Description</dt><dd>Trigger field revealing a menu/sheet of options.</dd>
+          <dt>Usage Guidelines</dt><dd>Bounded choices (e.g. reason, filter); use a Bottom Sheet on mobile for long lists.</dd>
+          <dt>Visual Hierarchy</dt><dd>Label &gt; selected value &gt; chevron.</dd>
+          <dt>Component Anatomy</dt><dd>Label + trigger (value + chevron) + options menu/sheet.</dd>
+          <dt>Variants</dt><dd>Menu (short), sheet (long), with-search.</dd>
+          <dt>Sizes</dt><dd>Trigger height &gt;= 44pt; option rows &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>label, options, value, onSelect, placeholder, disabled (bool), error.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed opens; Selected value shown; Disabled tokens; Loading options spinner; Success n/a; Warning n/a; Error required message; Offline uses cached options; Empty "no options". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens; select closes and updates; dismiss via scrim/back.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=combobox/listbox; selected announced; focus trapped in open menu; 44pt rows.</dd>
+          <dt>Responsive Behaviour</dt><dd>Menu on wide, Bottom Sheet on narrow; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (menu/sheet), Selection per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.border, color.accent (selected), radius.md, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Value 15px/400; option 15px/400; selected 15px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Trigger padding space-3; option padding space-3.</dd>
+          <dt>Do's</dt><dd>Use a sheet for long lists; show the current selection.</dd>
+          <dt>Don'ts</dt><dd>Don't use for many free-text options; don't nest dropdowns.</dd>
+          <dt>Developer Notes</dt><dd>On mobile prefer Bottom Sheet; composes List Row for options.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-date-picker">
+        <h3>Date Picker</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Date Picker</dd>
+          <dt>Purpose</dt><dd>Select an appointment date.</dd>
+          <dt>Description</dt><dd>Trigger field opening a calendar to pick a day.</dd>
+          <dt>Usage Guidelines</dt><dd>Slot-based booking date selection; restrict to valid/available days.</dd>
+          <dt>Visual Hierarchy</dt><dd>Label &gt; selected date &gt; calendar on open.</dd>
+          <dt>Component Anatomy</dt><dd>Label + trigger (date value) + Calendar (composed) in a sheet/dialog.</dd>
+          <dt>Variants</dt><dd>Single date, min/max bounded, with disabled days.</dd>
+          <dt>Sizes</dt><dd>Trigger &gt;= 44pt; day cells &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>value, onSelect, minDate, maxDate, disabledDates, error.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed opens; Selected day highlighted; Disabled days non-selectable; Loading availability spinner; Success n/a; Warning n/a; Error required/invalid; Offline cached availability; Empty no date. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens Calendar; pick day closes and sets value; blocked days not tappable.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; calendar grid semantics; day labels full date; disabled days announced; 44pt cells.</dd>
+          <dt>Responsive Behaviour</dt><dd>Calendar as sheet on mobile; Dynamic Type; RTL week order.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit, Selection per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.primary (selected), color.disabled, radius.lg, elevation.3.</dd>
+          <dt>Typography Rules</dt><dd>Value 15px/700; day numerals 15px/400; today 15px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Grid gap space-1; padding space-3.</dd>
+          <dt>Do's</dt><dd>Show only bookable days; mark today; use server availability.</dd>
+          <dt>Don'ts</dt><dd>Don't allow past/unavailable dates; don't rely on device time for validity.</dd>
+          <dt>Developer Notes</dt><dd>Composes Calendar; timezone/DST via server; availability authoritative server-side.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-time-picker">
+        <h3>Time Picker</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Time Picker</dd>
+          <dt>Purpose</dt><dd>Select an appointment time slot.</dd>
+          <dt>Description</dt><dd>Trigger opening a list/wheel of available time slots.</dd>
+          <dt>Usage Guidelines</dt><dd>Slot-based booking; show only open slots.</dd>
+          <dt>Visual Hierarchy</dt><dd>Label &gt; selected time &gt; slot list on open.</dd>
+          <dt>Component Anatomy</dt><dd>Label + trigger (time value) + slot list/wheel in a sheet.</dd>
+          <dt>Variants</dt><dd>Slot list, wheel, 12h/24h.</dd>
+          <dt>Sizes</dt><dd>Trigger &gt;= 44pt; slot rows &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>value, onSelect, availableSlots, format (12h|24h), error.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed opens; Selected slot highlighted; Disabled taken slots; Loading slots spinner; Success n/a; Warning n/a; Error required; Offline cached slots; Empty "no slots". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens; select slot closes and sets; taken slots disabled.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; slots labeled with full time; taken announced; 44pt rows; respects locale format.</dd>
+          <dt>Responsive Behaviour</dt><dd>Sheet on mobile; Dynamic Type; locale 12/24h.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit, Selection per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.primary (selected), color.disabled, radius.md, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Value 15px/700; slot 15px/400.</dd>
+          <dt>Spacing Rules</dt><dd>Row padding space-3; gap space-1.</dd>
+          <dt>Do's</dt><dd>Show only open slots; respect locale time format.</dd>
+          <dt>Don'ts</dt><dd>Don't offer taken slots as selectable; don't hardcode 12/24h.</dd>
+          <dt>Developer Notes</dt><dd>Slots and availability from server; timezone-safe display.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-checkbox">
+        <h3>Checkbox</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Checkbox</dd>
+          <dt>Purpose</dt><dd>Toggle an independent boolean choice.</dd>
+          <dt>Description</dt><dd>Box + checkmark with an associated label.</dd>
+          <dt>Usage Guidelines</dt><dd>Consent (e.g. accept Terms), multi-select options.</dd>
+          <dt>Visual Hierarchy</dt><dd>Box + label read as one tappable unit.</dd>
+          <dt>Component Anatomy</dt><dd>Box (empty/checked/indeterminate) + label.</dd>
+          <dt>Variants</dt><dd>Default, indeterminate, with helper.</dd>
+          <dt>Sizes</dt><dd>Box 20-24; tap area &gt;= 44pt including label.</dd>
+          <dt>Properties (Props)</dt><dd>checked (bool), onChange, label, indeterminate (bool), disabled (bool), error.</dd>
+          <dt>States</dt><dd>Default unchecked; Focused ring; Pressed 120ms; Selected checked (accent); Disabled tokens; Loading rare; Success n/a; Warning n/a; Error required (e.g. consent) message; Offline value kept; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap box or label toggles; indeterminate resolves on tap.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=checkbox; checked/indeterminate state announced; label tappable; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Label wraps; box fixed; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Selection (check settle), Press, Error per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (checked), color.border, color.error, radius.sm, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Label 15px/400; error caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Box-label gap space-2; row padding space-2.</dd>
+          <dt>Do's</dt><dd>Make the whole row tappable; state consent requirements clearly.</dd>
+          <dt>Don'ts</dt><dd>Don't use a checkbox for mutually exclusive options (use Radio).</dd>
+          <dt>Developer Notes</dt><dd>Controlled; announce indeterminate correctly on both platforms.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-radio-button">
+        <h3>Radio Button</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Radio Button</dd>
+          <dt>Purpose</dt><dd>Choose one option from a mutually exclusive set.</dd>
+          <dt>Description</dt><dd>Circular selector used within a radio group.</dd>
+          <dt>Usage Guidelines</dt><dd>Small exclusive sets (e.g. slot vs walk-in); one selected at a time.</dd>
+          <dt>Visual Hierarchy</dt><dd>Selected radio + label emphasized within the group.</dd>
+          <dt>Component Anatomy</dt><dd>Circle (filled when selected) + label, grouped.</dd>
+          <dt>Variants</dt><dd>Default, with helper, card-style option.</dd>
+          <dt>Sizes</dt><dd>Circle 20-24; row tap &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>selected (bool), onSelect, label, name (group), disabled (bool).</dd>
+          <dt>States</dt><dd>Default unselected; Focused ring; Pressed 120ms; Selected filled (accent); Disabled tokens; Loading rare; Success n/a; Warning n/a; Error group-required; Offline value kept; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap selects and deselects peers; arrow keys move within group.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=radio in radiogroup; selected announced; 44pt rows.</dd>
+          <dt>Responsive Behaviour</dt><dd>Stacks vertically; label wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Selection (fill), Press per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (selected), color.border, radius.full, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Label 15px/400; selected 15px/700 optional.</dd>
+          <dt>Spacing Rules</dt><dd>Circle-label gap space-2; row padding space-2.</dd>
+          <dt>Do's</dt><dd>Group with one name; keep sets small.</dd>
+          <dt>Don'ts</dt><dd>Don't allow multiple selection; don't use for booleans (use Switch/Checkbox).</dd>
+          <dt>Developer Notes</dt><dd>Manage selection at the group level; expose group semantics.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-switch">
+        <h3>Switch</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Switch</dd>
+          <dt>Purpose</dt><dd>Toggle a setting on or off with immediate effect.</dd>
+          <dt>Description</dt><dd>Sliding track/thumb toggle.</dd>
+          <dt>Usage Guidelines</dt><dd>Settings that apply instantly (notifications, theme system-toggle).</dd>
+          <dt>Visual Hierarchy</dt><dd>Label leads; switch trails as the control.</dd>
+          <dt>Component Anatomy</dt><dd>Label + track + thumb.</dd>
+          <dt>Variants</dt><dd>Default, with inline label, with helper.</dd>
+          <dt>Sizes</dt><dd>Standard track ~52x32; tap &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>value (bool), onValueChange, label, disabled (bool).</dd>
+          <dt>States</dt><dd>Default off; Focused ring; Pressed 120ms; Selected on (accent track); Disabled tokens; Loading applying spinner (async setting); Success applied; Warning n/a; Error apply-failed revert + message; Offline queued/deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap/drag toggles; applies immediately; reverts on failure.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=switch; on/off announced; label tappable; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed control; label wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Selection (thumb slide 120ms), Press per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (on), color.border/disabled, radius.full, motion.fast.</dd>
+          <dt>Typography Rules</dt><dd>Label 15px/400.</dd>
+          <dt>Spacing Rules</dt><dd>Label-switch gap space-3; row padding space-2.</dd>
+          <dt>Do's</dt><dd>Apply instantly; reflect true system state (e.g. OS permission).</dd>
+          <dt>Don'ts</dt><dd>Don't require a separate save; don't use for non-instant choices.</dd>
+          <dt>Developer Notes</dt><dd>Handle async apply with optimistic UI + revert; mirror OS permission state.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-queue">
+      <h2>Queue Components</h2>
+      <p class="catnote">The core of MyTurn. All render server-authoritative data (position, ETA, status); none compute queue order on device.</p>
+
+      <div class="comp" id="c-queue-card">
+        <h3>Queue Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Queue Card</dd>
+          <dt>Purpose</dt><dd>Summarize a patient's live queue position in one glanceable card.</dd>
+          <dt>Description</dt><dd>Compact card combining your token, now-serving, patients ahead, ETA and status.</dd>
+          <dt>Usage Guidelines</dt><dd>Home/Today summaries and list contexts; the full-screen version is the Live Status layout.</dd>
+          <dt>Visual Hierarchy</dt><dd>Your token &gt; now serving &gt; patients ahead &gt; ETA &gt; status &gt; freshness.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Your Token Card, Current Token Card, Patients Ahead Widget, Estimated Wait Card, Doctor Status Widget, "updated Xm ago".</dd>
+          <dt>Variants</dt><dd>Compact (summary), hero (Live Status), caregiver-labeled.</dd>
+          <dt>Sizes</dt><dd>Full-width; hero taller than compact.</dd>
+          <dt>Properties (Props)</dt><dd>yourToken, currentToken, patientsAhead, etaRange, doctorStatus, lastUpdated, connectionState, onPress.</dd>
+          <dt>States</dt><dd>Default live; Focused (if tappable); Pressed opens details; Selected n/a; Disabled n/a; Loading skeleton; Success called; Warning delayed/paused; Error load-failure with last-known; Offline last-known + not-live cue; Empty "join a queue". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens Live Queue/Queue Details; updates in place on queue events.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; reading order token &gt; status &gt; action; polite live-region updates; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; content reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (cross-fade), Token change, Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent, color.success/warning, radius.lg, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Token hero 48px/800; labels caption 13px; body 15px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; row gaps space-3.</dd>
+          <dt>Do's</dt><dd>Keep to three numbers + one action; show freshness.</dd>
+          <dt>Don'ts</dt><dd>Don't compute ETA/order on device; don't overcrowd.</dd>
+          <dt>Developer Notes</dt><dd>Single source of truth = server snapshot; reconcile on reconnect; de-dup alerts with push.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-current-token-card">
+        <h3>Current Token Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Current Token Card</dd>
+          <dt>Purpose</dt><dd>Show the token currently being served.</dd>
+          <dt>Description</dt><dd>Prominent now-serving number, secondary to the patient's own token.</dd>
+          <dt>Usage Guidelines</dt><dd>Within Queue Card and Live Queue; conveys how far the line has moved.</dd>
+          <dt>Visual Hierarchy</dt><dd>Large number with a "now serving" label; below Your Token.</dd>
+          <dt>Component Anatomy</dt><dd>Label "Now serving" + token numeral.</dd>
+          <dt>Variants</dt><dd>Default, compact inline.</dd>
+          <dt>Sizes</dt><dd>Numeral MD/LG; fits card width.</dd>
+          <dt>Properties (Props)</dt><dd>currentToken, updatedAt.</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success advances (token change); Warning stale; Error unavailable dash; Offline last-known; Empty "queue not started". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive display; animates on advance.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; announced "Now serving [token]"; not by size alone; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Scales with width and Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Token change (roll/cross-fade) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text, color.muted (label), font.token, motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Numeral 28-34px/800; label caption 13px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Label-numeral gap space-1; padding space-3.</dd>
+          <dt>Do's</dt><dd>Keep secondary to Your Token; show freshness.</dd>
+          <dt>Don'ts</dt><dd>Don't make it larger than Your Token.</dd>
+          <dt>Developer Notes</dt><dd>Value from server; animate only on real change.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-your-token-card">
+        <h3>Your Token Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Your Token Card</dd>
+          <dt>Purpose</dt><dd>Display the patient's own queue token as the hero element.</dd>
+          <dt>Description</dt><dd>Oversized token numeral - the single most important element on the live screen.</dd>
+          <dt>Usage Guidelines</dt><dd>Top of Live Queue and Queue Card.</dd>
+          <dt>Visual Hierarchy</dt><dd>Largest element on screen; first glance.</dd>
+          <dt>Component Anatomy</dt><dd>"Your token" label + hero numeral (+ status pill).</dd>
+          <dt>Variants</dt><dd>Hero (live), compact (summary), called (emphasis).</dd>
+          <dt>Sizes</dt><dd>Hero 48px numeral; compact 28px.</dd>
+          <dt>Properties (Props)</dt><dd>yourToken, status, called (bool).</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success called emphasis; Warning n/a; Error n/a; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; transitions to a distinct Called treatment.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; announced "Your token [value]"; Called adds urgent announcement; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Scales with width and Dynamic Type without clipping.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Success (Called emphasis 320ms + haptic) per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary, color.success (called), font.token 48px, motion.emphasis.</dd>
+          <dt>Typography Rules</dt><dd>Numeral 48px/800, line-height 1.0; label caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Label gap space-1; padding space-4.</dd>
+          <dt>Do's</dt><dd>Keep it the biggest thing on screen; make Called unmistakable.</dd>
+          <dt>Don'ts</dt><dd>Don't crowd with secondary data.</dd>
+          <dt>Developer Notes</dt><dd>Value from server; Called triggers haptic + sound even if socket down (push-backed).</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-queue-progress">
+        <h3>Queue Progress</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Queue Progress</dd>
+          <dt>Purpose</dt><dd>Show how close the patient is to being called.</dd>
+          <dt>Description</dt><dd>Determinate progress from join to your turn.</dd>
+          <dt>Usage Guidelines</dt><dd>Reinforces position visually alongside Patients Ahead.</dd>
+          <dt>Visual Hierarchy</dt><dd>Secondary reinforcement below the token numbers.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Progress Indicator (linear) with join-to-turn range.</dd>
+          <dt>Variants</dt><dd>Linear bar, stepped.</dd>
+          <dt>Sizes</dt><dd>Full-width bar; compact.</dd>
+          <dt>Properties (Props)</dt><dd>totalAtJoin, patientsAhead, indeterminate (bool).</dd>
+          <dt>States</dt><dd>Default determinate; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading indeterminate; Success complete (your turn); Warning stalled; Error n/a; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; advances on queue updates.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; progressbar role with value or "n of m" text; not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; Dynamic Type on caption.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (fill advance), Success per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary, color.border (track), radius.full, motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Caption 13px if labeled.</dd>
+          <dt>Spacing Rules</dt><dd>Margin space-3.</dd>
+          <dt>Do's</dt><dd>Pair with a numeric position; advance only on real change.</dd>
+          <dt>Don'ts</dt><dd>Don't imply false precision; don't move backward without a clear reason.</dd>
+          <dt>Developer Notes</dt><dd>Derived from server position; composes Progress Indicator.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-queue-timeline">
+        <h3>Queue Timeline</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Queue Timeline</dd>
+          <dt>Purpose</dt><dd>Show the patient's status progression through the queue.</dd>
+          <dt>Description</dt><dd>Ordered milestones: joined, ready, called, in consultation.</dd>
+          <dt>Usage Guidelines</dt><dd>Live Queue and Queue Details for reassurance and context.</dd>
+          <dt>Visual Hierarchy</dt><dd>Current milestone emphasized; past muted, future faint.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Timeline with queue milestones + current marker + timestamps.</dd>
+          <dt>Variants</dt><dd>Vertical, compact horizontal.</dd>
+          <dt>Sizes</dt><dd>Full-width; compact row.</dd>
+          <dt>Properties (Props)</dt><dd>milestones, currentIndex, timestamps.</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success current at Called; Warning paused indicator; Error load-failure; Offline last-known; Empty "just joined". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; advances the marker on transitions.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; ordered list semantics; each milestone labeled with state + time.</dd>
+          <dt>Responsive Behaviour</dt><dd>Vertical on narrow; Dynamic Type; RTL order.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (marker advance), Entrance per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (current), color.muted (past/future), radius.full (dots), motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Milestone 14px/700; time caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Milestone gap space-3.</dd>
+          <dt>Do's</dt><dd>Emphasize the current step; use server timestamps.</dd>
+          <dt>Don'ts</dt><dd>Don't expose clinical detail; don't fabricate future times.</dd>
+          <dt>Developer Notes</dt><dd>Composes Timeline; milestones from server events/audit trail (minimal).</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-queue-position-indicator">
+        <h3>Queue Position Indicator</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Queue Position Indicator</dd>
+          <dt>Purpose</dt><dd>State the patient's ordinal position concisely.</dd>
+          <dt>Description</dt><dd>Compact "you are Nth in line" indicator.</dd>
+          <dt>Usage Guidelines</dt><dd>Where a single-number position is clearer than a bar.</dd>
+          <dt>Visual Hierarchy</dt><dd>Bold ordinal with a short label.</dd>
+          <dt>Component Anatomy</dt><dd>Ordinal number + "in line" label.</dd>
+          <dt>Variants</dt><dd>Chip, inline text.</dd>
+          <dt>Sizes</dt><dd>Compact; fits inline.</dd>
+          <dt>Properties (Props)</dt><dd>position, total (optional).</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success "you're next"; Warning stale; Error dash; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; updates on queue change.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; announced "You are position N"; not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Inline wrap; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (number change) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.accent, color.text, radius.full, motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Ordinal 16-18px/800; label 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-2.</dd>
+          <dt>Do's</dt><dd>Use server position; highlight "next".</dd>
+          <dt>Don'ts</dt><dd>Don't compute position locally.</dd>
+          <dt>Developer Notes</dt><dd>Server-derived; pairs with Queue Progress.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-estimated-wait-card">
+        <h3>Estimated Wait Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Estimated Wait Card</dd>
+          <dt>Purpose</dt><dd>Communicate the estimated waiting time honestly.</dd>
+          <dt>Description</dt><dd>ETA shown as a range, with an expected call-time window.</dd>
+          <dt>Usage Guidelines</dt><dd>On Live Queue and Queue Card; never a false-precise countdown.</dd>
+          <dt>Visual Hierarchy</dt><dd>ETA range prominent; expected call time supporting.</dd>
+          <dt>Component Anatomy</dt><dd>Label + ETA range + expected call window + freshness.</dd>
+          <dt>Variants</dt><dd>Range, single-approx, with expected-time.</dd>
+          <dt>Sizes</dt><dd>Compact card; fits within Queue Card.</dd>
+          <dt>Properties (Props)</dt><dd>etaRange, expectedCallTime, lastUpdated, stale (bool).</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success n/a; Warning widened range (stale); Error unavailable; Offline last-known + not-live; Empty "calculating". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; range widens as data ages.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; announced as a range with freshness; not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (cross-fade) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text, color.warning (stale), color.muted, radius.md.</dd>
+          <dt>Typography Rules</dt><dd>ETA 16-18px/800; label/freshness caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3.</dd>
+          <dt>Do's</dt><dd>Show a range; widen honestly when uncertain; show "updated Xm ago".</dd>
+          <dt>Don'ts</dt><dd>Don't show a ticking exact countdown; don't hide staleness.</dd>
+          <dt>Developer Notes</dt><dd>Server-computed = patients ahead x rolling avg consult; expected time = now + ETA (server clock).</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-live-queue-banner">
+        <h3>Live Queue Banner</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Live Queue Banner</dd>
+          <dt>Purpose</dt><dd>Surface live connection/queue status at the top of the queue view.</dd>
+          <dt>Description</dt><dd>Non-blocking banner for reconnecting/offline/stale/back-online cues.</dd>
+          <dt>Usage Guidelines</dt><dd>Show only when state is not fully Live; keep the token and action reachable.</dd>
+          <dt>Visual Hierarchy</dt><dd>Above content, below app bar; informative, not dominant.</dd>
+          <dt>Component Anatomy</dt><dd>Icon/dot + message (+ inline spinner or retry).</dd>
+          <dt>Variants</dt><dd>Reconnecting, Offline, Stale, Back-online (transient).</dd>
+          <dt>Sizes</dt><dd>Full-width; single line (wraps).</dd>
+          <dt>Properties (Props)</dt><dd>connectionState, lastUpdated, onRetry (optional).</dd>
+          <dt>States</dt><dd>Default hidden (Live); Focused n/a; Pressed (retry); Selected n/a; Disabled n/a; Loading reconnecting spinner; Success back-online; Warning reconnecting/stale; Error server-unavailable; Offline offline cue; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Optional retry tap; auto-dismisses on recovery.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; polite live-region announcement; not color-only; does not steal focus from the primary action.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (slide), Loading per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.warning/information/success, radius.md, elevation.1.</dd>
+          <dt>Typography Rules</dt><dd>Message 14px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3.</dd>
+          <dt>Do's</dt><dd>Keep it non-blocking; show freshness; acknowledge recovery briefly.</dd>
+          <dt>Don'ts</dt><dd>Don't cover the token or primary action; don't alarm.</dd>
+          <dt>Developer Notes</dt><dd>Driven by connection state model; composes Notification &amp; Banner + Loading Indicator.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-doctor-status-widget">
+        <h3>Doctor Status Widget</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Doctor Status Widget</dd>
+          <dt>Purpose</dt><dd>Show the doctor's live availability on the queue view.</dd>
+          <dt>Description</dt><dd>Compact widget: doctor identity + Active/Delayed/Paused status (+ reason).</dd>
+          <dt>Usage Guidelines</dt><dd>Within Live Queue/Queue Card so patients can time arrival.</dd>
+          <dt>Visual Hierarchy</dt><dd>Doctor name + status pill; reason supporting.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Doctor Avatar + name + Doctor Availability Badge (+ reason).</dd>
+          <dt>Variants</dt><dd>Compact, with-reason.</dd>
+          <dt>Sizes</dt><dd>Single row; fits card.</dd>
+          <dt>Properties (Props)</dt><dd>doctorName, status (active|delayed|paused), reason (optional).</dd>
+          <dt>States</dt><dd>Default active; Focused n/a; Pressed (opens Doctor Status); Selected n/a; Disabled n/a; Loading skeleton; Success active; Warning delayed/paused; Error unavailable; Offline last-known; Empty "opens soon". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Optional tap to Doctor Status screen; updates on provider events.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; status text + color; reason readable; announced on change.</dd>
+          <dt>Responsive Behaviour</dt><dd>Row reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (status change) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/information, color.surface, radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Name 15px/700; status chip 13px/800; reason caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Row gap space-2; padding space-3.</dd>
+          <dt>Do's</dt><dd>Show status non-clinically; surface pause reason if given.</dd>
+          <dt>Don'ts</dt><dd>Don't show clinical detail; don't rely on color alone.</dd>
+          <dt>Developer Notes</dt><dd>Distinct from Doctor Availability Badge (compact chip) and Doctor Status (status-badge variant); this is the queue-context widget. Provider state events drive it.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-patients-ahead-widget">
+        <h3>Patients Ahead Widget</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Patients Ahead Widget</dd>
+          <dt>Purpose</dt><dd>Show how many patients are ahead in line.</dd>
+          <dt>Description</dt><dd>Concise count with a short label.</dd>
+          <dt>Usage Guidelines</dt><dd>Within Queue Card / Live Queue beside ETA.</dd>
+          <dt>Visual Hierarchy</dt><dd>Bold count + "ahead" label.</dd>
+          <dt>Component Anatomy</dt><dd>Count numeral + label.</dd>
+          <dt>Variants</dt><dd>Chip, inline.</dd>
+          <dt>Sizes</dt><dd>Compact.</dd>
+          <dt>Properties (Props)</dt><dd>patientsAhead.</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success "0 ahead / you're next"; Warning stale; Error dash; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; updates on queue change.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; announced "N patients ahead"; not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Inline wrap; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (count change) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text, color.muted (label), radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Count 16-18px/800; label 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-2.</dd>
+          <dt>Do's</dt><dd>Use server count; celebrate reaching zero calmly.</dd>
+          <dt>Don'ts</dt><dd>Don't compute locally; don't imply exactness beyond a count.</dd>
+          <dt>Developer Notes</dt><dd>Server-derived count of waiting entries ahead by join order.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-appointment">
+      <h2>Appointment Components</h2>
+      <p class="catnote">Booking-related surfaces. Appointment Status is defined here and cross-referenced from Status Components.</p>
+
+      <div class="comp" id="c-appointment-card">
+        <h3>Appointment Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Appointment Card</dd>
+          <dt>Purpose</dt><dd>Represent a single appointment at a glance.</dd>
+          <dt>Description</dt><dd>Card with clinic, doctor, date/time, and status.</dd>
+          <dt>Usage Guidelines</dt><dd>Appointments list, Home upcoming, Today's Appointment.</dd>
+          <dt>Visual Hierarchy</dt><dd>Doctor/clinic &gt; date/time &gt; status &gt; action.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Doctor Avatar + title + Appointment Status + optional action.</dd>
+          <dt>Variants</dt><dd>Upcoming, today (live), past.</dd>
+          <dt>Sizes</dt><dd>Full-width; compact list row.</dd>
+          <dt>Properties (Props)</dt><dd>clinic, doctor, dateTime, status, onPress.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed opens; Selected n/a; Disabled past; Loading skeleton; Success confirmed; Warning delayed; Error load-failure; Offline cached; Empty "no appointments". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens details/live queue; today variant shows live status.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; accessible name from doctor + date; status text + color; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Press per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent, radius.lg, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Title 16px/800; meta 14px; caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; gaps space-2.</dd>
+          <dt>Do's</dt><dd>Show status clearly; link today's card to live queue.</dd>
+          <dt>Don'ts</dt><dd>Don't include clinical data; don't duplicate the queue hero here.</dd>
+          <dt>Developer Notes</dt><dd>Composes Doctor Avatar + Appointment Status; single entry drives Today/Live views.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-booking-summary">
+        <h3>Booking Summary</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Booking Summary</dd>
+          <dt>Purpose</dt><dd>Restate booking selections before committing.</dd>
+          <dt>Description</dt><dd>Read-back of clinic, doctor, date/time, and slot/walk-in choice.</dd>
+          <dt>Usage Guidelines</dt><dd>Final step of Appointment Booking prior to submit.</dd>
+          <dt>Visual Hierarchy</dt><dd>Selections listed clearly; primary action below.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Information Rows for each selection + primary action.</dd>
+          <dt>Variants</dt><dd>Slot, walk-in.</dd>
+          <dt>Sizes</dt><dd>Full-width card.</dd>
+          <dt>Properties (Props)</dt><dd>clinic, doctor, dateTime, type (slot|walkin), onConfirm.</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed (confirm); Selected n/a; Disabled until valid; Loading "securing token"; Success -&gt; Confirmation; Warning n/a; Error slot-taken/validation; Offline submit deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Confirm submits (idempotent); edit returns to prior steps.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; rows labeled; confirm action labeled; errors announced.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Loading, Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.primary (confirm), radius.lg, elevation.1.</dd>
+          <dt>Typography Rules</dt><dd>Row label 13px/700; value 15px/400.</dd>
+          <dt>Spacing Rules</dt><dd>Row gap space-2; padding space-4.</dd>
+          <dt>Do's</dt><dd>Show exactly what will be booked; allow edits.</dd>
+          <dt>Don'ts</dt><dd>Don't hide the final choice; don't re-submit on back.</dd>
+          <dt>Developer Notes</dt><dd>Idempotent submit (action id); composes Information Row.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-appointment-status">
+        <h3>Appointment Status</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Appointment Status</dd>
+          <dt>Purpose</dt><dd>Communicate an appointment's lifecycle state.</dd>
+          <dt>Description</dt><dd>Status badge specialized for appointments (Booked, Confirmed, Today, Completed, Cancelled).</dd>
+          <dt>Usage Guidelines</dt><dd>On Appointment Card and details. (Listed in both Appointment and Status groups; defined once here.)</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact status chip beside the appointment title.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge with appointment state vocabulary.</dd>
+          <dt>Variants</dt><dd>Booked, Confirmed, Today, Completed, Cancelled.</dd>
+          <dt>Sizes</dt><dd>Single chip size; scales with type.</dd>
+          <dt>Properties (Props)</dt><dd>status (booked|confirmed|today|completed|cancelled).</dd>
+          <dt>States</dt><dd>Static per status; Focused/Pressed n/a; Disabled n/a; Loading skeleton; Success confirmed/today; Warning n/a; Error cancelled; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive display.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text carries meaning; color reinforcement only; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Scales with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, status change per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/error/information, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip text 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Use the fixed vocabulary; pair color with text.</dd>
+          <dt>Don'ts</dt><dd>Don't invent new statuses; don't rely on color alone.</dd>
+          <dt>Developer Notes</dt><dd>Specialization of Status Badge; single source shared with Status Components (cross-referenced, not duplicated).</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-confirmation-card">
+        <h3>Confirmation Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Confirmation Card</dd>
+          <dt>Purpose</dt><dd>Confirm a successful booking and restate essentials.</dd>
+          <dt>Description</dt><dd>Success card with token and appointment details.</dd>
+          <dt>Usage Guidelines</dt><dd>Appointment Confirmation screen after a successful booking.</dd>
+          <dt>Visual Hierarchy</dt><dd>Success mark &gt; token &gt; details &gt; primary CTA.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Empty/Success State + Your Token Card (compact) + Information Rows + primary action.</dd>
+          <dt>Variants</dt><dd>Slot booking, walk-in check-in.</dd>
+          <dt>Sizes</dt><dd>Full-width card.</dd>
+          <dt>Properties (Props)</dt><dd>token, clinic, doctor, dateTime, onViewLiveStatus.</dd>
+          <dt>States</dt><dd>Default (success); Focused n/a; Pressed (CTA); Selected n/a; Disabled n/a; Loading brief fetch; Success this state; Warning n/a; Error fetch-failure with token + retry; Offline shows token from response; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>CTA opens live status; back must not re-submit.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; success announced; token read with context; CTA labeled.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Success (calm 320ms settle), Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success, color.surface, radius.lg, elevation.1, motion.emphasis.</dd>
+          <dt>Typography Rules</dt><dd>Token 28-34px/800; rows 15px; caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; row gap space-2.</dd>
+          <dt>Do's</dt><dd>Land users on live status; keep it calm.</dd>
+          <dt>Don'ts</dt><dd>Don't celebrate loudly; don't re-POST on back.</dd>
+          <dt>Developer Notes</dt><dd>Reflects server-issued token; guard against duplicate submit.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cat-doctor">
+      <h2>Doctor Components</h2>
+      <p class="catnote">Non-clinical doctor representation: identity, avatar, availability, department tag. No ratings or records.</p>
+
+      <div class="comp" id="c-doctor-card">
+        <h3>Doctor Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Doctor Card</dd>
+          <dt>Purpose</dt><dd>Present a doctor for selection and show availability.</dd>
+          <dt>Description</dt><dd>Card with avatar, name, specialty, and availability badge.</dd>
+          <dt>Usage Guidelines</dt><dd>Doctor Selection and context headers.</dd>
+          <dt>Visual Hierarchy</dt><dd>Name &gt; specialty &gt; availability.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Doctor Avatar + name + Department Tag + Doctor Availability Badge (+ select).</dd>
+          <dt>Variants</dt><dd>Selectable, read-only.</dd>
+          <dt>Sizes</dt><dd>List row and compact card; &gt;= 44pt if tappable.</dd>
+          <dt>Properties (Props)</dt><dd>name, specialty, avatar, availability, selected (bool), onSelect.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected accent; Disabled unavailable; Loading skeleton; Success n/a; Warning delayed/paused; Error load-failure; Offline cached; Empty "no doctors". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap selects and advances to booking.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; accessible name from doctor name; avatar decorative; status text + color; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; wraps long names; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Selection, Press per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent (selected), radius.lg, elevation.1.</dd>
+          <dt>Typography Rules</dt><dd>Name 16px/800; specialty 14px; badge 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; gaps space-2.</dd>
+          <dt>Do's</dt><dd>Show only non-clinical info; reflect live availability.</dd>
+          <dt>Don'ts</dt><dd>Don't add ratings/records; don't rely on color alone.</dd>
+          <dt>Developer Notes</dt><dd>Composes Doctor Avatar, Department Tag, Doctor Availability Badge.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-doctor-avatar">
+        <h3>Doctor Avatar</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Doctor Avatar</dd>
+          <dt>Purpose</dt><dd>Represent a doctor compactly.</dd>
+          <dt>Description</dt><dd>Circular initials/mark for a doctor (specialization of Avatar).</dd>
+          <dt>Usage Guidelines</dt><dd>Doctor Card, Doctor Status Widget, Appointment Card.</dd>
+          <dt>Visual Hierarchy</dt><dd>Supporting; never the sole identifier.</dd>
+          <dt>Component Anatomy</dt><dd>Circle with initials/mark + optional availability ring.</dd>
+          <dt>Variants</dt><dd>Initials, with status ring.</dd>
+          <dt>Sizes</dt><dd>SM 32, MD 44, LG 64.</dd>
+          <dt>Properties (Props)</dt><dd>name, availability (optional), size.</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled muted; Loading skeleton; Success n/a; Warning delayed ring; Error n/a; Offline last-known; Empty placeholder initials. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive (inherits card tap).</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; decorative when a name label is adjacent; else accessible name.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed sizes; scales modestly with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.accent-soft, color.secondary (initials), radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Initials 13-22px/800 by size.</dd>
+          <dt>Spacing Rules</dt><dd>Centered; no internal padding beyond size.</dd>
+          <dt>Do's</dt><dd>Pair with a name; keep neutral.</dd>
+          <dt>Don'ts</dt><dd>Don't use as the only identifier; no clinical imagery.</dd>
+          <dt>Developer Notes</dt><dd>Specialization of Avatar; image assets supplied by app, not defined here.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-doctor-availability-badge">
+        <h3>Doctor Availability Badge</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Doctor Availability Badge</dd>
+          <dt>Purpose</dt><dd>Show a doctor's availability compactly.</dd>
+          <dt>Description</dt><dd>Small chip: Active / Delayed / Paused / Unavailable.</dd>
+          <dt>Usage Guidelines</dt><dd>On Doctor Card and lists; the compact form of doctor status.</dd>
+          <dt>Visual Hierarchy</dt><dd>Small chip; supporting.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge with availability vocabulary.</dd>
+          <dt>Variants</dt><dd>Active, Delayed, Paused, Unavailable.</dd>
+          <dt>Sizes</dt><dd>Single chip size.</dd>
+          <dt>Properties (Props)</dt><dd>availability.</dd>
+          <dt>States</dt><dd>Static per availability; Focused/Pressed n/a; Disabled n/a; Loading skeleton; Success active; Warning delayed/paused; Error unavailable; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text + color; announced on change; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Status change per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/information/error, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Keep compact; pair color with text.</dd>
+          <dt>Don'ts</dt><dd>Don't add clinical meaning; not color-only.</dd>
+          <dt>Developer Notes</dt><dd>Compact peer of Doctor Status Widget; both driven by provider state.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-department-tag">
+        <h3>Department Tag</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Department Tag</dd>
+          <dt>Purpose</dt><dd>Label a doctor's specialty/department concisely.</dd>
+          <dt>Description</dt><dd>Small neutral tag (e.g. General Medicine).</dd>
+          <dt>Usage Guidelines</dt><dd>On Doctor Card for wayfinding only - not a management concept.</dd>
+          <dt>Visual Hierarchy</dt><dd>Quiet supporting label.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Tag with specialty text.</dd>
+          <dt>Variants</dt><dd>Default neutral.</dd>
+          <dt>Sizes</dt><dd>Single tag size.</dd>
+          <dt>Properties (Props)</dt><dd>label.</dd>
+          <dt>States</dt><dd>Default; Focused/Pressed n/a; Selected (filter) optional; Disabled n/a; Loading skeleton; Success n/a; Warning n/a; Error n/a; Offline cached; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive (or a filter chip if used in search).</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; readable label; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.accent-soft, color.secondary, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Tag 13px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Use for specialty wayfinding only.</dd>
+          <dt>Don'ts</dt><dd>Don't treat as a hospital-management department entity.</dd>
+          <dt>Developer Notes</dt><dd>Specialization of Tag; label only.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cat-hospital">
+      <h2>Hospital Components</h2>
+      <p class="catnote">Clinic/facility representation only. Hospital Card is a clinic/facility card - identity and availability, never hospital-management scope.</p>
+
+      <div class="comp" id="c-hospital-card">
+        <h3>Hospital Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Hospital Card (Clinic / Facility Card)</dd>
+          <dt>Purpose</dt><dd>Present a clinic/facility for selection.</dd>
+          <dt>Description</dt><dd>Card with facility name, location, and open/closed indicator.</dd>
+          <dt>Usage Guidelines</dt><dd>Hospital / Clinic Selection screen. Treated strictly as a clinic/facility card.</dd>
+          <dt>Visual Hierarchy</dt><dd>Name &gt; location &gt; open/closed.</dd>
+          <dt>Component Anatomy</dt><dd>Facility mark/initials + name + location + availability indicator (+ select).</dd>
+          <dt>Variants</dt><dd>Selectable, read-only.</dd>
+          <dt>Sizes</dt><dd>List row and compact card; &gt;= 44pt if tappable.</dd>
+          <dt>Properties (Props)</dt><dd>name, location, open (bool), selected (bool), onSelect.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected accent; Disabled closed/unavailable; Loading skeleton; Success n/a; Warning n/a; Error load-failure; Offline cached; Empty "no clinics". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap selects and advances to Doctor Selection.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; accessible name from clinic name; open/closed in text; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Selection, Press per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent (selected), radius.lg, elevation.1.</dd>
+          <dt>Typography Rules</dt><dd>Name 16px/800; location 14px; indicator 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; gaps space-2.</dd>
+          <dt>Do's</dt><dd>Show identity and availability only.</dd>
+          <dt>Don'ts</dt><dd>Don't add departments-as-management, beds, or admin data (scope guard).</dd>
+          <dt>Developer Notes</dt><dd>Server-filtered to MyTurn-enabled clinics; identical pattern to Clinic/Facility Card.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-department-card">
+        <h3>Department Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Department Card</dd>
+          <dt>Purpose</dt><dd>Group doctors by specialty within a clinic for wayfinding.</dd>
+          <dt>Description</dt><dd>Card labeling a specialty grouping (e.g. General Medicine) leading to its doctors.</dd>
+          <dt>Usage Guidelines</dt><dd>Optional grouping in Doctor Selection; navigation aid only, not a management unit.</dd>
+          <dt>Visual Hierarchy</dt><dd>Department name &gt; count/availability.</dd>
+          <dt>Component Anatomy</dt><dd>Name + optional doctor count + chevron.</dd>
+          <dt>Variants</dt><dd>Default, with-count.</dd>
+          <dt>Sizes</dt><dd>List row; &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>name, doctorCount (optional), onPress.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected n/a; Disabled empty department; Loading skeleton; Success n/a; Warning n/a; Error load-failure; Offline cached; Empty "no departments". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens the filtered doctor list for that specialty.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; accessible name from department; count announced; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Press per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.border, radius.lg, elevation.1.</dd>
+          <dt>Typography Rules</dt><dd>Name 16px/700; count 14px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4.</dd>
+          <dt>Do's</dt><dd>Use purely for navigating to doctors.</dd>
+          <dt>Don'ts</dt><dd>Don't expose management/admin functions; not a hospital-management entity.</dd>
+          <dt>Developer Notes</dt><dd>Navigation grouping only; filters the doctor list.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-notification">
+      <h2>Notification Components</h2>
+      <p class="catnote">Alert history and unread cues. Mirror the tiered, de-duplicated push model; each deep-links to live status.</p>
+
+      <div class="comp" id="c-notification-card">
+        <h3>Notification Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Notification Card</dd>
+          <dt>Purpose</dt><dd>Represent a single alert in the notifications list.</dd>
+          <dt>Description</dt><dd>Row with type icon, title, time, and unread cue.</dd>
+          <dt>Usage Guidelines</dt><dd>Notifications screen; each row deep-links to its target.</dd>
+          <dt>Visual Hierarchy</dt><dd>Title &gt; time; unread emphasized.</dd>
+          <dt>Component Anatomy</dt><dd>Type icon + title + timestamp + Unread Indicator.</dd>
+          <dt>Variants</dt><dd>Read, unread, by tier (queue-opened/approaching/called/missed).</dd>
+          <dt>Sizes</dt><dd>List row; &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>type, title, time, read (bool), onPress.</dd>
+          <dt>States</dt><dd>Default read; Focused ring; Pressed opens; Selected n/a; Disabled n/a; Loading skeleton; Success n/a; Warning missed alert; Error load-failure; Offline cached; Empty "all caught up". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap opens target and marks read; swipe to clear (optional).</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; labeled with type + time; unread not color-only; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance (slide), Press per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent (unread), radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Title 15px/700 (unread 800); time caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3; gap space-2.</dd>
+          <dt>Do's</dt><dd>Deep-link to live status; keep de-dup with push.</dd>
+          <dt>Don'ts</dt><dd>Don't duplicate an already-shown push; don't use color alone for unread.</dd>
+          <dt>Developer Notes</dt><dd>Mirrors push tiers; respects permission/fallback from Phase 1-4.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-notification-badge">
+        <h3>Notification Badge</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Notification Badge</dd>
+          <dt>Purpose</dt><dd>Show a count of unread alerts on an icon/tab.</dd>
+          <dt>Description</dt><dd>Small numeric badge overlay.</dd>
+          <dt>Usage Guidelines</dt><dd>On the Alerts tab / bell Icon Button.</dd>
+          <dt>Visual Hierarchy</dt><dd>Small high-contrast count overlay.</dd>
+          <dt>Component Anatomy</dt><dd>Count pill positioned at the host's top-end.</dd>
+          <dt>Variants</dt><dd>Count, capped (9+), dot-only.</dd>
+          <dt>Sizes</dt><dd>Mini; fits over 24pt host.</dd>
+          <dt>Properties (Props)</dt><dd>count, max (default 9), dot (bool).</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading n/a; Success n/a; Warning n/a; Error n/a; Offline last-known count; Empty hidden at 0. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; inherits host tap.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; count announced with host ("Alerts, 3 unread"); not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed; scales slightly with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance (pop), count change per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.error (fill), text-on-error #FFFFFF, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Count 11-12px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Tight padding; top-end offset.</dd>
+          <dt>Do's</dt><dd>Cap large counts (9+); hide at zero.</dd>
+          <dt>Don'ts</dt><dd>Don't show 0; don't rely on the dot alone for meaning.</dd>
+          <dt>Developer Notes</dt><dd>Count from unread store; announce with host label.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-unread-indicator">
+        <h3>Unread Indicator</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Unread Indicator</dd>
+          <dt>Purpose</dt><dd>Mark an individual item as unread.</dd>
+          <dt>Description</dt><dd>Small dot plus text/weight cue on a row.</dd>
+          <dt>Usage Guidelines</dt><dd>On Notification Card and unread list items.</dd>
+          <dt>Visual Hierarchy</dt><dd>Subtle leading dot + bolder title.</dd>
+          <dt>Component Anatomy</dt><dd>Dot + reinforcing bold title (never dot alone).</dd>
+          <dt>Variants</dt><dd>Dot, dot + bold text.</dd>
+          <dt>Sizes</dt><dd>Dot ~8px.</dd>
+          <dt>Properties (Props)</dt><dd>unread (bool).</dd>
+          <dt>States</dt><dd>Default read (hidden); Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading n/a; Success n/a; Warning n/a; Error n/a; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; clears when the item is read.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; "unread" stated in the item's accessible name, not by dot color alone.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed; Dynamic Type on the paired text.</dd>
+          <dt>Animation Behaviour</dt><dd>Exit (fade) on read per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary/accent (dot), radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Pairs with title weight 800 when unread.</dd>
+          <dt>Spacing Rules</dt><dd>Dot-title gap space-2.</dd>
+          <dt>Do's</dt><dd>Always pair the dot with a text/weight cue.</dd>
+          <dt>Don'ts</dt><dd>Don't convey unread by color alone.</dd>
+          <dt>Developer Notes</dt><dd>Clears optimistically on open; reconcile with server read-state.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cat-profile">
+      <h2>Profile Components</h2>
+      <p class="catnote">Identity and personal-detail surfaces. Minimal PII; caregiver links are consent-based.</p>
+
+      <div class="comp" id="c-profile-card">
+        <h3>Profile Card</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Profile Card</dd>
+          <dt>Purpose</dt><dd>Show the user's identity summary.</dd>
+          <dt>Description</dt><dd>Avatar + name + primary contact at the top of Profile.</dd>
+          <dt>Usage Guidelines</dt><dd>Profile screen header.</dd>
+          <dt>Visual Hierarchy</dt><dd>Avatar + name &gt; contact &gt; edit.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Avatar + name + Information Rows + edit action.</dd>
+          <dt>Variants</dt><dd>Patient, caregiver-linked.</dd>
+          <dt>Sizes</dt><dd>Full-width header card.</dd>
+          <dt>Properties (Props)</dt><dd>name, contact, avatar, onEdit.</dd>
+          <dt>States</dt><dd>Default; Focused (edit); Pressed (edit); Selected n/a; Disabled n/a; Loading skeleton; Success saved; Warning n/a; Error save-failure; Offline edits deferred; Empty new-user prompt. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Edit opens editable fields; save confirms via toast.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; name is heading; edit labeled; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Success per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent, radius.lg, elevation.1.</dd>
+          <dt>Typography Rules</dt><dd>Name 18px/800; contact 15px; caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; gaps space-2.</dd>
+          <dt>Do's</dt><dd>Keep PII minimal; confirm saves.</dd>
+          <dt>Don'ts</dt><dd>Don't expose sensitive data; don't require excess fields.</dd>
+          <dt>Developer Notes</dt><dd>Composes Avatar + Information Row; export/delete per data rights.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-avatar">
+        <h3>Avatar</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Avatar</dd>
+          <dt>Purpose</dt><dd>Represent a person or facility compactly.</dd>
+          <dt>Description</dt><dd>Base circular initials/mark; parent of Doctor Avatar.</dd>
+          <dt>Usage Guidelines</dt><dd>Profile, lists, cards - anywhere an entity needs a compact mark.</dd>
+          <dt>Visual Hierarchy</dt><dd>Supporting; paired with a name.</dd>
+          <dt>Component Anatomy</dt><dd>Circle with initials/mark (+ optional status ring).</dd>
+          <dt>Variants</dt><dd>Initials, mark; person, facility.</dd>
+          <dt>Sizes</dt><dd>SM 32, MD 44, LG 64.</dd>
+          <dt>Properties (Props)</dt><dd>name, size, statusRing (optional).</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled muted; Loading skeleton; Success n/a; Warning n/a; Error n/a; Offline last-known; Empty placeholder initials. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive (inherits host).</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; decorative when a name label is adjacent; else accessible name.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed sizes; slight Dynamic Type scaling.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.accent-soft, color.secondary, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Initials 13-22px/800 by size.</dd>
+          <dt>Spacing Rules</dt><dd>Centered; sizing-based.</dd>
+          <dt>Do's</dt><dd>Pair with a name; keep neutral and inclusive.</dd>
+          <dt>Don'ts</dt><dd>Don't use as sole identifier.</dd>
+          <dt>Developer Notes</dt><dd>Base for Doctor Avatar; image assets supplied by app.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-information-row">
+        <h3>Information Row</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Information Row</dd>
+          <dt>Purpose</dt><dd>Display a labeled key-value detail.</dd>
+          <dt>Description</dt><dd>Label + value row, optionally with an action or chevron.</dd>
+          <dt>Usage Guidelines</dt><dd>Profile, Booking Summary, Settings, details lists.</dd>
+          <dt>Visual Hierarchy</dt><dd>Label muted &gt; value primary; action trailing.</dd>
+          <dt>Component Anatomy</dt><dd>Label + value (+ trailing action/chevron/switch).</dd>
+          <dt>Variants</dt><dd>Static, actionable (chevron), with-control (switch).</dd>
+          <dt>Sizes</dt><dd>Row; &gt;= 44pt if actionable.</dd>
+          <dt>Properties (Props)</dt><dd>label, value, onPress (optional), trailing (optional).</dd>
+          <dt>States</dt><dd>Default; Focused (if actionable); Pressed 120ms; Selected n/a; Disabled tokens; Loading skeleton value; Success saved; Warning n/a; Error inline; Offline cached; Empty "not set". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Actionable rows navigate or toggle; static rows display only.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; label + value read together; actionable rows expose role; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Value wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press (if actionable), Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.muted (label), color.border, radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Label 13px/700; value 15px/400.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3; label-value gap space-1.</dd>
+          <dt>Do's</dt><dd>Keep one detail per row; make actionable rows obvious.</dd>
+          <dt>Don'ts</dt><dd>Don't cram multiple values; don't hide interactivity.</dd>
+          <dt>Developer Notes</dt><dd>Reusable across Profile/Settings/Summary; trailing slot composes controls.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cat-navigation">
+      <h2>Navigation Components</h2>
+      <p class="catnote">Structure and movement. Bottom Navigation is top-level; Tabs switch in-screen views; sheets/drawer are overlays.</p>
+
+      <div class="comp" id="c-top-app-bar">
+        <h3>Top App Bar</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Top App Bar</dd>
+          <dt>Purpose</dt><dd>Provide screen context, back/close, and at most one action.</dd>
+          <dt>Description</dt><dd>Header bar with leading, title, and optional trailing action.</dd>
+          <dt>Usage Guidelines</dt><dd>All screens; may host the connection chip on the queue view.</dd>
+          <dt>Visual Hierarchy</dt><dd>Title central/leading; actions quiet.</dd>
+          <dt>Component Anatomy</dt><dd>Leading (Back Button) + title + optional trailing Icon Button (+ status chip).</dd>
+          <dt>Variants</dt><dd>Root (title only), sub-screen (back), modal (close).</dd>
+          <dt>Sizes</dt><dd>Standard height; title truncates.</dd>
+          <dt>Properties (Props)</dt><dd>title, onBack (optional), trailingAction (optional), variant.</dd>
+          <dt>States</dt><dd>Default; Focused (actions); Pressed (actions); Selected n/a; Disabled action; Loading title spinner (rare); Success n/a; Warning n/a; Error n/a; Offline may show connection chip; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Back pops; trailing triggers one action; elevates on scroll.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; title is screen heading; leading first in focus; actions labeled; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Title truncates; safe-area aware; RTL mirrors.</dd>
+          <dt>Animation Behaviour</dt><dd>Elevation on scroll, Press per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.text, elevation.1-2, radius.0.</dd>
+          <dt>Typography Rules</dt><dd>Title 18px/800; truncates.</dd>
+          <dt>Spacing Rules</dt><dd>Horizontal padding space-3; safe-area top.</dd>
+          <dt>Do's</dt><dd>One title, at most one action; keep placement consistent.</dd>
+          <dt>Don'ts</dt><dd>Don't stack multiple actions; don't compete with the primary button.</dd>
+          <dt>Developer Notes</dt><dd>Composes Back Button + Icon Button; integrates with navigator + safe area.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-bottom-navigation">
+        <h3>Bottom Navigation</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Bottom Navigation</dd>
+          <dt>Purpose</dt><dd>Switch between top-level destinations.</dd>
+          <dt>Description</dt><dd>Thumb-reachable tab bar (Home, Appointments, Alerts, Profile).</dd>
+          <dt>Usage Guidelines</dt><dd>Root navigation; Home defaults to live status during an active queue.</dd>
+          <dt>Visual Hierarchy</dt><dd>Active tab accented; labels always visible.</dd>
+          <dt>Component Anatomy</dt><dd>4 tabs (icon + label), active indicator, optional Notification Badge.</dd>
+          <dt>Variants</dt><dd>4-tab standard.</dd>
+          <dt>Sizes</dt><dd>Fixed height; each tab &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>tabs, activeIndex, onChange, badges (optional).</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected active tab; Disabled rare; Loading n/a; Success n/a; Warning n/a; Error n/a; Offline still navigates; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap switches destination; re-tap scrolls to top / resets stack.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; tab semantics; selected announced; labels visible (not icon-only); 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; safe-area bottom; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Selection (indicator), Press per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.primary (active), color.muted, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Label 12px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Even tab distribution; safe-area inset.</dd>
+          <dt>Do's</dt><dd>Keep labels visible; coordinate with FAB placement.</dd>
+          <dt>Don'ts</dt><dd>Don't exceed a handful of tabs; don't hide labels.</dd>
+          <dt>Developer Notes</dt><dd>Integrates with navigator; badges from unread store.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-tabs">
+        <h3>Tabs</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Tabs</dd>
+          <dt>Purpose</dt><dd>Switch between peer views within one screen.</dd>
+          <dt>Description</dt><dd>Segmented or underline tabs (distinct from Bottom Navigation).</dd>
+          <dt>Usage Guidelines</dt><dd>2-4 related views (e.g. Upcoming vs Check-in, slot vs walk-in).</dd>
+          <dt>Visual Hierarchy</dt><dd>Active tab emphasized; content below.</dd>
+          <dt>Component Anatomy</dt><dd>Tab list + active indicator + tab panels.</dd>
+          <dt>Variants</dt><dd>Segmented (2-3), underline (scrollable).</dd>
+          <dt>Sizes</dt><dd>Single height; &gt;= 44pt targets.</dd>
+          <dt>Properties (Props)</dt><dd>tabs, activeIndex, onChange.</dd>
+          <dt>States</dt><dd>Default; Focused ring; Pressed 120ms; Selected active; Disabled tab; Loading panel skeleton; Success n/a; Warning n/a; Error panel error; Offline cached panel; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Tap or swipe switches; arrow keys move.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; tablist/tab/tabpanel; selected announced; arrow-key support; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Underline scrolls when overflowing; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Selection (indicator slide), panel cross-fade per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (active), color.muted, color.border, radius.full/0.</dd>
+          <dt>Typography Rules</dt><dd>Tab 13-15px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Tab padding space-2 x space-3.</dd>
+          <dt>Do's</dt><dd>Use for a few related views; keep labels visible.</dd>
+          <dt>Don'ts</dt><dd>Don't use for primary navigation or long lists.</dd>
+          <dt>Developer Notes</dt><dd>Distinct from Bottom Navigation; supports swipe + keys.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-drawer">
+        <h3>Drawer</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Drawer</dd>
+          <dt>Purpose</dt><dd>Provide secondary navigation/menu via a side panel.</dd>
+          <dt>Description</dt><dd>Slide-in panel from the screen edge with menu items.</dd>
+          <dt>Usage Guidelines</dt><dd>Optional secondary menu (e.g. settings, help, about) where a tab is not warranted.</dd>
+          <dt>Visual Hierarchy</dt><dd>Menu list; header identity at top.</dd>
+          <dt>Component Anatomy</dt><dd>Scrim + panel + header + List Rows + scrim dismiss.</dd>
+          <dt>Variants</dt><dd>Left (LTR) / right (RTL), modal.</dd>
+          <dt>Sizes</dt><dd>~80% width or fixed; full height.</dd>
+          <dt>Properties (Props)</dt><dd>open (bool), onClose, items, header.</dd>
+          <dt>States</dt><dd>Default closed; Focused (items); Pressed (items); Selected active item; Disabled item; Loading n/a; Success n/a; Warning n/a; Error n/a; Offline still navigates; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Open by gesture/action; dismiss via scrim/back/swipe; background inert while open.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; focus moves into drawer; dismiss reachable; background inert; RTL side.</dd>
+          <dt>Responsive Behaviour</dt><dd>Overlay on mobile; safe-area aware; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (slide) per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, scrim, elevation.3, radius.0.</dd>
+          <dt>Typography Rules</dt><dd>Item 15px/700; header 16px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Item padding space-3; header padding space-4.</dd>
+          <dt>Do's</dt><dd>Keep it for secondary items; trap focus while open.</dd>
+          <dt>Don'ts</dt><dd>Don't duplicate Bottom Navigation destinations; don't bury the primary flow.</dd>
+          <dt>Developer Notes</dt><dd>Composes List Row; integrate with navigator; inert background while open.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-bottom-sheet">
+        <h3>Bottom Sheet</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Bottom Sheet</dd>
+          <dt>Purpose</dt><dd>Present contextual choices or a short task without leaving the screen.</dd>
+          <dt>Description</dt><dd>Panel rising from the bottom with a grip handle.</dd>
+          <dt>Usage Guidelines</dt><dd>Option lists, pickers, short forms (arrival confirm, dropdown options).</dd>
+          <dt>Visual Hierarchy</dt><dd>Grip + optional title + content.</dd>
+          <dt>Component Anatomy</dt><dd>Scrim + grip + optional title + content (List Rows/form).</dd>
+          <dt>Variants</dt><dd>Options list, form, informational.</dd>
+          <dt>Sizes</dt><dd>Content height; caps at a viewport portion then scrolls.</dd>
+          <dt>Properties (Props)</dt><dd>open (bool), onClose, title (optional), children.</dd>
+          <dt>States</dt><dd>Default closed; Focused (content); Pressed (content); Selected (option); Disabled option; Loading content skeleton; Success n/a; Warning n/a; Error content error; Offline cached content; Empty "no options". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Rise on open; dismiss by swipe-down/scrim; select closes.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; focus into sheet; dismiss keyboard/AT-reachable; background inert.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; safe-area bottom; internal scroll; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (rise/reverse) per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.accent (top border), radius.xl (top), elevation.3.</dd>
+          <dt>Typography Rules</dt><dd>Title 16px/800; content 15px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; grip margin space-3.</dd>
+          <dt>Do's</dt><dd>Use for choices/short tasks; make dismissal easy.</dd>
+          <dt>Don'ts</dt><dd>Don't use for critical confirmations (use Dialog); don't trap the user.</dd>
+          <dt>Developer Notes</dt><dd>Powers Dropdown/pickers on mobile; composes List Row.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-status">
+      <h2>Status Components</h2>
+      <p class="catnote">Status Badge is the base; Queue/Doctor/Success/Warning/Error specialize it. Appointment Status is defined in Appointment Components and cross-referenced below (no duplicate spec).</p>
+
+      <div class="comp" id="c-status-badge">
+        <h3>Status Badge</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Status Badge</dd>
+          <dt>Purpose</dt><dd>Base component for all status chips - convey a state at a glance.</dd>
+          <dt>Description</dt><dd>Rounded chip with text + reinforcing color; parent of all status variants.</dd>
+          <dt>Usage Guidelines</dt><dd>Compose specialized statuses from this base; one badge per context.</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact chip; text is the meaning, color reinforces.</dd>
+          <dt>Component Anatomy</dt><dd>Container + text (+ optional dot/icon).</dd>
+          <dt>Variants</dt><dd>Neutral, success, warning, error, information.</dd>
+          <dt>Sizes</dt><dd>Single chip size; scales with type.</dd>
+          <dt>Properties (Props)</dt><dd>label, tone (neutral|success|warning|error|information).</dd>
+          <dt>States</dt><dd>Static per tone; Focused/Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success/Warning/Error are tones; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text carries meaning; AA contrast on all tones; not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Scales with Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, tone change per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/error/information + soft fills, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Pair color with text; keep labels short.</dd>
+          <dt>Don'ts</dt><dd>Don't rely on color alone; don't overload with icons.</dd>
+          <dt>Developer Notes</dt><dd>Single source for all status variants; map tone to tokens.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-queue-status">
+        <h3>Queue Status</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Queue Status</dd>
+          <dt>Purpose</dt><dd>Convey the patient's queue state.</dd>
+          <dt>Description</dt><dd>Status Badge specialized with the queue vocabulary.</dd>
+          <dt>Usage Guidelines</dt><dd>On Queue Card / Live Queue; standardized vocabulary across screens.</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact chip beside the token.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge with queue states.</dd>
+          <dt>Variants</dt><dd>Waiting, Get Ready, Your Turn, Paused, Missed.</dd>
+          <dt>Sizes</dt><dd>Single chip size.</dd>
+          <dt>Properties (Props)</dt><dd>status (waiting|ready|turn|paused|missed).</dd>
+          <dt>States</dt><dd>Static per status; Focused/Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success Your Turn; Warning Get Ready/Paused; Error Missed; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; updates on queue events.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text + color; announced on change; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Queue update (status change) per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/error/information, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Use the fixed vocabulary everywhere.</dd>
+          <dt>Don'ts</dt><dd>Don't invent statuses; not color-only.</dd>
+          <dt>Developer Notes</dt><dd>Specialization of Status Badge; driven by queue state.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-appointment-status-ref">
+        <h3>Appointment Status (cross-reference)</h3>
+        <p><strong>Defined once</strong> under <a href="#c-appointment-status">Appointment Components &rarr; Appointment Status</a> to avoid duplication. It is a Status Badge specialization for appointment lifecycle states (Booked, Confirmed, Today, Completed, Cancelled). See that entry for the full 20-field specification.</p>
+      </div>
+
+      <div class="comp" id="c-doctor-status">
+        <h3>Doctor Status</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Doctor Status</dd>
+          <dt>Purpose</dt><dd>Convey a doctor's live availability as a status chip.</dd>
+          <dt>Description</dt><dd>Status Badge specialized with doctor availability vocabulary.</dd>
+          <dt>Usage Guidelines</dt><dd>Standalone status chip; the compact badge form is Doctor Availability Badge, the queue widget is Doctor Status Widget.</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact chip.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge with doctor states.</dd>
+          <dt>Variants</dt><dd>Active, Delayed, Paused, Unavailable.</dd>
+          <dt>Sizes</dt><dd>Single chip size.</dd>
+          <dt>Properties (Props)</dt><dd>status (active|delayed|paused|unavailable).</dd>
+          <dt>States</dt><dd>Static per status; Focused/Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success active; Warning delayed/paused; Error unavailable; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; updates on provider events.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text + color; announced on change; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Status change per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/information/error, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Keep non-clinical; pair color with text.</dd>
+          <dt>Don'ts</dt><dd>Don't add clinical meaning; not color-only.</dd>
+          <dt>Developer Notes</dt><dd>Specialization of Status Badge; peer of Doctor Availability Badge / Doctor Status Widget.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-success-badge">
+        <h3>Success Badge</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Success Badge</dd>
+          <dt>Purpose</dt><dd>Signal a positive/confirmed state.</dd>
+          <dt>Description</dt><dd>Success-tone Status Badge.</dd>
+          <dt>Usage Guidelines</dt><dd>Confirmed, checked-in, Your Turn contexts.</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact success chip.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge (tone=success).</dd>
+          <dt>Variants</dt><dd>Text, text + check.</dd>
+          <dt>Sizes</dt><dd>Single chip size.</dd>
+          <dt>Properties (Props)</dt><dd>label.</dd>
+          <dt>States</dt><dd>Static; Focused/Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success default tone; Warning n/a; Error n/a; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text + color; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Success per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success + soft, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Reserve for genuinely positive states.</dd>
+          <dt>Don'ts</dt><dd>Don't overuse; not color-only.</dd>
+          <dt>Developer Notes</dt><dd>Success tone of Status Badge.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-warning-badge">
+        <h3>Warning Badge</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Warning Badge</dd>
+          <dt>Purpose</dt><dd>Signal caution or a delayed state.</dd>
+          <dt>Description</dt><dd>Warning-tone Status Badge.</dd>
+          <dt>Usage Guidelines</dt><dd>Delayed, Get Ready, stale contexts.</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact warning chip.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge (tone=warning).</dd>
+          <dt>Variants</dt><dd>Text, text + icon.</dd>
+          <dt>Sizes</dt><dd>Single chip size.</dd>
+          <dt>Properties (Props)</dt><dd>label.</dd>
+          <dt>States</dt><dd>Static; Focused/Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success n/a; Warning default tone; Error n/a; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text + color; AA contrast.</dd>
+          <dt>Responsive Behaviour</dt><dd>Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.warning + soft, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Use for recoverable caution.</dd>
+          <dt>Don'ts</dt><dd>Don't use for hard errors; not color-only.</dd>
+          <dt>Developer Notes</dt><dd>Warning tone of Status Badge.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-error-badge">
+        <h3>Error Badge</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Error Badge</dd>
+          <dt>Purpose</dt><dd>Signal a failure or missed state.</dd>
+          <dt>Description</dt><dd>Error-tone Status Badge.</dd>
+          <dt>Usage Guidelines</dt><dd>Missed, cancelled, failed contexts.</dd>
+          <dt>Visual Hierarchy</dt><dd>Compact error chip.</dd>
+          <dt>Component Anatomy</dt><dd>Composes Status Badge (tone=error).</dd>
+          <dt>Variants</dt><dd>Text, text + icon.</dd>
+          <dt>Sizes</dt><dd>Single chip size.</dd>
+          <dt>Properties (Props)</dt><dd>label.</dd>
+          <dt>States</dt><dd>Static; Focused/Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success n/a; Warning n/a; Error default tone; Offline last-known; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; text + color; AA contrast; often paired with recovery elsewhere.</dd>
+          <dt>Responsive Behaviour</dt><dd>Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Error per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.error + soft, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Chip 13px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Pair with a recovery path nearby.</dd>
+          <dt>Don'ts</dt><dd>Don't dead-end; not color-only.</dd>
+          <dt>Developer Notes</dt><dd>Error tone of Status Badge.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-feedback">
+      <h2>Feedback Components</h2>
+      <p class="catnote">System feedback and non-happy states. None dead-end; each offers a way forward.</p>
+
+      <div class="comp" id="c-snackbar">
+        <h3>Snackbar</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Snackbar</dd>
+          <dt>Purpose</dt><dd>Brief low-priority confirmation with an optional single action.</dd>
+          <dt>Description</dt><dd>Dark transient bar near the bottom with a message and optional undo.</dd>
+          <dt>Usage Guidelines</dt><dd>Acknowledge an action (place held, saved); one at a time.</dd>
+          <dt>Visual Hierarchy</dt><dd>Message + optional single action; auto-dismisses.</dd>
+          <dt>Component Anatomy</dt><dd>Message text + optional action + auto-dismiss timer.</dd>
+          <dt>Variants</dt><dd>Message-only, message + action.</dd>
+          <dt>Sizes</dt><dd>Single line (wraps to two); above Bottom Navigation.</dd>
+          <dt>Properties (Props)</dt><dd>message, actionLabel (optional), onAction, duration.</dd>
+          <dt>States</dt><dd>Default entering; Focused (action); Pressed (action); Selected n/a; Disabled n/a; Loading n/a; Success confirmation; Warning n/a; Error n/a; Offline queued; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Auto-dismiss; optional action; new one replaces the prior.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; polite live-region; adequate display time if an action exists; action labeled.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width minus margins; safe-area; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (slide) per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text (dark surface), accent action text, radius.md, elevation.3.</dd>
+          <dt>Typography Rules</dt><dd>Message 14px/700; action 14px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3 x space-4; gap space-3.</dd>
+          <dt>Do's</dt><dd>Keep it brief; at most one action.</dd>
+          <dt>Don'ts</dt><dd>Don't use for errors needing attention; don't stack.</dd>
+          <dt>Developer Notes</dt><dd>Single-instance queue; ensure action reachable within duration.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-toast">
+        <h3>Toast</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Toast</dd>
+          <dt>Purpose</dt><dd>Transient, non-blocking status feedback with no action.</dd>
+          <dt>Description</dt><dd>Brief message (info/success/warning) that auto-dismisses.</dd>
+          <dt>Usage Guidelines</dt><dd>Acknowledgements only (arrival confirmed, back online).</dd>
+          <dt>Visual Hierarchy</dt><dd>Icon + short message.</dd>
+          <dt>Component Anatomy</dt><dd>Optional icon + message; no controls.</dd>
+          <dt>Variants</dt><dd>Info, success, warning.</dd>
+          <dt>Sizes</dt><dd>Compact; top or bottom anchored.</dd>
+          <dt>Properties (Props)</dt><dd>message, tone, duration.</dd>
+          <dt>States</dt><dd>Default entering; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading n/a; Success tone; Warning tone; Error use banner/dialog instead; Offline "back online" transient; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Auto-dismiss; non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; polite live-region; not sole channel for critical info; color + icon + text.</dd>
+          <dt>Responsive Behaviour</dt><dd>Compact; non-overlapping with app bar; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (fade) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.success/warning/accent + soft, radius.md, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Message 14px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3.</dd>
+          <dt>Do's</dt><dd>Use for acknowledgements; keep short.</dd>
+          <dt>Don'ts</dt><dd>Don't use for decisions/recovery; distinct from a push Notification.</dd>
+          <dt>Developer Notes</dt><dd>Non-blocking; anything actionable uses Snackbar/banner/dialog.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-alert-dialog">
+        <h3>Alert Dialog</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Alert Dialog</dd>
+          <dt>Purpose</dt><dd>Interrupt to convey important information requiring acknowledgement.</dd>
+          <dt>Description</dt><dd>Centered modal with title, body, and an acknowledge action.</dd>
+          <dt>Usage Guidelines</dt><dd>Important, non-destructive info the user must see.</dd>
+          <dt>Visual Hierarchy</dt><dd>Title &gt; body &gt; action.</dd>
+          <dt>Component Anatomy</dt><dd>Scrim + title + body + single primary action.</dd>
+          <dt>Variants</dt><dd>Info, warning.</dd>
+          <dt>Sizes</dt><dd>Centered, max ~320px.</dd>
+          <dt>Properties (Props)</dt><dd>title, body, actionLabel, onAcknowledge.</dd>
+          <dt>States</dt><dd>Default open; Focused (action); Pressed (action); Selected n/a; Disabled n/a; Loading n/a; Success n/a; Warning tone; Error n/a; Offline still shows (local); Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Acknowledge closes; scrim/back optional per severity.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=alertdialog; focus trapped; labelled by title; focus returns on close.</dd>
+          <dt>Responsive Behaviour</dt><dd>Centered; adapts to small screens; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (scale-fade) per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, scrim, radius.lg, elevation.3.</dd>
+          <dt>Typography Rules</dt><dd>Title 18px/800; body 15px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; gaps space-3.</dd>
+          <dt>Do's</dt><dd>Reserve for important info; one action.</dd>
+          <dt>Don'ts</dt><dd>Don't use for routine feedback (use Toast/Snackbar).</dd>
+          <dt>Developer Notes</dt><dd>Focus trap + restore; distinct from Confirmation Dialog (two actions).</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-confirmation-dialog">
+        <h3>Confirmation Dialog</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Confirmation Dialog</dd>
+          <dt>Purpose</dt><dd>Confirm a consequential or destructive decision.</dd>
+          <dt>Description</dt><dd>Modal with title, body, and confirm + cancel actions.</dd>
+          <dt>Usage Guidelines</dt><dd>Leaving the queue, cancelling, closing a session with waiting patients, deleting data.</dd>
+          <dt>Visual Hierarchy</dt><dd>Title &gt; body &gt; two actions (primary + secondary).</dd>
+          <dt>Component Anatomy</dt><dd>Scrim + title + body + confirm + cancel.</dd>
+          <dt>Variants</dt><dd>Confirmation, destructive confirmation.</dd>
+          <dt>Sizes</dt><dd>Centered, max ~320px.</dd>
+          <dt>Properties (Props)</dt><dd>title, body, confirmLabel, cancelLabel, destructive (bool), onConfirm, onCancel.</dd>
+          <dt>States</dt><dd>Default open; Focused (actions); Pressed (actions); Selected n/a; Disabled confirm until valid; Loading confirm spinner; Success closes; Warning n/a; Error action-failed message; Offline confirm deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Confirm performs action; cancel/scrim dismisses; focus returns to trigger.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; role=alertdialog; focus trapped + labelled; destructive action clearly named.</dd>
+          <dt>Responsive Behaviour</dt><dd>Centered; adapts; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (scale-fade), Loading per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.surface, color.error (destructive), scrim, radius.lg, elevation.3.</dd>
+          <dt>Typography Rules</dt><dd>Title 18px/800; body 15px; actions 15px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-4; action gap space-3.</dd>
+          <dt>Do's</dt><dd>State consequences plainly; two actions max.</dd>
+          <dt>Don'ts</dt><dd>Don't use for routine info; don't default-focus destructive.</dd>
+          <dt>Developer Notes</dt><dd>Destructive uses error tokens; focus trap + restore.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-loading-indicator">
+        <h3>Loading Indicator</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Loading Indicator</dd>
+          <dt>Purpose</dt><dd>Indicate an indeterminate, short wait.</dd>
+          <dt>Description</dt><dd>Circular indeterminate spinner with optional label.</dd>
+          <dt>Usage Guidelines</dt><dd>Brief bounded actions; prefer Skeleton Loader for full content loads.</dd>
+          <dt>Visual Hierarchy</dt><dd>Small centered indicator + optional caption.</dd>
+          <dt>Component Anatomy</dt><dd>Spinner (+ optional label).</dd>
+          <dt>Variants</dt><dd>Inline (in button/row), block (centered).</dd>
+          <dt>Sizes</dt><dd>SM ~20 (inline), MD ~28 (block).</dd>
+          <dt>Properties (Props)</dt><dd>size, label (optional).</dd>
+          <dt>States</dt><dd>Default active; others resolve to content/success/error; Offline paired with offline cue; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; blocks the associated action until resolved.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; exposed as busy/loading and announced; paired with text, not spin alone.</dd>
+          <dt>Responsive Behaviour</dt><dd>Fixed sizes; caption Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Loading (rotate) per Catalog; reduce-motion &rarr; static "Loading" text.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary, color.accent-soft (track), motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Gap space-2 to label.</dd>
+          <dt>Do's</dt><dd>Use for brief waits; add a text cue.</dd>
+          <dt>Don'ts</dt><dd>Don't use for long content loads (use Skeleton); no spin-only for AT.</dd>
+          <dt>Developer Notes</dt><dd>Honors reduce-motion; announce busy state.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-skeleton-loader">
+        <h3>Skeleton Loader</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Skeleton Loader</dd>
+          <dt>Purpose</dt><dd>Placeholder layout during content load.</dd>
+          <dt>Description</dt><dd>Neutral shapes mirroring the target layout; the screen never collapses.</dd>
+          <dt>Usage Guidelines</dt><dd>Default for first content load (queue, lists, cards).</dd>
+          <dt>Visual Hierarchy</dt><dd>Mirrors the real layout's shape.</dd>
+          <dt>Component Anatomy</dt><dd>Skeleton blocks matching token/rows/action.</dd>
+          <dt>Variants</dt><dd>Live-status, list, card skeletons.</dd>
+          <dt>Sizes</dt><dd>Matches the target it stands in for.</dd>
+          <dt>Properties (Props)</dt><dd>layout (variant), lines (optional).</dd>
+          <dt>States</dt><dd>Default loading; replaced by content/empty/error; Offline may persist with cue; Empty transitions to Empty State. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; replaced on load.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; marked as busy/loading region; not announced element-by-element.</dd>
+          <dt>Responsive Behaviour</dt><dd>Matches layout; reflows; preserves final structure.</dd>
+          <dt>Animation Behaviour</dt><dd>Loading (shimmer, only ambient loop) per Catalog; reduce-motion &rarr; static blocks.</dd>
+          <dt>Design Tokens Used</dt><dd>color.border / accent-soft (shimmer), radius.sm.</dd>
+          <dt>Typography Rules</dt><dd>N/A (no text).</dd>
+          <dt>Spacing Rules</dt><dd>Matches target spacing (space-2/space-3).</dd>
+          <dt>Do's</dt><dd>Preserve final layout; prefer over spinners for content.</dd>
+          <dt>Don'ts</dt><dd>Don't shift layout on load; don't shimmer under reduce-motion.</dd>
+          <dt>Developer Notes</dt><dd>Mirror the real component's structure to avoid layout shift.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-empty-state">
+        <h3>Empty State</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Empty State</dd>
+          <dt>Purpose</dt><dd>Communicate that there is no content, with a next step.</dd>
+          <dt>Description</dt><dd>Illustration/message + guidance toward a useful action.</dd>
+          <dt>Usage Guidelines</dt><dd>No active queue, no appointments, no alerts, no results.</dd>
+          <dt>Visual Hierarchy</dt><dd>Message &gt; supporting line &gt; action.</dd>
+          <dt>Component Anatomy</dt><dd>Optional illustration + headline + subtext + primary action.</dd>
+          <dt>Variants</dt><dd>No queue, no appointments, no alerts, no results.</dd>
+          <dt>Sizes</dt><dd>Fills content area.</dd>
+          <dt>Properties (Props)</dt><dd>title, subtitle, actionLabel (optional), onAction.</dd>
+          <dt>States</dt><dd>Default empty; Focused (action); Pressed (action); Selected n/a; Disabled n/a; Loading precedes (skeleton); Success n/a; Warning n/a; Error use Error State; Offline cached/empty; Empty this state. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Optional action nudges the next useful step.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; message readable; action labeled; illustration decorative.</dd>
+          <dt>Responsive Behaviour</dt><dd>Centered; reflows; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance (fade) per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.muted, color.primary (action), radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Title 16px/800; subtitle 14px.</dd>
+          <dt>Spacing Rules</dt><dd>Gaps space-3; padding space-4.</dd>
+          <dt>Do's</dt><dd>Make it a gentle onboarding nudge; neutral tone.</dd>
+          <dt>Don'ts</dt><dd>Don't treat empty as an error; don't leave without a next step.</dd>
+          <dt>Developer Notes</dt><dd>Reusable across lists/screens; illustration is decorative asset from app.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-error-state">
+        <h3>Error State</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Error State</dd>
+          <dt>Purpose</dt><dd>Communicate a load/action failure with recovery.</dd>
+          <dt>Description</dt><dd>Plain message + retry; never a raw error code.</dd>
+          <dt>Usage Guidelines</dt><dd>Failed loads (queue, lists, content).</dd>
+          <dt>Visual Hierarchy</dt><dd>Message &gt; retry; last-known data kept where possible.</dd>
+          <dt>Component Anatomy</dt><dd>Message + Retry Widget (+ last-known content).</dd>
+          <dt>Variants</dt><dd>Inline, full-screen.</dd>
+          <dt>Sizes</dt><dd>Fills content area or inline block.</dd>
+          <dt>Properties (Props)</dt><dd>message, onRetry, lastKnown (optional).</dd>
+          <dt>States</dt><dd>Default error; Focused (retry); Pressed (retry); Selected n/a; Disabled n/a; Loading retry spinner; Success resolves to content; Warning n/a; Error this state; Offline shows Offline State instead; Empty use Empty State. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Retry re-attempts; preserves the user's place.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; error announced; retry labeled; human-readable message.</dd>
+          <dt>Responsive Behaviour</dt><dd>Centered/inline; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Error (gentle), Entrance per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.error, color.muted, radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Message 15px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Gaps space-3; padding space-4.</dd>
+          <dt>Do's</dt><dd>Offer retry; keep last-known visible.</dd>
+          <dt>Don'ts</dt><dd>Don't show raw codes; don't dead-end.</dd>
+          <dt>Developer Notes</dt><dd>Composes Retry Widget; distinguish from Offline State.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-offline-state">
+        <h3>Offline State</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Offline State</dd>
+          <dt>Purpose</dt><dd>Communicate loss of connectivity while keeping last-known data.</dd>
+          <dt>Description</dt><dd>Non-alarming offline notice; content marked not-live.</dd>
+          <dt>Usage Guidelines</dt><dd>When the device is offline; the live screen stays authoritative on reconnect.</dd>
+          <dt>Visual Hierarchy</dt><dd>Offline cue + last-known data + deferred-action note.</dd>
+          <dt>Component Anatomy</dt><dd>Offline banner/cue + last-known content (+ deferred-action hint).</dd>
+          <dt>Variants</dt><dd>Banner, full-screen (no cache).</dd>
+          <dt>Sizes</dt><dd>Banner or content area.</dd>
+          <dt>Properties (Props)</dt><dd>lastUpdated, lastKnown (optional).</dd>
+          <dt>States</dt><dd>Default offline; Focused n/a; Pressed (retry optional); Selected n/a; Disabled actions; Loading reconnecting; Success back-online transition; Warning stale; Error server-unavailable; Offline this state; Empty "no cached data". Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Read-only; auto-resumes and resyncs on network-up.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; offline announced politely; not color-only; freshness as text.</dd>
+          <dt>Responsive Behaviour</dt><dd>Banner or centered; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (banner), Loading (reconnect) per Catalog; reduce-motion fade.</dd>
+          <dt>Design Tokens Used</dt><dd>color.warning/information, color.muted, radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Message 14px/700; freshness caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-3.</dd>
+          <dt>Do's</dt><dd>Keep calm; show last-known + freshness; defer actions clearly.</dd>
+          <dt>Don'ts</dt><dd>Don't blank the screen; don't lose the user's place.</dd>
+          <dt>Developer Notes</dt><dd>Ties to connection state model; distinct from Error State (server reachable but failed).</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-retry-widget">
+        <h3>Retry Widget</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Retry Widget</dd>
+          <dt>Purpose</dt><dd>Offer a clear retry affordance after a failure.</dd>
+          <dt>Description</dt><dd>Message + retry button, reused inside Error/Offline states.</dd>
+          <dt>Usage Guidelines</dt><dd>Any recoverable failure needing a manual retry.</dd>
+          <dt>Visual Hierarchy</dt><dd>Short reason + prominent retry action.</dd>
+          <dt>Component Anatomy</dt><dd>Optional message + Button (retry).</dd>
+          <dt>Variants</dt><dd>Inline, block.</dd>
+          <dt>Sizes</dt><dd>Compact; button &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>message (optional), onRetry, loading (bool).</dd>
+          <dt>States</dt><dd>Default; Focused (button); Pressed (button); Selected n/a; Disabled during retry; Loading spinner in button; Success resolves; Warning n/a; Error persists with message; Offline retry deferred; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Retry re-attempts the failed operation; disabled while in flight.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; retry labeled; loading announced; 44pt.</dd>
+          <dt>Responsive Behaviour</dt><dd>Inline/block; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Press, Loading per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (button), color.muted (message), radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Message 14px; button 15px/800.</dd>
+          <dt>Spacing Rules</dt><dd>Gap space-2; padding space-3.</dd>
+          <dt>Do's</dt><dd>Make retry obvious; prevent double-fire.</dd>
+          <dt>Don'ts</dt><dd>Don't hide the reason; don't allow repeat taps while loading.</dd>
+          <dt>Developer Notes</dt><dd>Composes Button; reused by Error State and Offline State.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="cat-utility">
+      <h2>Utility Components</h2>
+      <p class="catnote">Primitive building blocks. Timeline and Progress Indicator are the bases for their queue specializations.</p>
+
+      <div class="comp" id="c-divider">
+        <h3>Divider</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Divider</dd>
+          <dt>Purpose</dt><dd>Separate content groups visually.</dd>
+          <dt>Description</dt><dd>Thin line or spacing between sections/rows.</dd>
+          <dt>Usage Guidelines</dt><dd>Between list rows or content groups; use sparingly.</dd>
+          <dt>Visual Hierarchy</dt><dd>Quiet separator; recedes.</dd>
+          <dt>Component Anatomy</dt><dd>1px line (+ optional inset/label).</dd>
+          <dt>Variants</dt><dd>Full-bleed, inset, labeled.</dd>
+          <dt>Sizes</dt><dd>1px thickness; full or inset width.</dd>
+          <dt>Properties (Props)</dt><dd>inset (bool), label (optional).</dd>
+          <dt>States</dt><dd>Default only; Focused/Pressed/Selected/Disabled/Loading/Success/Warning/Error not applicable (non-interactive, decorative); Offline unaffected; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; decorative/separator role; not focusable; not a meaning-bearing element.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width or inset; unaffected by Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>None (Entrance only if part of a list) per Catalog.</dd>
+          <dt>Design Tokens Used</dt><dd>color.border; space tokens for insets.</dd>
+          <dt>Typography Rules</dt><dd>Optional label caption 13px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Margin space-2 to space-3 around.</dd>
+          <dt>Do's</dt><dd>Use to group; keep subtle.</dd>
+          <dt>Don'ts</dt><dd>Don't overuse; don't convey meaning with it.</dd>
+          <dt>Developer Notes</dt><dd>Mark as separator/decorative for AT.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-tag">
+        <h3>Tag</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Tag</dd>
+          <dt>Purpose</dt><dd>Label or categorize content compactly.</dd>
+          <dt>Description</dt><dd>Small pill for a keyword/category (base for Department Tag).</dd>
+          <dt>Usage Guidelines</dt><dd>Specialty labels, filters; not for status (use Status Badge).</dd>
+          <dt>Visual Hierarchy</dt><dd>Quiet supporting label.</dd>
+          <dt>Component Anatomy</dt><dd>Container + text (+ optional remove for filter).</dd>
+          <dt>Variants</dt><dd>Static, removable, selectable (filter).</dd>
+          <dt>Sizes</dt><dd>Single tag size.</dd>
+          <dt>Properties (Props)</dt><dd>label, removable (bool), selected (bool), onRemove/onSelect.</dd>
+          <dt>States</dt><dd>Default; Focused (if interactive); Pressed (if interactive); Selected (filter); Disabled tokens; Loading n/a; Success n/a; Warning n/a; Error n/a; Offline cached; Empty hidden. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Static by default; filter variant toggles; removable clears.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; readable label; interactive variants expose role + state; 44pt if interactive.</dd>
+          <dt>Responsive Behaviour</dt><dd>Wraps; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, Selection (filter) per Catalog; reduce-motion static.</dd>
+          <dt>Design Tokens Used</dt><dd>color.accent-soft, color.secondary, radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Tag 13px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-1 x space-2.</dd>
+          <dt>Do's</dt><dd>Use for categories/keywords/filters.</dd>
+          <dt>Don'ts</dt><dd>Don't use for status meaning (use Status Badge).</dd>
+          <dt>Developer Notes</dt><dd>Base for Department Tag; interactive variants add roles.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-tooltip">
+        <h3>Tooltip</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Tooltip</dd>
+          <dt>Purpose</dt><dd>Reveal a short hint for an element on demand.</dd>
+          <dt>Description</dt><dd>Small transient popover clarifying an icon or control.</dd>
+          <dt>Usage Guidelines</dt><dd>Clarify Icon Buttons or terse labels; never hide essential info behind it.</dd>
+          <dt>Visual Hierarchy</dt><dd>Small popover anchored to its host.</dd>
+          <dt>Component Anatomy</dt><dd>Anchor + bubble + short text.</dd>
+          <dt>Variants</dt><dd>On long-press (mobile), on focus.</dd>
+          <dt>Sizes</dt><dd>Compact; wraps short text.</dd>
+          <dt>Properties (Props)</dt><dd>text, anchorRef, placement.</dd>
+          <dt>States</dt><dd>Default hidden; Focused shows (on focus); Pressed/long-press shows; Selected n/a; Disabled n/a; Loading n/a; Success n/a; Warning n/a; Error n/a; Offline unaffected; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Long-press or focus reveals; dismiss on release/blur/outside tap.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; content also available via accessible name; not the sole source of essential info; announced on focus.</dd>
+          <dt>Responsive Behaviour</dt><dd>Repositions to stay on-screen; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance/Exit (fade) per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.text (bubble), radius.md, elevation.2.</dd>
+          <dt>Typography Rules</dt><dd>Text 13px/600.</dd>
+          <dt>Spacing Rules</dt><dd>Padding space-2.</dd>
+          <dt>Do's</dt><dd>Keep text short; provide the same info accessibly.</dd>
+          <dt>Don'ts</dt><dd>Don't hide essential info; don't require hover (touch-first).</dd>
+          <dt>Developer Notes</dt><dd>Mobile-first: use long-press/focus, not hover; duplicate as accessibilityHint.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-calendar">
+        <h3>Calendar</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Calendar</dd>
+          <dt>Purpose</dt><dd>Display a month grid for date selection.</dd>
+          <dt>Description</dt><dd>Month view with selectable days; base for Date Picker.</dd>
+          <dt>Usage Guidelines</dt><dd>Booking date selection; restrict to available days.</dd>
+          <dt>Visual Hierarchy</dt><dd>Month header &gt; weekday row &gt; day grid; today and selected emphasized.</dd>
+          <dt>Component Anatomy</dt><dd>Header (month + nav) + weekday labels + day cells.</dd>
+          <dt>Variants</dt><dd>Single-select, bounded (min/max), with disabled days.</dd>
+          <dt>Sizes</dt><dd>Fits sheet/dialog; day cells &gt;= 44pt.</dd>
+          <dt>Properties (Props)</dt><dd>value, onSelect, minDate, maxDate, disabledDates, onMonthChange.</dd>
+          <dt>States</dt><dd>Default; Focused day ring; Pressed 120ms; Selected day; Disabled days; Loading availability; Success n/a; Warning n/a; Error load-failure; Offline cached availability; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Navigate months; pick a day; disabled days not tappable.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; grid semantics; day labels full date; disabled announced; 44pt cells; RTL week order.</dd>
+          <dt>Responsive Behaviour</dt><dd>Grid scales; Dynamic Type; locale week start.</dd>
+          <dt>Animation Behaviour</dt><dd>Month change (slide), Selection per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (selected), color.disabled, color.accent (today), radius.md.</dd>
+          <dt>Typography Rules</dt><dd>Day 15px/400; today 15px/800; weekday 12px/700.</dd>
+          <dt>Spacing Rules</dt><dd>Cell gap space-1; header padding space-3.</dd>
+          <dt>Do's</dt><dd>Mark today; show only bookable days; use server availability.</dd>
+          <dt>Don'ts</dt><dd>Don't allow invalid dates; don't trust device time for validity.</dd>
+          <dt>Developer Notes</dt><dd>Base for Date Picker; timezone/DST and availability from server.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-timeline">
+        <h3>Timeline</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Timeline</dd>
+          <dt>Purpose</dt><dd>Show an ordered sequence of milestones over time.</dd>
+          <dt>Description</dt><dd>Base ordered-progress component; parent of Queue Timeline.</dd>
+          <dt>Usage Guidelines</dt><dd>Status progressions and event histories.</dd>
+          <dt>Visual Hierarchy</dt><dd>Current node emphasized; past muted, future faint.</dd>
+          <dt>Component Anatomy</dt><dd>Nodes + connectors + labels/timestamps + current marker.</dd>
+          <dt>Variants</dt><dd>Vertical, horizontal.</dd>
+          <dt>Sizes</dt><dd>Full-width or compact.</dd>
+          <dt>Properties (Props)</dt><dd>items, currentIndex, orientation.</dd>
+          <dt>States</dt><dd>Default; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading skeleton; Success current-complete; Warning paused node; Error load-failure; Offline last-known; Empty single node. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; marker advances on updates.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; ordered-list semantics; each node labeled with state + time; RTL order.</dd>
+          <dt>Responsive Behaviour</dt><dd>Vertical on narrow; Dynamic Type.</dd>
+          <dt>Animation Behaviour</dt><dd>Entrance, marker advance per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (current), color.muted, color.border (connector), radius.full.</dd>
+          <dt>Typography Rules</dt><dd>Node 14px/700; time caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Node gap space-3.</dd>
+          <dt>Do's</dt><dd>Emphasize the current step; keep labels short.</dd>
+          <dt>Don'ts</dt><dd>Don't overload with detail; don't fabricate future times.</dd>
+          <dt>Developer Notes</dt><dd>Base for Queue Timeline; data supplied by host.</dd>
+        </dl>
+      </div>
+
+      <div class="comp" id="c-progress-indicator">
+        <h3>Progress Indicator</h3>
+        <dl class="spec-grid">
+          <dt>Component Name</dt><dd>Progress Indicator</dd>
+          <dt>Purpose</dt><dd>Show determinate or stepped progress.</dd>
+          <dt>Description</dt><dd>Base progress component; parent of Queue Progress.</dd>
+          <dt>Usage Guidelines</dt><dd>Multi-step flows and known-total progress; use a Loading Indicator when the total is unknown.</dd>
+          <dt>Visual Hierarchy</dt><dd>Track + fill or step dots.</dd>
+          <dt>Component Anatomy</dt><dd>Linear track + fill, or a row of step dots + current marker.</dd>
+          <dt>Variants</dt><dd>Linear, stepped, indeterminate.</dd>
+          <dt>Sizes</dt><dd>Full-width bar; compact dots.</dd>
+          <dt>Properties (Props)</dt><dd>value, max, steps (optional), indeterminate (bool).</dd>
+          <dt>States</dt><dd>Default determinate; Focused n/a; Pressed n/a; Selected n/a; Disabled n/a; Loading indeterminate; Success complete; Warning stalled; Error n/a; Offline last-known; Empty n/a. Per Global State Model.</dd>
+          <dt>Interaction Behaviour</dt><dd>Non-interactive; advances with progress.</dd>
+          <dt>Accessibility Rules</dt><dd>Global Standard; progressbar role with value/min/max or "step n of m"; not color-only.</dd>
+          <dt>Responsive Behaviour</dt><dd>Full-width; Dynamic Type on captions.</dd>
+          <dt>Animation Behaviour</dt><dd>Fill advance, Success per Catalog; reduce-motion instant.</dd>
+          <dt>Design Tokens Used</dt><dd>color.primary (fill), color.border (track), radius.full, motion.standard.</dd>
+          <dt>Typography Rules</dt><dd>Optional caption 13px.</dd>
+          <dt>Spacing Rules</dt><dd>Margin space-2 to space-3.</dd>
+          <dt>Do's</dt><dd>Use determinate when the total is known; expose value to AT.</dd>
+          <dt>Don'ts</dt><dd>Don't imply false precision; don't use for unknown-length waits.</dd>
+          <dt>Developer Notes</dt><dd>Base for Queue Progress; provide accessible value.</dd>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    MyTurn Phase 5 Component Library &middot; 70 components x 20 fields &middot; Built on Phase 3 &amp; 4 &middot; Scope: live queue companion
+  </footer>
+</body>
+</html>

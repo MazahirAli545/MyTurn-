@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Management Architecture Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --text: #142033;
+      --muted: #5b6678;
+      --line: #d9e0ea;
+      --primary: #1463ff;
+      --good: #0f8a5f;
+      --warn: #b06400;
+      --bad: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+    header, section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; margin-top: 4px; }
+    h3 { font-size: 17px; margin-top: 18px; }
+    p { margin: 8px 0 12px; }
+    ul, ol { margin-top: 8px; padding-left: 22px; }
+    li { margin: 6px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef3fb; }
+    code {
+      background: #eef3fb;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.95em;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcff;
+    }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      margin-right: 6px;
+    }
+    .good { background: var(--good); }
+    .warn { background: var(--warn); }
+    .bad { background: var(--bad); }
+    .muted { color: var(--muted); }
+    .decision {
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Hospital Management Architecture Plan</h1>
+      <p class="muted">Decision document for adding public hospital discovery, hospital profile pages, hospital manager portals, and role-based access control.</p>
+      <div class="summary">
+        <div class="box"><span class="tag good">Recommended</span><strong>Use one identity system with roles.</strong><br>Do not create a completely separate auth stack for hospitals.</div>
+        <div class="box"><span class="tag good">Recommended</span><strong>Introduce RBAC now.</strong><br>Admin and hospital manager permissions should be enforced by backend policies.</div>
+        <div class="box"><span class="tag warn">Important</span><strong>Admin-created passwords are risky.</strong><br>Prefer admin invite plus forced first password setup.</div>
+        <div class="box"><span class="tag bad">Avoid</span><strong>Frontend-only authorization.</strong><br>Every hospital-scoped API must verify ownership server-side.</div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Architecture Analysis</h2>
+      <p>The proposed direction is scalable if hospitals become first-class tenants in the system. The core model should be: one platform, many hospitals, many users, and scoped permissions. Public users browse hospitals and doctors. Admin users manage the full platform. Hospital managers manage only the hospital accounts they are assigned to.</p>
+      <div class="decision">
+        <strong>Best approach:</strong> keep one backend and one authentication service, but support multiple login methods and roles. Patients may continue OTP login. Admins and hospital managers should use email/password, with optional MFA later.
+      </div>
+      <p>This avoids duplicating auth logic while still giving hospitals a professional portal login experience.</p>
+    </section>
+
+    <section>
+      <h2>2. Gaps in the Proposal</h2>
+      <ul>
+        <li><strong>Credential lifecycle:</strong> who creates passwords, how first login works, how reset works, and how compromised credentials are revoked.</li>
+        <li><strong>Hospital ownership:</strong> a user may manage one hospital now, but the schema should allow multiple hospital assignments later.</li>
+        <li><strong>Approval and visibility:</strong> a hospital may exist in admin but should not always be publicly visible. Add status fields.</li>
+        <li><strong>Data ownership:</strong> doctors, services, departments, slots, bookings, and profile media must all belong to a hospital.</li>
+        <li><strong>Auditability:</strong> admin and hospital manager changes should be logged.</li>
+        <li><strong>Slot conflicts:</strong> appointment availability must prevent double booking and handle cancellations.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Authentication Recommendation</h2>
+      <table>
+        <thead>
+          <tr><th>User type</th><th>Login method</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Patient</td><td>Phone OTP</td><td>Low friction for mobile users.</td></tr>
+          <tr><td>Admin</td><td>Email/password, MFA preferred</td><td>High privilege account needs stronger security.</td></tr>
+          <tr><td>Hospital Manager</td><td>Email/password, optional MFA</td><td>Operational dashboard users need stable accounts, not OTP-only access.</td></tr>
+        </tbody>
+      </table>
+      <h3>Password creation</h3>
+      <p>Do not store or display admin-assigned plain passwords. The safer flow is:</p>
+      <ol>
+        <li>Admin creates hospital.</li>
+        <li>Admin creates or invites hospital manager by email.</li>
+        <li>System sends a one-time setup link.</li>
+        <li>Hospital manager creates their own password.</li>
+        <li>Setup token expires after a short time and can only be used once.</li>
+      </ol>
+      <p>If admin-assigned passwords are required for launch, force password change on first login.</p>
+
+      <h3>Admin-created hospital credentials</h3>
+      <p>The admin can create initial login credentials for a hospital manager, but the manager must not continue using the initial password permanently. On first successful login, the portal should force a password-change screen before showing the dashboard.</p>
+      <ol>
+        <li>Admin creates the hospital record.</li>
+        <li>Admin adds a hospital manager email or username.</li>
+        <li>System creates a temporary password or one-time setup link.</li>
+        <li>Hospital manager logs in for the first time.</li>
+        <li>System forces password change.</li>
+        <li>After password change, manager can access only their hospital portal.</li>
+      </ol>
+      <p><strong>Recommended launch version:</strong> use a one-time setup link. <strong>Fallback version:</strong> temporary password plus forced first password change.</p>
+    </section>
+
+    <section>
+      <h2>4. RBAC Model</h2>
+      <p>Yes, introduce proper RBAC. Keep it simple but enforce it everywhere.</p>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Scope</th><th>Permissions</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>admin</code></td>
+            <td>Platform-wide</td>
+            <td>Create/edit/deactivate hospitals, manage hospital users, view all hospitals and bookings, assign roles.</td>
+          </tr>
+          <tr>
+            <td><code>hospital_manager</code></td>
+            <td>Assigned hospital only</td>
+            <td>Edit own hospital profile, manage doctors, departments, services, slots, bookings, and queue settings.</td>
+          </tr>
+          <tr>
+            <td><code>patient</code></td>
+            <td>Own account</td>
+            <td>Browse public hospitals, book appointments, view own queue and notifications.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Backend policy rule: every hospital manager request must include the hospital id from the route and verify that the authenticated user has an active assignment for that hospital.</p>
+    </section>
+
+    <section>
+      <h2>5. Suggested Database Changes</h2>
+      <table>
+        <thead>
+          <tr><th>Table</th><th>Purpose</th><th>Important fields</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>users</code></td>
+            <td>All authenticated identities.</td>
+            <td><code>id</code>, <code>email</code>, <code>phone</code>, <code>password_hash</code>, <code>role</code>, <code>status</code>, <code>must_change_password</code>, <code>created_at</code>.</td>
+          </tr>
+          <tr>
+            <td><code>hospitals</code></td>
+            <td>Hospital master record.</td>
+            <td><code>id</code>, <code>name</code>, <code>slug</code>, <code>status</code>, <code>description</code>, <code>address</code>, <code>phone</code>, <code>email</code>, <code>website</code>, <code>hours_json</code>, <code>is_public</code>.</td>
+          </tr>
+          <tr>
+            <td><code>hospital_users</code></td>
+            <td>Maps managers to hospitals.</td>
+            <td><code>hospital_id</code>, <code>user_id</code>, <code>role</code>, <code>status</code>, unique <code>(hospital_id, user_id)</code>.</td>
+          </tr>
+          <tr>
+            <td><code>departments</code></td>
+            <td>Hospital departments.</td>
+            <td><code>id</code>, <code>hospital_id</code>, <code>name</code>, <code>description</code>, <code>status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>services</code></td>
+            <td>Hospital services offered.</td>
+            <td><code>id</code>, <code>hospital_id</code>, <code>department_id</code>, <code>name</code>, <code>description</code>, <code>price_range</code>, <code>status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>doctors</code></td>
+            <td>Doctor profiles.</td>
+            <td><code>id</code>, <code>hospital_id</code>, <code>department_id</code>, <code>display_name</code>, <code>specialty</code>, <code>bio</code>, <code>availability_status</code>, <code>status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>appointment_slots</code></td>
+            <td>Bookable capacity.</td>
+            <td><code>id</code>, <code>hospital_id</code>, <code>doctor_id</code>, <code>starts_at</code>, <code>ends_at</code>, <code>capacity</code>, <code>booked_count</code>, <code>status</code>.</td>
+          </tr>
+          <tr>
+            <td><code>appointments</code></td>
+            <td>Patient bookings.</td>
+            <td><code>id</code>, <code>hospital_id</code>, <code>doctor_id</code>, <code>patient_id</code>, <code>slot_id</code>, <code>status</code>, <code>scheduled_at</code>.</td>
+          </tr>
+          <tr>
+            <td><code>audit_logs</code></td>
+            <td>Track admin and hospital changes.</td>
+            <td><code>actor_user_id</code>, <code>action</code>, <code>entity_type</code>, <code>entity_id</code>, <code>metadata_json</code>, <code>created_at</code>.</td>
+          </tr>
+          <tr>
+            <td><code>password_reset_tokens</code></td>
+            <td>Invite and reset flow.</td>
+            <td><code>user_id</code>, <code>token_hash</code>, <code>purpose</code>, <code>expires_at</code>, <code>used_at</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Required Backend APIs</h2>
+      <h3>Public patient APIs</h3>
+      <ul>
+        <li><code>GET /hospitals</code> - list public active hospitals with search/filter.</li>
+        <li><code>GET /hospitals/:id</code> or <code>GET /hospitals/slug/:slug</code> - hospital profile.</li>
+        <li><code>GET /hospitals/:id/departments</code></li>
+        <li><code>GET /hospitals/:id/services</code></li>
+        <li><code>GET /hospitals/:id/doctors</code></li>
+        <li><code>GET /hospitals/:id/availability</code> - available doctors/slots summary.</li>
+      </ul>
+
+      <h3>Admin APIs</h3>
+      <ul>
+        <li><code>POST /admin/hospitals</code></li>
+        <li><code>PATCH /admin/hospitals/:id</code></li>
+        <li><code>POST /admin/hospitals/:id/deactivate</code></li>
+        <li><code>POST /admin/hospitals/:id/managers</code> - invite/create manager.</li>
+        <li><code>PATCH /admin/hospital-managers/:userId</code> - deactivate, reset invite, update role.</li>
+      </ul>
+
+      <h3>Hospital manager APIs</h3>
+      <ul>
+        <li><code>GET /portal/me</code> - current user and assigned hospitals.</li>
+        <li><code>GET /portal/hospitals/:hospitalId/dashboard</code></li>
+        <li><code>PATCH /portal/hospitals/:hospitalId/profile</code></li>
+        <li><code>POST /portal/hospitals/:hospitalId/departments</code></li>
+        <li><code>POST /portal/hospitals/:hospitalId/services</code></li>
+        <li><code>POST /portal/hospitals/:hospitalId/doctors</code></li>
+        <li><code>POST /portal/hospitals/:hospitalId/slots</code></li>
+        <li><code>GET /portal/hospitals/:hospitalId/bookings</code></li>
+      </ul>
+
+      <h3>Auth APIs</h3>
+      <ul>
+        <li><code>POST /auth/otp/request</code> and <code>POST /auth/otp/verify</code> for patients.</li>
+        <li><code>POST /auth/password/login</code> for admin and hospital managers.</li>
+        <li><code>POST /auth/password/setup</code> for invite tokens.</li>
+        <li><code>POST /auth/password/forgot</code> and <code>POST /auth/password/reset</code>.</li>
+        <li><code>POST /auth/logout</code>, <code>POST /auth/token/refresh</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Frontend Flow</h2>
+      <h3>Patient mobile app</h3>
+      <ol>
+        <li>Home screen shows a Hospitals section: nearby, popular, open now, or search.</li>
+        <li>User opens hospital profile.</li>
+        <li>Profile page shows overview, departments, services, doctors, availability, address, contact, hours, and booking CTA.</li>
+        <li>User selects doctor/service and books appointment or joins walk-in queue.</li>
+      </ol>
+
+      <h3>Admin panel</h3>
+      <ol>
+        <li>Admin logs in with email/password.</li>
+        <li>Admin creates hospital profile and sets public/private status.</li>
+        <li>Admin invites hospital manager.</li>
+        <li>Admin can edit, deactivate, or transfer hospital ownership.</li>
+      </ol>
+
+      <h3>Hospital portal</h3>
+      <ol>
+        <li>Manager logs in with email/password.</li>
+        <li>If this is the first login or <code>must_change_password</code> is true, manager must set a new password before continuing.</li>
+        <li>If assigned to one hospital, land directly on dashboard. If assigned to multiple, choose hospital.</li>
+        <li>Dashboard shows today bookings, queue load, doctor availability, and profile completeness.</li>
+        <li>Manager updates profile, doctors, services, departments, slots, and booking state.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>8. Data Visibility Rules</h2>
+      <p>Hospital-entered information should power both the mobile patient experience and the admin panel, but with different permissions.</p>
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Entered/updated by hospital manager</th><th>Visible to mobile users</th><th>Visible to admin</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hospital profile</td>
+            <td>Yes, for own hospital only.</td>
+            <td>Yes, if hospital is active and public.</td>
+            <td>Yes, all hospitals.</td>
+          </tr>
+          <tr>
+            <td>Departments and services</td>
+            <td>Yes, for own hospital only.</td>
+            <td>Yes, active/public items only.</td>
+            <td>Yes, all hospitals and statuses.</td>
+          </tr>
+          <tr>
+            <td>Doctors</td>
+            <td>Yes, for own hospital only.</td>
+            <td>Yes, active doctors only.</td>
+            <td>Yes, all doctors including inactive/draft.</td>
+          </tr>
+          <tr>
+            <td>Appointment slots</td>
+            <td>Yes, for own doctors/services.</td>
+            <td>Yes, available slots only.</td>
+            <td>Yes, full slot and booking visibility.</td>
+          </tr>
+          <tr>
+            <td>Bookings</td>
+            <td>Can view and manage own hospital bookings.</td>
+            <td>Patient sees only their own bookings.</td>
+            <td>Admin can see all bookings.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="decision">
+        <strong>Visibility decision:</strong> hospital managers create operational data, mobile users see only published/active patient-safe data, and admins see everything for moderation, support, and control.
+      </div>
+    </section>
+
+    <section>
+      <h2>9. Security Considerations</h2>
+      <ul>
+        <li>Hash passwords using Argon2id or bcrypt with strong cost settings. Never store plain passwords.</li>
+        <li>Use short-lived access tokens and refresh tokens with rotation.</li>
+        <li>Enforce RBAC on the backend for every admin and portal endpoint.</li>
+        <li>Validate hospital manager ownership on every hospital-scoped request.</li>
+        <li>Add rate limits to login, OTP, invite, and password reset endpoints.</li>
+        <li>Use one-time hashed invite/reset tokens with expiry.</li>
+        <li>Log admin and hospital-manager mutations in <code>audit_logs</code>.</li>
+        <li>Deactivate sessions when a manager is removed or hospital is deactivated.</li>
+        <li>Use HTTPS only, secure cookies or secure token storage, and CSRF protection if web uses cookies.</li>
+        <li>Protect PII in booking exports and dashboard views.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. Edge Cases and Risks</h2>
+      <table>
+        <thead>
+          <tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hospital manager edits another hospital by changing URL id.</td><td>Data breach.</td><td>Server-side hospital assignment checks.</td></tr>
+          <tr><td>Admin creates a hospital but no manager accepts invite.</td><td>Hospital profile becomes stale.</td><td>Profile status: draft, pending_setup, active, inactive.</td></tr>
+          <tr><td>Double booking appointment slots.</td><td>Operational failure.</td><td>Database transaction or unique constraint on slot capacity updates.</td></tr>
+          <tr><td>Hospital deactivated with active bookings.</td><td>Patients confused.</td><td>Prevent deactivation or require cancellation/reschedule workflow.</td></tr>
+          <tr><td>Manager leaves hospital.</td><td>Unauthorized access.</td><td>Deactivate assignment and revoke refresh tokens.</td></tr>
+          <tr><td>Public profile has incomplete data.</td><td>Bad patient experience.</td><td>Profile completeness checks before publishing.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>11. Better Alternatives</h2>
+      <h3>Recommended now: single platform, role-scoped portal</h3>
+      <p>This is the best balance. One backend, one user table, one auth/token system, separate frontend surfaces by role.</p>
+
+      <h3>Alternative: separate hospital auth service</h3>
+      <p>Not recommended now. It adds duplicated login, token, audit, password reset, and policy logic. Only consider this if hospitals later need separate domains, compliance boundaries, or enterprise SSO.</p>
+
+      <h3>Alternative: multi-tenant organization model</h3>
+      <p>Good long-term shape. Treat each hospital as an organization/tenant. For now, <code>hospital_users</code> gives most of the benefit without overbuilding.</p>
+    </section>
+
+    <section>
+      <h2>12. Step-by-Step Implementation Plan</h2>
+      <ol>
+        <li><strong>Finalize roles and permissions:</strong> admin, hospital_manager, patient. Write permission matrix.</li>
+        <li><strong>Database migration:</strong> add hospital status/profile fields, user password fields, hospital_users, services, slots, audit logs, invite/reset tokens.</li>
+        <li><strong>Backend auth:</strong> add password login, setup password, reset password, token claims with role and hospital assignments.</li>
+        <li><strong>Backend RBAC middleware:</strong> implement admin-only and hospital-scoped guards.</li>
+        <li><strong>Admin APIs:</strong> create/edit/deactivate hospital and invite managers.</li>
+        <li><strong>Public hospital APIs:</strong> list/search hospitals and profile detail endpoints for patient app.</li>
+        <li><strong>Hospital portal APIs:</strong> dashboard, profile, departments, services, doctors, slots, bookings.</li>
+        <li><strong>Frontend patient app:</strong> add home Hospitals section and hospital profile page.</li>
+        <li><strong>Admin panel UI:</strong> add manager invite/reset/deactivate controls and hospital publish status.</li>
+        <li><strong>Hospital portal UI:</strong> login, dashboard, profile editor, doctors/services/departments/slots/bookings.</li>
+        <li><strong>Testing:</strong> role access tests, ownership tests, auth tests, slot booking race tests, public profile visibility tests.</li>
+        <li><strong>Rollout:</strong> migrate existing hospitals to draft/active status, invite managers, monitor audit logs.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>13. Final Recommendation</h2>
+      <p>Proceed with the redesign, but do it as a role-scoped platform instead of separate hospital auth. Add RBAC, hospital-user assignments, public hospital profiles, and a manager portal. Use invite-based password setup rather than admin-visible passwords.</p>
+      <div class="decision">
+        <strong>Decision to approve before coding:</strong> one auth system, patients use OTP, admins/managers use email-password, backend-enforced RBAC, hospitals as scoped tenants, invite-based manager onboarding.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
